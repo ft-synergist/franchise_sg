@@ -27,6 +27,7 @@
 | **Tuesday, 08 Dec 2026<br>08:00:00 SGT** | **Franchise Fee Singapore (2026/2027 Guide): How to Price Your Initial Franchise Fee & Royalty Rate Without Breaking Unit Economics**<br>`franchise-fee-singapore-how-to-price-initial-fee-royalty-rate-guide` | **Chen Yong Lin**<br>*Editor-in-Chief & Lead Analyst* | Financial Strategy & Unit Economics | 🟡 **Scheduled & Gated**<br>`publishAt: 2026-12-08T08:00:00+08:00` |
 | **Tuesday, 15 Dec 2026<br>08:00:00 SGT** | **How to Start & Buy a Franchise in Singapore (2027 Guide): Is 2027 the Right Time, Real Costs & 6 Hidden Traps**<br>`how-to-start-and-buy-a-franchise-in-singapore-2027-guide-costs-traps` | **Chen Yong Lin**<br>*Editor-in-Chief & Lead Analyst* | Buyer Due Diligence & Setup Guide | 🟡 **Scheduled & Gated**<br>`publishAt: 2026-12-15T08:00:00+08:00` |
 | **Tuesday, 22 Dec 2026<br>08:00:00 SGT** | *Manpower Quotas vs Automated Operations: Singapore Unit Economics 2026/2027* | Editorial Team | Labor & Automation Unit Economics | 📝 **Pipeline Queue** |
+| **Tuesday, 29 Dec 2026<br>08:00:00 SGT** | **Laundromat Franchise Singapore (2027 Audit): Real CAPEX (S$120K–S$200K+), Monthly Net Profit, Payback & 24/7 Unmanned Risks**<br>`laundromat-franchise-singapore-viability-profitability-capex-audit-2027` | **Chen Yong Lin**<br>*Editor-in-Chief & Lead Analyst* | Semi-Passive Unit Economics & Due Diligence | 🟡 **Scheduled & Gated**<br>`publishAt: 2026-12-29T08:00:00+08:00` |
 
 ---
 

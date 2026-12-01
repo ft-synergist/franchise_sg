@@ -13,6 +13,218 @@ interface PageProps {
 // ARTICLE DATA ARCHITECTURE
 // ==========================================
 const insightsMap: Record<string, { title: string; description: string; publishAt?: string; faqs?: Array<{ question: string; answer: string }>; content: () => React.JSX.Element }> = {
+    'laundromat-franchise-singapore-viability-profitability-capex-audit-2027': {
+        title: 'Laundromat Franchise Singapore (2027 Audit): Real CAPEX (S$120K–S$200K+), Monthly Net Profit, Payback & 24/7 Unmanned Risks',
+        description: 'Forensic 2027 viability and profitability audit of laundromat franchises in Singapore by Chen Yong Lin. Benchmarks WonderWash and LaundryMart fees, S$120K–S$200K+ CAPEX, S$2,500–S$4,500/mo net profits, 24–48 month payback, resale takeovers, and documented 24/7 unmanned security risks.',
+        publishAt: '2026-12-29T08:00:00+08:00',
+        faqs: [
+            {
+                question: "How much does it cost to open a laundromat franchise in Singapore?",
+                answer: "A standard 350–600 sq ft heartland laundromat franchise in Singapore typically requires S$120,000 to S$200,000 in all-in CAPEX—covering S$10,000–S$30,000 in franchise fees, S$70,000–S$130,000 for 8–16 commercial machines, S$25,000–S$60,000 in renovation and heavy M&E plumbing/electrical/gas works, rental deposits, and working capital. Larger upscale setups can reach S$250,000–S$500,000+."
+            },
+            {
+                question: "How much profit does a self-service laundromat make per month in Singapore?",
+                answer: "A well-located heartland self-service laundromat in Singapore typically nets S$2,500 to S$4,500 per month (18%–30% annual cash-on-cash ROI) once stabilized, after deducting commercial rent, electricity, water, town gas, cleaning, and routine machine maintenance."
+            },
+            {
+                question: "How long does it take to break even on a laundromat franchise in Singapore?",
+                answer: "Operational breakeven (monthly revenue covering monthly rent and utilities) typically occurs within 2 to 4 months. Full capital payback to recoup your initial CAPEX takes 24 to 48 months, with 3 to 4 years (36–48 months) considered the safest realistic planning baseline in Singapore."
+            },
+            {
+                question: "Do laundromat franchises in Singapore charge a percentage royalty on sales?",
+                answer: "Unlike F&B franchises, many Singapore laundromat franchises do not charge a percentage of gross revenue. For example, WonderWash charges a S$10,000 upfront fee with 0% sales royalty (S$500/year flat admin fee), while LaundryMart charges a S$30,000 upfront fee with a fixed monthly support and maintenance fee."
+            },
+            {
+                question: "Is buying an existing laundromat takeover cheaper than building a new one?",
+                answer: "Existing 24/7 laundromat takeovers in Singapore often list between S$38,000 and S$120,000 (roughly 2x to 4x annual net profit), which is lower than new-build CAPEX. However, buyers must verify cashless revenue logs, remaining lease tenure, and machine age to avoid sudden S$50,000–S$100,000 equipment replacement costs."
+            }
+        ],
+        content: () => {
+            const author = EDITORS['chen-yong-lin'];
+            return (
+                <>
+                    <header className="bg-gradient-to-r from-cyan-950 via-slate-950 to-slate-950 text-white py-20 px-6 border-b border-slate-800 -mx-8 sm:-mx-12 -mt-8 sm:-mt-12 mb-12 rounded-t-3xl">
+                        <div className="max-w-4xl mx-auto px-4 text-left">
+                            <div className="mb-6 inline-flex items-center gap-2 bg-cyan-500/10 border border-cyan-500/20 px-3 py-1 rounded-full">
+                                <span className="w-2 h-2 rounded-full bg-cyan-400"></span>
+                                <span className="text-xs font-semibold text-cyan-300 uppercase tracking-wider">Semi-Passive Unit Economics &amp; Due Diligence</span>
+                            </div>
+                            <div className="mb-2">
+                                <span className="text-base font-bold uppercase tracking-wider text-cyan-400 block">Insights:</span>
+                            </div>
+                            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white max-w-4xl leading-tight">
+                                Laundromat Franchise Singapore (2027 Audit): Real CAPEX (S$120K–S$200K+), Monthly Net Profit, Payback &amp; 24/7 Unmanned Risks
+                            </h1>
+                            <div className="flex flex-wrap items-center gap-y-4 gap-x-8 text-xs font-semibold uppercase tracking-wider text-slate-400 border-t border-slate-800/80 mt-8 pt-6">
+                                <Link href={`/author/${author?.slug || 'chen-yong-lin'}`} className="flex items-center gap-3 group">
+                                    <div className="w-9 h-9 rounded-xl bg-cyan-700 text-white font-black text-xs flex items-center justify-center shrink-0 border border-cyan-500">
+                                        {author?.initials || 'CYL'}
+                                    </div>
+                                    <div>
+                                        <strong className="text-white font-bold text-sm normal-case group-hover:text-cyan-300 transition-colors">{author?.name || 'Chen Yong Lin'}</strong>
+                                        <span className="text-slate-400 font-normal normal-case"> · {author?.role || 'Editor-in-Chief & Lead Analyst'}</span>
+                                    </div>
+                                </Link>
+                                <div className="sm:ml-auto">
+                                    <span className="text-slate-500 block text-[10px] mb-0.5">Published On</span>
+                                    <time className="text-slate-200 font-bold normal-case text-sm">29 December 2026</time>
+                                </div>
+                            </div>
+                        </div>
+                    </header>
+
+                    <section className="prose prose-slate max-w-none text-slate-800 text-lg sm:text-xl font-normal leading-relaxed space-y-8 text-left">
+                        <div className="p-6 sm:p-8 rounded-2xl bg-slate-900 text-white border border-slate-800 space-y-3">
+                            <span className="text-xs font-black uppercase tracking-wider text-cyan-400 block">Executive Viability Verdict</span>
+                            <p className="text-base sm:text-lg text-slate-200 leading-relaxed m-0">
+                                A 24/7 self-service laundromat franchise in Singapore is a <strong>viable semi-passive side business</strong>—generating a realistic <strong>S$2,500 to S$4,500/month in stabilized net profit</strong> (18%–30% annual ROI) on <strong>S$120,000 to S$200,000+ in upfront CAPEX</strong>—but it is <strong>rarely an effortless primary livelihood</strong> unless you scale beyond 2–3 outlets.
+                            </p>
+                            <p className="text-sm sm:text-base text-slate-300 leading-relaxed m-0 pt-2">
+                                High HDB/shophouse lease renewal hikes, 500-metre neighbourhood saturation, heavy M&amp;E utility upgrades (S$20K–S$60K), and documented late-night vandalism and coin-machine thefts mean unit economics reward disciplined site selection and 100% cashless telemetry rather than &ldquo;set-and-forget&rdquo; investors.
+                            </p>
+                        </div>
+
+                        <h2 className="text-2xl sm:text-3xl font-black text-slate-950 tracking-tight pt-4">
+                            1. Franchise Fees &amp; Royalty Models: How Singapore Laundromats Differ From F&amp;B
+                        </h2>
+                        <p>
+                            Unlike F&amp;B franchises that extract 4%–8% of monthly gross sales, Singapore laundromat franchises typically rely on <strong>low upfront entry fees (S$10,000–S$30,000) and flat or zero revenue royalties</strong>:
+                        </p>
+                        <div className="overflow-x-auto my-6 rounded-2xl border border-slate-200 shadow-sm">
+                            <table className="w-full text-left border-collapse text-sm">
+                                <thead>
+                                    <tr className="bg-slate-900 text-white">
+                                        <th className="p-4 font-bold">Singapore Brand</th>
+                                        <th className="p-4 font-bold text-cyan-300">Initial Fee</th>
+                                        <th className="p-4 font-bold">Ongoing Royalty / Support</th>
+                                        <th className="p-4 font-bold">Core Model</th>
+                                    </tr>
+                                </thead>
+                                <tbody className="divide-y divide-slate-200 bg-white">
+                                    <tr>
+                                        <td className="p-4 font-bold text-slate-900"><Link href="/franchise/wonderwash" className="text-teal-700 underline hover:text-teal-800">WonderWash</Link></td>
+                                        <td className="p-4 font-bold text-cyan-700">S$10,000</td>
+                                        <td className="p-4 text-slate-700">0% sales royalty (flat S$500/yr admin &amp; ad fee)</td>
+                                        <td className="p-4 text-slate-700">Low-overhead heartland self-service model</td>
+                                    </tr>
+                                    <tr>
+                                        <td className="p-4 font-bold text-slate-900"><Link href="/franchise/laundrymart" className="text-teal-700 underline hover:text-teal-800">LaundryMart</Link></td>
+                                        <td className="p-4 font-bold text-cyan-700">S$30,000</td>
+                                        <td className="p-4 text-slate-700">Fixed monthly support &amp; maintenance fee</td>
+                                        <td className="p-4 text-slate-700">Full entrepreneur setup with technical support</td>
+                                    </tr>
+                                    <tr>
+                                        <td className="p-4 font-bold text-slate-900">Equipment-Led Turnkey Providers</td>
+                                        <td className="p-4 font-bold text-cyan-700">S$0</td>
+                                        <td className="p-4 text-slate-700">Machine margin + optional software/service plan</td>
+                                        <td className="p-4 text-slate-700">Independent branding; operator owns full site risk</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <h2 className="text-2xl sm:text-3xl font-black text-slate-950 tracking-tight pt-6">
+                            2. Real Startup CAPEX Breakdown (S$120,000 – S$200,000+)
+                        </h2>
+                        <p>
+                            A standard 350 to 600 sq ft HDB heartland or shophouse outlet housing <strong>8 to 16 commercial washers and stacked dryers</strong> typically requires <code>S$120,000</code> to <code>S$200,000</code> (larger upscale 15–20 machine concepts can reach <code>S$250,000–S$500,000+</code>):
+                        </p>
+                        <div className="overflow-x-auto my-6 rounded-2xl border border-slate-200 shadow-sm">
+                            <table className="w-full text-left border-collapse text-sm">
+                                <thead>
+                                    <tr className="bg-slate-900 text-white">
+                                        <th className="p-4 font-bold">Cost Component</th>
+                                        <th className="p-4 font-bold text-cyan-300">Estimated Range (SGD)</th>
+                                        <th className="p-4 font-bold">Forensic Notes &amp; Hidden Traps</th>
+                                    </tr>
+                                </thead>
+                                <tbody className="divide-y divide-slate-200 bg-white">
+                                    <tr>
+                                        <td className="p-4 font-bold text-slate-900">Commercial Washers &amp; Dryers</td>
+                                        <td className="p-4 font-bold text-cyan-700">S$70,000 – S$130,000</td>
+                                        <td className="p-4 text-slate-700">S$5,000–S$15,000 per heavy-duty unit; vendor mark-ups can compress ROI.</td>
+                                    </tr>
+                                    <tr>
+                                        <td className="p-4 font-bold text-slate-900">Franchise / License Fee</td>
+                                        <td className="p-4 font-bold text-cyan-700">S$10,000 – S$30,000</td>
+                                        <td className="p-4 text-slate-700">WonderWash (~S$10K) vs. LaundryMart (~S$30K).</td>
+                                    </tr>
+                                    <tr>
+                                        <td className="p-4 font-bold text-slate-900">Renovation &amp; Heavy M&amp;E Works</td>
+                                        <td className="p-4 font-bold text-cyan-700">S$25,000 – S$60,000</td>
+                                        <td className="p-4 text-slate-700">Heavy plumbing, drainage, high-voltage power upgrades, town-gas piping, and exhaust ducting.</td>
+                                    </tr>
+                                    <tr>
+                                        <td className="p-4 font-bold text-slate-900">Rental Deposits &amp; Approvals</td>
+                                        <td className="p-4 font-bold text-cyan-700">S$10,000 – S$25,000</td>
+                                        <td className="p-4 text-slate-700">2–3 months rental deposits (S$18K–S$40K+ prime), utility deposits, and URA Change of Use / NEA approvals.</td>
+                                    </tr>
+                                    <tr>
+                                        <td className="p-4 font-bold text-slate-900">Cashless Systems, CCTV &amp; Buffer</td>
+                                        <td className="p-4 font-bold text-cyan-700">S$15,000 – S$30,000</td>
+                                        <td className="p-4 text-slate-700">PayNow/NETS/card terminals, cloud CCTV, and S$10K–S$30K early ramp-up cash buffer.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <h2 className="text-2xl sm:text-3xl font-black text-slate-950 tracking-tight pt-6">
+                            3. Realistic Monthly Cash Flow, ROI &amp; Breakeven Timelines
+                        </h2>
+                        <ul className="list-disc pl-6 space-y-3 text-base sm:text-lg text-slate-700">
+                            <li><strong>Monthly Operating Overheads:</strong> Expect <code>S$4,000–S$8,000/month</code> for compact 4–6 washer setups, scaling to <code>S$15,000–S$25,000+/month</code> for large 15–20 washer stores once rent, electricity (dryer load), water, town gas, cleaning, and servicing are combined.</li>
+                            <li><strong>Stabilized Monthly Net Profit:</strong> <strong>S$2,500 to S$4,500/month</strong> (18%–30% annual cash-on-cash ROI) for a well-located heartland outlet with zero full-time counter staff.</li>
+                            <li><strong>Operational Breakeven (2–4 Months) vs. Full Capital Payback (24–48 Months):</strong> While brochures often quote 20–30 months, experienced Singapore operators note that <strong>3 to 4 years (36–48 months)</strong> is a safer planning baseline due to commercial rent hikes and maintenance.</li>
+                        </ul>
+
+                        <h2 className="text-2xl sm:text-3xl font-black text-slate-950 tracking-tight pt-6">
+                            4. When a Laundromat Is a Poor Fit (4 Red Flags)
+                        </h2>
+                        <div className="space-y-4 my-6">
+                            <div className="p-5 rounded-2xl bg-rose-50/60 border border-rose-200">
+                                <p className="m-0 text-base text-slate-800"><strong>1. Unprotected 2–3 Year Lease Renewals:</strong> Relocating heavy plumbing, town-gas lines, and exhaust ducting is prohibitively expensive—giving landlords massive pricing power at renewal unless escalation caps are negotiated upfront.</p>
+                            </div>
+                            <div className="p-5 rounded-2xl bg-rose-50/60 border border-rose-200">
+                                <p className="m-0 text-base text-slate-800"><strong>2. 500-Metre Catchment Saturation:</strong> If 1–2 rival laundromats already operate within a 500m walking radius—or nearby households already own dryers—daily wash cycles split and payback stretches past 5 years.</p>
+                            </div>
+                            <div className="p-5 rounded-2xl bg-rose-50/60 border border-rose-200">
+                                <p className="m-0 text-base text-slate-800"><strong>3. Resale Takeover &ldquo;Bargain&rdquo; Traps (S$38K–S$120K):</strong> Existing outlets often list at 2&times;–4&times; annual net profit, but buying an aging fleet without inspecting machine lifespans can trigger a sudden <strong>S$50,000–S$100,000</strong> replacement CAPEX shock.</p>
+                            </div>
+                            <div className="p-5 rounded-2xl bg-rose-50/60 border border-rose-200">
+                                <p className="m-0 text-base text-slate-800"><strong>4. &ldquo;Set-and-Forget&rdquo; Mindset:</strong> Downtime, dirty drums, or jammed doors push regular heartland customers to rivals overnight.</p>
+                            </div>
+                        </div>
+
+                        <h2 className="text-2xl sm:text-3xl font-black text-slate-950 tracking-tight pt-6">
+                            5. Documented 24/7 Unmanned Security &amp; Vandalism Risks in Singapore
+                        </h2>
+                        <ul className="list-disc pl-6 space-y-3 text-base sm:text-lg text-slate-700">
+                            <li><strong>Vandalism &amp; Youth Mischief:</strong> At <strong>Cleanpro Express (West Coast Crescent, Feb 2025)</strong>, eight youths repeatedly entered between 1:30 am and 5:00 am—climbing into a dryer, kicking a vending screen, riding bicycles indoors, and damaging internet wiring. At <strong>MAMA Laundry (Whampoa Drive, Jan 2023)</strong>, teens climbed into a dryer and shattered its glass panel.</li>
+                            <li><strong>Customer Misuse &amp; Drum Damage:</strong> At <strong>Mister Wash (Canberra Crescent, Sep 2023)</strong>, customers tried washing a bulky baby playpen, jamming the drum and shattering the glass door (~S$1,000 repair + downtime).</li>
+                            <li><strong>Targeted Cash &amp; Laundry Theft:</strong> In <strong>April 2024</strong>, coin-exchange machines at multiple 24-hour outlets were emptied in one night using a duplicate key (~S$3,000 stolen). In <strong>March 2026 (Serangoon Ave 3)</strong>, CCTV captured 1:40 am theft of unattended laundry. <strong>Takeaway:</strong> Run 100% cashless (PayNow/NETS/card) and deploy 24/7 cloud CCTV with remote alerts.</li>
+                        </ul>
+
+                        <div className="p-6 sm:p-8 rounded-2xl bg-slate-950 text-white border border-slate-800 space-y-4 my-8">
+                            <span className="text-xs font-black uppercase tracking-wider text-cyan-400 block">Pre-Commitment Lease &amp; Directory Resources</span>
+                            <p className="text-sm sm:text-base text-slate-200 leading-relaxed m-0">
+                                Before signing an HDB or shophouse lease for a laundromat, audit your renewal and fit-out clauses against our{' '}
+                                <Link href="/insights/hidden-costs-commercial-lease-franchise-unit-economics-singapore" className="text-cyan-300 underline hover:text-cyan-200 font-semibold">
+                                    Hidden Commercial Lease Costs Audit
+                                </Link>{' '}
+                                and{' '}
+                                <Link href="/insights/negotiate-rent-free-fit-out-periods-commercial-lease-singapore" className="text-cyan-300 underline hover:text-cyan-200 font-semibold">
+                                    Rent-Free Fit-Out Negotiation Guide
+                                </Link>, or compare verified semi-passive listings in our{' '}
+                                <Link href="/categories/services" className="text-cyan-300 underline hover:text-cyan-200 font-semibold">
+                                    Singapore Services Franchise Directory
+                                </Link>.
+                            </p>
+                        </div>
+                    </section>
+                </>
+            );
+        }
+    },
     'how-to-start-and-buy-a-franchise-in-singapore-2027-guide-costs-traps': {
         title: 'How to Start & Buy a Franchise in Singapore (2027 Guide): Is 2027 the Right Time, Real Costs & 6 Hidden Traps',
         description: 'Complete 2027 buyer guide by Chen Yong Lin on how to start and buy a franchise in Singapore: real startup capital tiers (S$50K–S$1M+), FLAsia 2027, 6 hidden legal and financial traps, ACRA/GoBusiness/SFA/MOE setup steps, foreigner EP/EntrePass rules, and homegrown vs. international franchise comparisons.',

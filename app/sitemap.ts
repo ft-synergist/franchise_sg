@@ -100,6 +100,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
         // 3. Editorial articles tracking (under /insights/)
         const staticEditorialSlugs = [
+            ...(new Date('2026-12-29T08:00:00+08:00').getTime() <= Date.now()
+                ? ['laundromat-franchise-singapore-viability-profitability-capex-audit-2027']
+                : []),
             ...(new Date('2026-12-15T08:00:00+08:00').getTime() <= Date.now()
                 ? ['how-to-start-and-buy-a-franchise-in-singapore-2027-guide-costs-traps']
                 : []),

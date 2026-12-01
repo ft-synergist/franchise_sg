@@ -60,6 +60,14 @@ const AUTHOR_ARTICLES: Record<string, Array<{ slug: string; title: string; descr
     ],
     'chen-yong-lin': [
         {
+            slug: 'laundromat-franchise-singapore-viability-profitability-capex-audit-2027',
+            title: 'Laundromat Franchise Singapore (2027 Audit): Real CAPEX (S$120K–S$200K+), Monthly Net Profit, Payback & 24/7 Unmanned Risks',
+            description: 'Forensic 2027 viability and profitability audit of laundromat franchises in Singapore by Chen Yong Lin. Benchmarks WonderWash and LaundryMart fees, S$120K–S$200K+ CAPEX, S$2,500–S$4,500/mo net profits, 24–48 month payback, resale takeovers, and documented 24/7 unmanned security risks.',
+            date: 'December 29, 2026',
+            publishAt: '2026-12-29T08:00:00+08:00',
+            category: 'Semi-Passive Unit Economics & Due Diligence',
+        },
+        {
             slug: 'how-to-start-and-buy-a-franchise-in-singapore-2027-guide-costs-traps',
             title: 'How to Start & Buy a Franchise in Singapore (2027 Guide): Is 2027 the Right Time, Real Costs & 6 Hidden Traps',
             description: 'Complete 2027 buyer guide by Chen Yong Lin on how to start and buy a franchise in Singapore: real startup capital tiers (S$50K–S$1M+), FLAsia 2027, 6 hidden legal and financial traps, ACRA/GoBusiness/SFA/MOE setup steps, and homegrown vs. international brand comparisons.',

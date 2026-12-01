@@ -23,6 +23,18 @@ export const metadata: Metadata = {
 
 const ARTICLES = [
     {
+        slug: 'laundromat-franchise-singapore-viability-profitability-capex-audit-2027',
+        title: 'Laundromat Franchise Singapore (2027 Audit): Real CAPEX (S$120K–S$200K+), Monthly Net Profit, Payback & 24/7 Unmanned Risks',
+        description: 'Is a 24/7 self-service laundromat franchise in Singapore actually profitable? Editor-in-Chief Chen Yong Lin audits real CAPEX (S$120K–S$200K+), WonderWash vs. LaundryMart fee structures, S$2.5K–S$4.5K monthly net profits, 3–4 year payback horizons, takeover traps, and 5 documented late-night vandalism & theft incidents.',
+        category: 'Semi-Passive Unit Economics & Due Diligence',
+        categoryColor: 'bg-cyan-50 text-cyan-700 border-cyan-200',
+        date: 'December 29, 2026',
+        publishAt: '2026-12-29T08:00:00+08:00',
+        authorName: 'Chen Yong Lin',
+        authorRole: 'Editor-in-Chief & Lead Analyst',
+        authorSlug: 'chen-yong-lin',
+    },
+    {
         slug: 'how-to-start-and-buy-a-franchise-in-singapore-2027-guide-costs-traps',
         title: 'How to Start & Buy a Franchise in Singapore (2027 Guide): Is 2027 the Right Time, Real Costs & 6 Hidden Traps',
         description: 'Is 2027 the right time to buy a franchise in Singapore? Editor-in-Chief Chen Yong Lin breaks down real startup capital (S$50K–S$1M+), the 6 insider legal & financial traps (no Franchise Act/FDD, sub-franchisee layers, gross-sales royalties), a 5-step ACRA/GoBusiness/SFA launch blueprint, and homegrown vs. international brand comparisons.',
