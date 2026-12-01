@@ -103,6 +103,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
             ...(new Date('2026-12-29T08:00:00+08:00').getTime() <= Date.now()
                 ? ['laundromat-franchise-singapore-viability-profitability-capex-audit-2027']
                 : []),
+            ...(new Date('2026-12-22T08:00:00+08:00').getTime() <= Date.now()
+                ? ['how-to-franchise-your-business-in-singapore-2027-blueprint']
+                : []),
             ...(new Date('2026-12-15T08:00:00+08:00').getTime() <= Date.now()
                 ? ['how-to-start-and-buy-a-franchise-in-singapore-2027-guide-costs-traps']
                 : []),

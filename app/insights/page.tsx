@@ -35,6 +35,18 @@ const ARTICLES = [
         authorSlug: 'chen-yong-lin',
     },
     {
+        slug: 'how-to-franchise-your-business-in-singapore-2027-blueprint',
+        title: 'How to Franchise Your Business in Singapore (2027 Blueprint): A Practitioner’s Playbook on Unit Economics, IP, EDGE Grants & AI',
+        description: 'Certified Management Consultant Frederick Tan draws on his own journey franchising I Can Read and building and exiting Adam Khoo Learning Centre in 2018 to share a clear 2027 blueprint—covering unit economics, IPOS trademarks, Competition Act traps, Enterprise Singapore EDGE Grants, AI guardrails, and FLAsia 2027.',
+        category: 'Franchisor Blueprint & Expansion Strategy',
+        categoryColor: 'bg-amber-50 text-amber-800 border-amber-200',
+        date: 'December 22, 2026',
+        publishAt: '2026-12-22T08:00:00+08:00',
+        authorName: 'Frederick Tan',
+        authorRole: 'Guest Contributor · Certified Management Consultant',
+        authorSlug: 'frederick-tan',
+    },
+    {
         slug: 'how-to-start-and-buy-a-franchise-in-singapore-2027-guide-costs-traps',
         title: 'How to Start & Buy a Franchise in Singapore (2027 Guide): Is 2027 the Right Time, Real Costs & 6 Hidden Traps',
         description: 'Is 2027 the right time to buy a franchise in Singapore? Editor-in-Chief Chen Yong Lin breaks down real startup capital (S$50K–S$1M+), the 6 insider legal & financial traps (no Franchise Act/FDD, sub-franchisee layers, gross-sales royalties), a 5-step ACRA/GoBusiness/SFA launch blueprint, and homegrown vs. international brand comparisons.',

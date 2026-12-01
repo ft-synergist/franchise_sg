@@ -140,6 +140,14 @@ const AUTHOR_ARTICLES: Record<string, Array<{ slug: string; title: string; descr
     ],
     'frederick-tan': [
         {
+            slug: 'how-to-franchise-your-business-in-singapore-2027-blueprint',
+            title: 'How to Franchise Your Business in Singapore (2027 Blueprint): A Practitioner’s Playbook on Unit Economics, IP, EDGE Grants & AI',
+            description: 'Certified Management Consultant Frederick Tan shares a practical 2027 step-by-step blueprint to franchise your business in Singapore—drawing on his journey franchising I Can Read and building and exiting Adam Khoo Learning Centre in 2018, covering unit economics, IPOS trademarks, Competition Act traps, Enterprise Singapore EDGE Grants, AI guardrails, and FLAsia 2027.',
+            date: 'December 22, 2026',
+            publishAt: '2026-12-22T08:00:00+08:00',
+            category: 'Franchisor Blueprint & Expansion Strategy',
+        },
+        {
             slug: '500-outlet-blueprint-how-profitable-singapore-brands-scale-global-franchises-2026',
             title: 'The 500-Outlet Blueprint: How Profitable Singapore Brands Scale into Global Franchises (2026 Audit)',
             description: 'Why do most profitable Singapore concepts stall between 3 and 15 stores while Ya Kun, BreadTalk, Old Chang Kee, and Mr. Coconut scale regionally? Certified Management Consultant Frederick Tan audits the 3 structural pillars of 500-outlet franchises, 2026 ASEAN Master Franchise fee benchmarks, Enterprise Singapore EDG/MRA grant co-funding, and the 3 unit-economic traps that sink local franchisors.',
