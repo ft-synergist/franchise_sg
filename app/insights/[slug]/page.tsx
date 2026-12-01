@@ -13,6 +13,242 @@ interface PageProps {
 // ARTICLE DATA ARCHITECTURE
 // ==========================================
 const insightsMap: Record<string, { title: string; description: string; publishAt?: string; faqs?: Array<{ question: string; answer: string }>; content: () => React.JSX.Element }> = {
+    'how-to-start-and-buy-a-franchise-in-singapore-2027-guide-costs-traps': {
+        title: 'How to Start & Buy a Franchise in Singapore (2027 Guide): Is 2027 the Right Time, Real Costs & 6 Hidden Traps',
+        description: 'Complete 2027 buyer guide by Chen Yong Lin on how to start and buy a franchise in Singapore: real startup capital tiers (S$50K–S$1M+), FLAsia 2027, 6 hidden legal and financial traps, ACRA/GoBusiness/SFA/MOE setup steps, foreigner EP/EntrePass rules, and homegrown vs. international franchise comparisons.',
+        publishAt: '2026-12-15T08:00:00+08:00',
+        faqs: [
+            {
+                question: "Is 2027 a good time to buy a franchise in Singapore?",
+                answer: "2027 can be a strong entry window for well-capitalized, hands-on operators targeting resilient sectors (micro-format F&B, wellness, children's enrichment, senior care, and pet services). However, high commercial rents, tight labour quotas, and 3–5 year payback horizons on large outlets mean passive investors face high risk."
+            },
+            {
+                question: "How much capital do I need to start a franchise in Singapore in 2027?",
+                answer: "All-in startup capital typically ranges from S$50,000–S$150,000 for kiosks and bubble tea, S$70,000–S$400,000 for convenience stores, S$80,000–S$250,000 for tuition centres, and S$200,000–S$1,000,000+ for quick-service or casual dining restaurants—including franchise fees, renovation, 3-month rental deposits, and working capital."
+            },
+            {
+                question: "Does Singapore have a Franchise Act or mandatory Franchise Disclosure Document (FDD)?",
+                answer: "No. Singapore has no standalone franchise statute and no mandatory statutory FDD law. Franchise relationships are governed by general contract, competition, and IP laws, and FLA Singapore's Code of Ethics is voluntary—making independent legal review essential before signing."
+            },
+            {
+                question: "Can foreigners buy and start a franchise in Singapore?",
+                answer: "Yes. Foreign entrepreneurs can own 100% of a Singapore Private Limited company (Pte. Ltd.) to hold a franchise, provided they appoint a locally resident director and secure a valid work pass (such as an Employment Pass or EntrePass) to manage operations locally. Some domestic brands (such as Cheers) restrict eligibility to Singapore Citizens and PRs."
+            },
+            {
+                question: "Do I need an existing company before applying for a franchise in Singapore?",
+                answer: "No. Most franchisors in Singapore allow individuals to submit an application and undergo financial and operational vetting first, incorporating a Private Limited company via ACRA only after receiving conditional approval."
+            }
+        ],
+        content: () => {
+            const author = EDITORS['chen-yong-lin'];
+            return (
+                <>
+                    <header className="bg-gradient-to-r from-sky-950 via-slate-950 to-slate-950 text-white py-20 px-6 border-b border-slate-800 -mx-8 sm:-mx-12 -mt-8 sm:-mt-12 mb-12 rounded-t-3xl">
+                        <div className="max-w-4xl mx-auto px-4 text-left">
+                            <div className="mb-6 inline-flex items-center gap-2 bg-sky-500/10 border border-sky-500/20 px-3 py-1 rounded-full">
+                                <span className="w-2 h-2 rounded-full bg-sky-400"></span>
+                                <span className="text-xs font-semibold text-sky-300 uppercase tracking-wider">Buyer Due Diligence &amp; Setup Guide</span>
+                            </div>
+                            <div className="mb-2">
+                                <span className="text-base font-bold uppercase tracking-wider text-sky-400 block">Insights:</span>
+                            </div>
+                            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white max-w-4xl leading-tight">
+                                How to Start &amp; Buy a Franchise in Singapore (2027 Guide): Is 2027 the Right Time, Real Costs &amp; 6 Hidden Traps
+                            </h1>
+                            <div className="flex flex-wrap items-center gap-y-4 gap-x-8 text-xs font-semibold uppercase tracking-wider text-slate-400 border-t border-slate-800/80 mt-8 pt-6">
+                                <Link href={`/author/${author?.slug || 'chen-yong-lin'}`} className="flex items-center gap-3 group">
+                                    <div className="w-9 h-9 rounded-xl bg-sky-700 text-white font-black text-xs flex items-center justify-center shrink-0 border border-sky-500">
+                                        {author?.initials || 'CYL'}
+                                    </div>
+                                    <div>
+                                        <strong className="text-white font-bold text-sm normal-case group-hover:text-sky-300 transition-colors">{author?.name || 'Chen Yong Lin'}</strong>
+                                        <span className="text-slate-400 font-normal normal-case"> · {author?.role || 'Editor-in-Chief & Lead Analyst'}</span>
+                                    </div>
+                                </Link>
+                                <div className="sm:ml-auto">
+                                    <span className="text-slate-500 block text-[10px] mb-0.5">Published On</span>
+                                    <time className="text-slate-200 font-bold normal-case text-sm">15 December 2026</time>
+                                </div>
+                            </div>
+                        </div>
+                    </header>
+
+                    <section className="prose prose-slate max-w-none text-slate-800 text-lg sm:text-xl font-normal leading-relaxed space-y-8 text-left">
+                        <div className="p-6 sm:p-8 rounded-2xl bg-slate-900 text-white border border-slate-800 space-y-3">
+                            <span className="text-xs font-black uppercase tracking-wider text-sky-400 block">Executive Buyer Verdict</span>
+                            <p className="text-base sm:text-lg text-slate-200 leading-relaxed m-0">
+                                Is 2027 the right time to buy a franchise in Singapore? <strong>Yes—if you are a disciplined, hands-on operator with a 6–12 month working-capital buffer; No—if you are looking for &ldquo;passive income.&rdquo;</strong>
+                            </p>
+                            <p className="text-sm sm:text-base text-slate-300 leading-relaxed m-0 pt-2">
+                                Singapore&apos;s political stability, high purchasing power, and active regional ecosystem (anchored by <strong>FLAsia 2027 at Marina Bay Sands, September 8–10, 2027</strong>) continue to attract proven concepts across F&amp;B, wellness, senior care, pets, and children&apos;s enrichment. However, Singapore has <strong>no standalone Franchise Act and no statutory Franchise Disclosure Document (FDD)</strong>—meaning high mall rents, tight manpower quotas, and contract traps punish unprepared buyers.
+                            </p>
+                        </div>
+
+                        <h2 className="text-2xl sm:text-3xl font-black text-slate-950 tracking-tight pt-4">
+                            1. Is 2027 the Right Time to Buy a Franchise in Singapore?
+                        </h2>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 my-6">
+                            <div className="p-6 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-2">
+                                <span className="text-xs font-black uppercase tracking-wider text-emerald-700 block">Why 2027 Works in Your Favour</span>
+                                <ul className="list-disc pl-5 space-y-2 text-sm sm:text-base text-slate-800 m-0">
+                                    <li><strong>Regional Stability &amp; Purchasing Power:</strong> Resilient domestic demand and a premier gateway into wider ASEAN markets.</li>
+                                    <li><strong>Broader Sector Diversification:</strong> Recurring-revenue growth in wellness, STEM enrichment, senior care, pets, and lean home services.</li>
+                                    <li><strong>Live Vetting at FLAsia 2027:</strong> Compare local and international brands side by side at Marina Bay Sands (Sep 8–10, 2027).</li>
+                                </ul>
+                            </div>
+                            <div className="p-6 rounded-2xl bg-rose-50/70 border border-rose-200 space-y-2">
+                                <span className="text-xs font-black uppercase tracking-wider text-rose-700 block">2027 Headwinds to Factor In</span>
+                                <ul className="list-disc pl-5 space-y-2 text-sm sm:text-base text-slate-800 m-0">
+                                    <li><strong>High All-In Costs:</strong> S$50K for lean kiosks up to S$200K–S$1M+ for larger F&amp;B/retail, plus 4%–8% royalties and 1%–3% A&amp;P levies.</li>
+                                    <li><strong>3–5 Year Payback Reality:</strong> Prime rent, fit-out costs, and tight labour quotas compress net margins on large formats.</li>
+                                    <li><strong>YA 2027 Grant Clarification:</strong> IRAS&apos;s expanded DTDi for franchising from YA 2027 targets <em>franchisors expanding overseas</em>, not local buyers.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <h2 className="text-2xl sm:text-3xl font-black text-slate-950 tracking-tight pt-6">
+                            2. Six Insider Realities Most First-Time Singapore Buyers Miss
+                        </h2>
+                        <div className="space-y-4 my-6">
+                            <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+                                <p className="m-0 text-base text-slate-800"><strong>1. No Dedicated Franchise Law or Mandatory FDD:</strong> Unlike the US, Australia, or Malaysia, Singapore has no standalone Franchise Act. Agreements are governed strictly by general contract, competition, and IP law—verbal promises hold zero weight once signed, and the <strong>FLA Singapore Code of Ethics</strong> is voluntary unless written into your contract.</p>
+                            </div>
+                            <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+                                <p className="m-0 text-base text-slate-800"><strong>2. Royalties Come Off Gross Sales, Not Profit:</strong> You still owe 4%–8% royalties plus 1%–3% marketing fees on top-line sales even in months when rent, manpower, or wastage push your outlet into the red.</p>
+                            </div>
+                            <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+                                <p className="m-0 text-base text-slate-800"><strong>3. Franchisors Can Profit Even When an Outlet Fails:</strong> Upfront fees, top-line royalties, and mandatory vendor mark-ups mean headquarters can stay profitable while a poorly located franchisee loses money personally.</p>
+                            </div>
+                            <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+                                <p className="m-0 text-base text-slate-800"><strong>4. The &ldquo;Sub-Franchisee&rdquo; Master Layer:</strong> Many international brands in Singapore are operated by a local Master Franchisee, adding a middleman layer that can thin margins and limit your negotiating power.</p>
+                            </div>
+                            <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+                                <p className="m-0 text-base text-slate-800"><strong>5. Mandatory Supplier Markups &amp; Limited Autonomy:</strong> Strict SOPs control pricing, menus, renovations, and exclusive approved suppliers. You are buying an execution system—not founder freedom.</p>
+                            </div>
+                            <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+                                <p className="m-0 text-base text-slate-800"><strong>6. Turnkey Proven Stores &amp; Individual Applications Exist:</strong> Established chains (such as <Link href="/franchise/7-eleven-singapore" className="text-teal-700 font-bold underline hover:text-teal-800">7-Eleven Singapore</Link>) often run stores corporately in Year 1 before handover, and individuals can apply first and incorporate an ACRA <code>Pte. Ltd.</code> afterward.</p>
+                            </div>
+                        </div>
+
+                        <h2 className="text-2xl sm:text-3xl font-black text-slate-950 tracking-tight pt-6">
+                            3. Real 2027 Startup Capital Tiers in Singapore
+                        </h2>
+                        <p>
+                            Always budget beyond the upfront franchise fee to include <strong>commercial fit-out, equipment, 3-month mall security deposits, and 3 to 12 months of working capital</strong> (treating Year 1 as a breakeven build-up phase):
+                        </p>
+                        <div className="overflow-x-auto my-6 rounded-2xl border border-slate-200 shadow-sm">
+                            <table className="w-full text-left border-collapse text-sm">
+                                <thead>
+                                    <tr className="bg-slate-900 text-white">
+                                        <th className="p-4 font-bold">Franchise Sector (Singapore)</th>
+                                        <th className="p-4 font-bold text-sky-300">Typical All-In Capital (SGD)</th>
+                                        <th className="p-4 font-bold">Key Operational &amp; Eligibility Notes</th>
+                                    </tr>
+                                </thead>
+                                <tbody className="divide-y divide-slate-200 bg-white">
+                                    <tr>
+                                        <td className="p-4 font-bold text-slate-900">Kiosks / Vending / Bubble Tea</td>
+                                        <td className="p-4 font-bold text-sky-700">S$50,000 – S$150,000</td>
+                                        <td className="p-4 text-slate-700">Compact 150–250 sq ft footprints; faster payback but high mall-footfall sensitivity.</td>
+                                    </tr>
+                                    <tr>
+                                        <td className="p-4 font-bold text-slate-900">Convenience Stores (7-Eleven, Cheers)</td>
+                                        <td className="p-4 font-bold text-sky-700">S$70,000 – S$400,000</td>
+                                        <td className="p-4 text-slate-700">Turnkey lease/inventory models exist (note: Cheers requires Singapore Citizen / PR status).</td>
+                                    </tr>
+                                    <tr>
+                                        <td className="p-4 font-bold text-slate-900">Tuition &amp; Children&apos;s Enrichment</td>
+                                        <td className="p-4 font-bold text-sky-700">S$80,000 – S$250,000</td>
+                                        <td className="p-4 text-slate-700">Recurring term tuition; requires MOE / CPE registration depending on curriculum.</td>
+                                    </tr>
+                                    <tr>
+                                        <td className="p-4 font-bold text-slate-900">Quick-Service &amp; Casual Dining F&amp;B</td>
+                                        <td className="p-4 font-bold text-sky-700">S$200,000 – S$1,000,000+</td>
+                                        <td className="p-4 text-slate-700">Heavy M&amp;E exhaust/grease-trap fit-out, SFA food-shop licensing, and S$30K–S$65K reinstatement liability.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <h2 className="text-2xl sm:text-3xl font-black text-slate-950 tracking-tight pt-6">
+                            4. 5-Step Blueprint: How to Start &amp; Buy a Franchise in Singapore
+                        </h2>
+                        <ol className="list-decimal pl-6 space-y-3 text-base sm:text-lg text-slate-700">
+                            <li>
+                                <strong>Research Sectors &amp; Interview Former Franchisees:</strong> Visit outlets unannounced, check 2km local saturation, and speak independently with <em>both current and exited franchisees</em> about real net margins, outlet closures, and daily workload.
+                            </li>
+                            <li>
+                                <strong>Stress-Test Cash Flow &amp; Total Effective Fees:</strong> Model base rent, floating service charges, rent escalation, reinstatement accruals, and gross-sales royalties—and ring-fence 3–12 months of working capital.
+                            </li>
+                            <li>
+                                <strong>Engage a Singapore Commercial Lawyer Before Paying Deposits:</strong> Audit five clauses—<strong>territorial exclusivity</strong>, <strong>lease-term alignment</strong> (franchise term matching commercial lease duration), <strong>mandatory supplier pricing</strong>, <strong>renewal/transfer fees</strong>, and <strong>post-exit non-compete restraints</strong>.
+                            </li>
+                            <li>
+                                <strong>Incorporate via ACRA &amp; Verify Foreigner Eligibility:</strong> Register a <code>Pte. Ltd.</code> entity with ACRA to ring-fence liability and open a corporate bank account. Foreigners can own 100% of shares but require a locally resident director and a valid MOM pass (<strong>Employment Pass</strong> or <strong>EntrePass</strong>) to actively manage operations.
+                            </li>
+                            <li>
+                                <strong>Secure GoBusiness Permits, Fit-Out &amp; Training:</strong> Obtain sectoral approvals via GoBusiness (such as <strong>SFA</strong> food-shop licenses for F&amp;B or <strong>MOE/CPE</strong> registration for enrichment) before signing an unconditional lease, then complete brand-mandated fit-out and training.
+                            </li>
+                        </ol>
+
+                        <h2 className="text-2xl sm:text-3xl font-black text-slate-950 tracking-tight pt-6">
+                            5. Homegrown Singapore Brands vs. International Franchises
+                        </h2>
+                        <div className="overflow-x-auto my-6 rounded-2xl border border-slate-200 shadow-sm">
+                            <table className="w-full text-left border-collapse text-sm">
+                                <thead>
+                                    <tr className="bg-slate-900 text-white">
+                                        <th className="p-4 font-bold">Attribute</th>
+                                        <th className="p-4 font-bold text-teal-300">Homegrown SG Brands (e.g. Ya Kun, Old Chang Kee)</th>
+                                        <th className="p-4 font-bold">International Brands (e.g. Starbucks, Subway)</th>
+                                    </tr>
+                                </thead>
+                                <tbody className="divide-y divide-slate-200 bg-white">
+                                    <tr>
+                                        <td className="p-4 font-bold text-slate-900">Upfront Cost</td>
+                                        <td className="p-4 text-slate-700">Lower initial fees and modular local fit-out budgets</td>
+                                        <td className="p-4 text-slate-700">Higher entry fees and strict global build-out specs</td>
+                                    </tr>
+                                    <tr>
+                                        <td className="p-4 font-bold text-slate-900">Local Market Fit</td>
+                                        <td className="p-4 text-slate-700">Proven with Singapore tastes, heartland malls &amp; local supply chains</td>
+                                        <td className="p-4 text-slate-700">Strong global brand pull, especially in CBD / tourist hubs</td>
+                                    </tr>
+                                    <tr>
+                                        <td className="p-4 font-bold text-slate-900">Operational Flexibility</td>
+                                        <td className="p-4 text-slate-700">More adaptable to local consumer feedback</td>
+                                        <td className="p-4 text-slate-700">Rigid global SOPs and strict approved-supplier mandates</td>
+                                    </tr>
+                                    <tr>
+                                        <td className="p-4 font-bold text-slate-900">Support Structure</td>
+                                        <td className="p-4 text-slate-700">Can be leaner or founder-dependent</td>
+                                        <td className="p-4 text-slate-700">Institutional playbooks, often via a local Master Franchisee</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div className="p-6 sm:p-8 rounded-2xl bg-slate-950 text-white border border-slate-800 space-y-4 my-8">
+                            <span className="text-xs font-black uppercase tracking-wider text-sky-400 block">Next Steps for 2027 Franchise Buyers</span>
+                            <p className="text-sm sm:text-base text-slate-200 leading-relaxed m-0">
+                                Compare 159+ verified Singapore listings in our{' '}
+                                <Link href="/" className="text-sky-300 underline hover:text-sky-200 font-semibold">
+                                    Franchise Singapore Directory
+                                </Link>, and complete your financial due diligence with our{' '}
+                                <Link href="/insights/franchise-fee-singapore-how-to-price-initial-fee-royalty-rate-guide" className="text-sky-300 underline hover:text-sky-200 font-semibold">
+                                    Franchise Fee &amp; Royalty Guide
+                                </Link>{' '}
+                                and{' '}
+                                <Link href="/insights/negotiate-rent-free-fit-out-periods-commercial-lease-singapore" className="text-sky-300 underline hover:text-sky-200 font-semibold">
+                                    Rent-Free Fit-Out Negotiation Guide
+                                </Link>.
+                            </p>
+                        </div>
+                    </section>
+                </>
+            );
+        }
+    },
     'franchise-fee-singapore-how-to-price-initial-fee-royalty-rate-guide': {
         title: 'Franchise Fee Singapore (2026/2027 Guide): How to Price Your Initial Franchise Fee & Royalty Rate Without Breaking Unit Economics',
         description: 'Forensic guide by Chen Yong Lin on pricing initial franchise fees (S$10K–S$50K+) and ongoing royalties (4%–8%) in Singapore. Includes Shihlin Taiwan Street Snacks, 7-Eleven Singapore, and McDonald\'s benchmarks, 5 royalty models, SFRS(I) 15 accounting rules, and the 7 deadliest pricing pitfalls.',

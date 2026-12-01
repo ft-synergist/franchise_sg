@@ -60,6 +60,14 @@ const AUTHOR_ARTICLES: Record<string, Array<{ slug: string; title: string; descr
     ],
     'chen-yong-lin': [
         {
+            slug: 'how-to-start-and-buy-a-franchise-in-singapore-2027-guide-costs-traps',
+            title: 'How to Start & Buy a Franchise in Singapore (2027 Guide): Is 2027 the Right Time, Real Costs & 6 Hidden Traps',
+            description: 'Complete 2027 buyer guide by Chen Yong Lin on how to start and buy a franchise in Singapore: real startup capital tiers (S$50K–S$1M+), FLAsia 2027, 6 hidden legal and financial traps, ACRA/GoBusiness/SFA/MOE setup steps, and homegrown vs. international brand comparisons.',
+            date: 'December 15, 2026',
+            publishAt: '2026-12-15T08:00:00+08:00',
+            category: 'Buyer Due Diligence & Setup Guide',
+        },
+        {
             slug: 'franchise-fee-singapore-how-to-price-initial-fee-royalty-rate-guide',
             title: 'Franchise Fee Singapore (2026/2027 Guide): How to Price Your Initial Franchise Fee & Royalty Rate Without Breaking Unit Economics',
             description: 'Forensic guide by Chen Yong Lin on pricing initial franchise fees (S$10K–S$50K+) and ongoing royalties (4%–8%) in Singapore, including Shihlin Taiwan Street Snacks, 7-Eleven Singapore, and McDonald\'s benchmarks, 5 royalty models, and the 7 deadliest pricing pitfalls.',

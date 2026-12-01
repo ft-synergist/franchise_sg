@@ -23,6 +23,18 @@ export const metadata: Metadata = {
 
 const ARTICLES = [
     {
+        slug: 'how-to-start-and-buy-a-franchise-in-singapore-2027-guide-costs-traps',
+        title: 'How to Start & Buy a Franchise in Singapore (2027 Guide): Is 2027 the Right Time, Real Costs & 6 Hidden Traps',
+        description: 'Is 2027 the right time to buy a franchise in Singapore? Editor-in-Chief Chen Yong Lin breaks down real startup capital (S$50K–S$1M+), the 6 insider legal & financial traps (no Franchise Act/FDD, sub-franchisee layers, gross-sales royalties), a 5-step ACRA/GoBusiness/SFA launch blueprint, and homegrown vs. international brand comparisons.',
+        category: 'Buyer Due Diligence & Setup Guide',
+        categoryColor: 'bg-sky-50 text-sky-700 border-sky-200',
+        date: 'December 15, 2026',
+        publishAt: '2026-12-15T08:00:00+08:00',
+        authorName: 'Chen Yong Lin',
+        authorRole: 'Editor-in-Chief & Lead Analyst',
+        authorSlug: 'chen-yong-lin',
+    },
+    {
         slug: 'franchise-fee-singapore-how-to-price-initial-fee-royalty-rate-guide',
         title: 'Franchise Fee Singapore (2026/2027 Guide): How to Price Your Initial Franchise Fee & Royalty Rate Without Breaking Unit Economics',
         description: 'How much should a Singapore franchise charge in upfront fees (S$10K–S$50K+) and ongoing royalties (4%–8%)? Editor-in-Chief Chen Yong Lin breaks down real Singapore benchmarks (Shihlin Taiwan Street Snacks, 7-Eleven Singapore), McDonald\'s global model, 5 royalty structures, SFRS(I) 15 accounting rules, and the 7 deadliest fee pricing pitfalls.',
