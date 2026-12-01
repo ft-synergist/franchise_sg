@@ -100,6 +100,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
         // 3. Editorial articles tracking (under /insights/)
         const staticEditorialSlugs = [
+            ...(new Date('2026-12-08T08:00:00+08:00').getTime() <= Date.now()
+                ? ['franchise-fee-singapore-how-to-price-initial-fee-royalty-rate-guide']
+                : []),
             ...(new Date('2026-12-01T08:00:00+08:00').getTime() <= Date.now()
                 ? ['singapore-asean-franchise-trends-2027-forensic-outlook-sectors-unit-economics']
                 : []),

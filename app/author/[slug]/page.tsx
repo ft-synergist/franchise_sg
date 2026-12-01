@@ -60,6 +60,14 @@ const AUTHOR_ARTICLES: Record<string, Array<{ slug: string; title: string; descr
     ],
     'chen-yong-lin': [
         {
+            slug: 'franchise-fee-singapore-how-to-price-initial-fee-royalty-rate-guide',
+            title: 'Franchise Fee Singapore (2026/2027 Guide): How to Price Your Initial Franchise Fee & Royalty Rate Without Breaking Unit Economics',
+            description: 'Forensic guide by Chen Yong Lin on pricing initial franchise fees (S$10K–S$50K+) and ongoing royalties (4%–8%) in Singapore, including Shihlin Taiwan Street Snacks, 7-Eleven Singapore, and McDonald\'s benchmarks, 5 royalty models, and the 7 deadliest pricing pitfalls.',
+            date: 'December 8, 2026',
+            publishAt: '2026-12-08T08:00:00+08:00',
+            category: 'Financial Strategy & Unit Economics',
+        },
+        {
             slug: 'singapore-asean-franchise-trends-2027-forensic-outlook-sectors-unit-economics',
             title: 'Singapore & ASEAN Franchise Trends 2027: Forensic Outlook on the 10 High-Conviction Sectors, Unit Economics & Capital Shifts',
             description: 'Forensic 2027 franchise outlook for Singapore, ASEAN, and APAC by Chen Yong Lin. Evaluates the 10 high-conviction sectors—micro-kiosks, functional beverages, Halal Asian food, senior care, STEM/AI enrichment, boutique wellness, pet care, urban home organizing, IP licensing, and AI-enabled operations.',

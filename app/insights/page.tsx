@@ -23,6 +23,18 @@ export const metadata: Metadata = {
 
 const ARTICLES = [
     {
+        slug: 'franchise-fee-singapore-how-to-price-initial-fee-royalty-rate-guide',
+        title: 'Franchise Fee Singapore (2026/2027 Guide): How to Price Your Initial Franchise Fee & Royalty Rate Without Breaking Unit Economics',
+        description: 'How much should a Singapore franchise charge in upfront fees (S$10K–S$50K+) and ongoing royalties (4%–8%)? Editor-in-Chief Chen Yong Lin breaks down real Singapore benchmarks (Shihlin Taiwan Street Snacks, 7-Eleven Singapore), McDonald\'s global model, 5 royalty structures, SFRS(I) 15 accounting rules, and the 7 deadliest fee pricing pitfalls.',
+        category: 'Financial Strategy & Unit Economics',
+        categoryColor: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+        date: 'December 8, 2026',
+        publishAt: '2026-12-08T08:00:00+08:00',
+        authorName: 'Chen Yong Lin',
+        authorRole: 'Editor-in-Chief & Lead Analyst',
+        authorSlug: 'chen-yong-lin',
+    },
+    {
         slug: 'singapore-asean-franchise-trends-2027-forensic-outlook-sectors-unit-economics',
         title: 'Singapore & ASEAN Franchise Trends 2027: Forensic Outlook on the 10 High-Conviction Sectors, Unit Economics & Capital Shifts',
         description: 'Heading into 2027, capital across Singapore and ASEAN is rotating from high-overhead dine-in retail into micro-format kiosks, functional beverages, Halal regional Asian food, super-aged senior care, STEM/AI enrichment, boutique longevity wellness, and AI-enabled multi-unit systems. Editor-in-Chief Chen Yong Lin filters global 2027 hype against real Singapore unit economics.',

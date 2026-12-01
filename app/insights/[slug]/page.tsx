@@ -13,6 +13,252 @@ interface PageProps {
 // ARTICLE DATA ARCHITECTURE
 // ==========================================
 const insightsMap: Record<string, { title: string; description: string; publishAt?: string; faqs?: Array<{ question: string; answer: string }>; content: () => React.JSX.Element }> = {
+    'franchise-fee-singapore-how-to-price-initial-fee-royalty-rate-guide': {
+        title: 'Franchise Fee Singapore (2026/2027 Guide): How to Price Your Initial Franchise Fee & Royalty Rate Without Breaking Unit Economics',
+        description: 'Forensic guide by Chen Yong Lin on pricing initial franchise fees (S$10K–S$50K+) and ongoing royalties (4%–8%) in Singapore. Includes Shihlin Taiwan Street Snacks, 7-Eleven Singapore, and McDonald\'s benchmarks, 5 royalty models, SFRS(I) 15 accounting rules, and the 7 deadliest pricing pitfalls.',
+        publishAt: '2026-12-08T08:00:00+08:00',
+        faqs: [
+            {
+                question: "What is the typical franchise fee and royalty rate in Singapore?",
+                answer: "In Singapore, initial franchise fees commonly range from S$10,000 to S$50,000+ depending on brand maturity and onboarding intensity (for example, S$30,000 for Shihlin Taiwan Street Snacks and from S$30,000 for 7-Eleven Singapore). Ongoing royalties typically sit between 4% and 8% of monthly gross sales, alongside a separate 1%–4% advertising and promotion (A&P) fund."
+            },
+            {
+                question: "Should royalties be calculated on gross sales or gross profit?",
+                answer: "Most F&B and service franchises use a percentage of gross sales (4%–8%) because it is simple to verify via POS telemetry and scales with revenue. However, multi-SKU retail chains with wide product-margin spreads—such as 7-Eleven Singapore—often use a progressive gross-profit split so franchisees are not over-taxed on low-margin staple items."
+            },
+            {
+                question: "What should be excluded from 'Gross Sales' when calculating franchise royalties in Singapore?",
+                answer: "A well-drafted Singapore franchise agreement should explicitly define Gross Sales to exclude 9% GST, customer refunds and voided orders, approved discounts, gift card sales (counted upon redemption), and clarify how 25%–32% third-party delivery platform commissions (GrabFood, Foodpanda, Deliveroo) are treated."
+            },
+            {
+                question: "Why should the marketing (A&P) fund be kept separate from the base royalty fee?",
+                answer: "Separating the brand marketing fund (typically 1%–4% of gross sales) from core operating royalties ensures financial transparency, prevents disputes over whether marketing contributions are being diverted to headquarters overhead, and guarantees dedicated budget for system-wide brand campaigns."
+            },
+            {
+                question: "How should a franchisor account for initial franchise fees in Singapore?",
+                answer: "Under Singapore financial reporting standards (SFRS(I) 15 / IFRS 15), initial franchise fees are generally recognized over the duration of the franchise agreement as performance obligations are delivered, rather than booked as immediate Day-1 profit, while ongoing royalties are recognized as franchisee sales occur."
+            }
+        ],
+        content: () => {
+            const author = EDITORS['chen-yong-lin'];
+            return (
+                <>
+                    <header className="bg-gradient-to-r from-emerald-950 via-slate-950 to-slate-950 text-white py-20 px-6 border-b border-slate-800 -mx-8 sm:-mx-12 -mt-8 sm:-mt-12 mb-12 rounded-t-3xl">
+                        <div className="max-w-4xl mx-auto px-4 text-left">
+                            <div className="mb-6 inline-flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/20 px-3 py-1 rounded-full">
+                                <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
+                                <span className="text-xs font-semibold text-emerald-300 uppercase tracking-wider">Financial Strategy &amp; Unit Economics</span>
+                            </div>
+                            <div className="mb-2">
+                                <span className="text-base font-bold uppercase tracking-wider text-emerald-400 block">Insights:</span>
+                            </div>
+                            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white max-w-4xl leading-tight">
+                                Franchise Fee Singapore (2026/2027 Guide): How to Price Your Initial Franchise Fee &amp; Royalty Rate Without Breaking Unit Economics
+                            </h1>
+                            <div className="flex flex-wrap items-center gap-y-4 gap-x-8 text-xs font-semibold uppercase tracking-wider text-slate-400 border-t border-slate-800/80 mt-8 pt-6">
+                                <Link href={`/author/${author?.slug || 'chen-yong-lin'}`} className="flex items-center gap-3 group">
+                                    <div className="w-9 h-9 rounded-xl bg-emerald-700 text-white font-black text-xs flex items-center justify-center shrink-0 border border-emerald-500">
+                                        {author?.initials || 'CYL'}
+                                    </div>
+                                    <div>
+                                        <strong className="text-white font-bold text-sm normal-case group-hover:text-emerald-300 transition-colors">{author?.name || 'Chen Yong Lin'}</strong>
+                                        <span className="text-slate-400 font-normal normal-case"> · {author?.role || 'Editor-in-Chief & Lead Analyst'}</span>
+                                    </div>
+                                </Link>
+                                <div className="sm:ml-auto">
+                                    <span className="text-slate-500 block text-[10px] mb-0.5">Published On</span>
+                                    <time className="text-slate-200 font-bold normal-case text-sm">8 December 2026</time>
+                                </div>
+                            </div>
+                        </div>
+                    </header>
+
+                    <section className="prose prose-slate max-w-none text-slate-800 text-lg sm:text-xl font-normal leading-relaxed space-y-8 text-left">
+                        <div className="p-6 sm:p-8 rounded-2xl bg-slate-900 text-white border border-slate-800 space-y-3">
+                            <span className="text-xs font-black uppercase tracking-wider text-emerald-400 block">Executive Audit Summary</span>
+                            <p className="text-base sm:text-lg text-slate-200 leading-relaxed m-0">
+                                Whether you are a Singapore SME founder structuring your first franchise offering or a prospective franchisee auditing a disclosure packet, <strong>fee architecture makes or breaks multi-unit survival</strong>.
+                            </p>
+                            <p className="text-sm sm:text-base text-slate-300 leading-relaxed m-0 pt-2">
+                                The cardinal rule of institutional franchise pricing is simple: <strong>model the franchisee&apos;s store-level unit economics first, not your headquarters wish list.</strong> In Singapore&apos;s high-rent retail environment, healthy franchised outlets typically target <strong>8%–15% net margins in Year 2</strong> and <strong>12%–20% at maturity</strong>. If your combined initial fee, recurring royalty (commonly <strong>4%–8% of gross sales</strong>), advertising fund (<strong>1%–4%</strong>), and supply-chain mark-ups compress a franchisee below sustainable payback, expansion stalls—no matter how strong your brand looks.
+                            </p>
+                        </div>
+
+                        <h2 className="text-2xl sm:text-3xl font-black text-slate-950 tracking-tight pt-4">
+                            1. How to Price the Initial Franchise Fee (S$10,000 – S$50,000+ in Singapore)
+                        </h2>
+                        <p>
+                            The <strong>initial franchise fee</strong> is a one-time upfront payment granting brand access, territory rights, operations manuals, training, and pre-opening launch support. It is <strong>not</strong> meant to be the franchisor&apos;s primary profit centre.
+                        </p>
+                        <ul className="list-disc pl-6 space-y-3 text-base sm:text-lg text-slate-700">
+                            <li>
+                                <strong>Recover Real Onboarding Costs (Without Gouging):</strong> Tally your direct pre-opening expenses—recruitment and vetting, site selection review, commercial lease support, initial staff training, and launch supervision. Price the initial fee to recover these costs cleanly while screening for committed, adequately capitalized operators.
+                            </li>
+                            <li>
+                                <strong>Account for Total Startup Capital:</strong> Never view the franchise fee in isolation. A <code>S$30,000</code> initial fee feels light inside a <code>S$300,000</code> mall F&amp;B build-out, but heavy inside a <code>S$50,000</code> lean service franchise. High-capex concepts routinely pair moderate upfront fees with scalable ongoing royalties to protect payback horizons.
+                            </li>
+                            <li>
+                                <strong>Plan Accounting &amp; Revenue Recognition Early:</strong> Under Singapore financial reporting standards (<strong>SFRS(I) 15 / IFRS 15</strong>), initial franchise fees are generally <strong>recognized over the contract term</strong> as performance obligations are satisfied—not booked as instant Day-1 profit.
+                            </li>
+                        </ul>
+
+                        <h2 className="text-2xl sm:text-3xl font-black text-slate-950 tracking-tight pt-6">
+                            2. How to Price &amp; Structure Your Ongoing Royalty Rate
+                        </h2>
+                        <p>
+                            Ongoing royalties (billed weekly or monthly) fund continuous field coaching, manual updates, R&amp;D, quality audits, technology platforms, and headquarters operations. Before picking a percentage, <strong>stress-test a realistic 3-scenario store P&amp;L (Low, Base, and High revenue)</strong> incorporating Singapore mall rent (18%–25%), labour/manpower quotas, COGS, and utilities.
+                        </p>
+
+                        <div className="overflow-x-auto my-6 rounded-2xl border border-slate-200 shadow-sm">
+                            <table className="w-full text-left border-collapse text-sm">
+                                <thead>
+                                    <tr className="bg-slate-900 text-white">
+                                        <th className="p-4 font-bold">Royalty Structure</th>
+                                        <th className="p-4 font-bold text-emerald-300">Typical Benchmark</th>
+                                        <th className="p-4 font-bold">Best-Fit Model</th>
+                                        <th className="p-4 font-bold">Strategic Pros &amp; Cons</th>
+                                    </tr>
+                                </thead>
+                                <tbody className="divide-y divide-slate-200 bg-white">
+                                    <tr>
+                                        <td className="p-4 font-bold text-slate-900">1. Flat % of Gross Sales</td>
+                                        <td className="p-4 font-bold text-emerald-700">4% – 8% (avg. ~5%–6%)</td>
+                                        <td className="p-4 text-slate-700">F&amp;B kiosks, QSRs, retail, enrichment</td>
+                                        <td className="p-4 text-slate-700">Simple to track via POS; scales with revenue. Must be stress-tested against low-margin months.</td>
+                                    </tr>
+                                    <tr>
+                                        <td className="p-4 font-bold text-slate-900">2. Progressive Gross-Profit Split</td>
+                                        <td className="p-4 font-bold text-emerald-700">Tiered share of gross profit</td>
+                                        <td className="p-4 text-slate-700">Convenience retail (e.g. 7-Eleven SG)</td>
+                                        <td className="p-4 text-slate-700">Ties franchisor income directly to actual product-mix margins rather than raw top-line volume.</td>
+                                    </tr>
+                                    <tr>
+                                        <td className="p-4 font-bold text-slate-900">3. Decreasing / Increasing Tiers</td>
+                                        <td className="p-4 font-bold text-emerald-700">e.g. 6% &rarr; 4.5% above S$60K/mo</td>
+                                        <td className="p-4 text-slate-700">High-volume multi-unit F&amp;B &amp; prime malls</td>
+                                        <td className="p-4 text-slate-700">Decreasing tiers reward top operators; increasing tiers capture upside in prime territories.</td>
+                                    </tr>
+                                    <tr>
+                                        <td className="p-4 font-bold text-slate-900">4. Fixed Periodic Fee / Floor</td>
+                                        <td className="p-4 font-bold text-emerald-700">S$1,500 – S$3,500/mo</td>
+                                        <td className="p-4 text-slate-700">Home-based, B2B, mobile &amp; lean services</td>
+                                        <td className="p-4 text-slate-700">Predictable HQ cash flow and strong top-line incentive, but can strain operators in slow months.</td>
+                                    </tr>
+                                    <tr>
+                                        <td className="p-4 font-bold text-slate-900">5. Per-Transaction / Unit Fee</td>
+                                        <td className="p-4 font-bold text-emerald-700">Fixed S$ per order / booking</td>
+                                        <td className="p-4 text-slate-700">Automated kiosks, clinics, car services</td>
+                                        <td className="p-4 text-slate-700">Automated via cloud POS; eliminates disputes over bundled discounts.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <h2 className="text-2xl sm:text-3xl font-black text-slate-950 tracking-tight pt-6">
+                            3. Real Singapore &amp; Global Franchise Fee Benchmarks
+                        </h2>
+                        <div className="overflow-x-auto my-6 rounded-2xl border border-slate-200 shadow-sm">
+                            <table className="w-full text-left border-collapse text-sm">
+                                <thead>
+                                    <tr className="bg-slate-900 text-white">
+                                        <th className="p-4 font-bold">Brand Benchmark</th>
+                                        <th className="p-4 font-bold text-emerald-300">Initial Fee</th>
+                                        <th className="p-4 font-bold">Ongoing Royalty</th>
+                                        <th className="p-4 font-bold">Min. Capital</th>
+                                        <th className="p-4 font-bold">Why the Architecture Works</th>
+                                    </tr>
+                                </thead>
+                                <tbody className="divide-y divide-slate-200 bg-white">
+                                    <tr>
+                                        <td className="p-4 font-bold text-slate-900">Shihlin Taiwan Street Snacks (SG)</td>
+                                        <td className="p-4 font-bold text-emerald-700">S$30,000</td>
+                                        <td className="p-4 text-slate-700">5% monthly gross sales</td>
+                                        <td className="p-4 text-slate-700">S$300,000</td>
+                                        <td className="p-4 text-slate-700">Modest S$30K entry fee relative to fit-out capex lowers entry friction while 5% aligns HQ with store volume.</td>
+                                    </tr>
+                                    <tr>
+                                        <td className="p-4 font-bold text-slate-900">
+                                            <Link href="/franchise/7-eleven-singapore" className="text-teal-700 underline hover:text-teal-800">7-Eleven Singapore</Link>
+                                        </td>
+                                        <td className="p-4 font-bold text-emerald-700">From S$30,000</td>
+                                        <td className="p-4 text-slate-700">Progressive gross-profit split</td>
+                                        <td className="p-4 text-slate-700">From S$75,000 (~S$40K working cap)</td>
+                                        <td className="p-4 text-slate-700">Ties ongoing fees to actual gross-margin performance across multi-SKU convenience mixes.</td>
+                                    </tr>
+                                    <tr>
+                                        <td className="p-4 font-bold text-slate-900">McDonald&apos;s (Global)</td>
+                                        <td className="p-4 font-bold text-emerald-700">US$45,000 (20-yr)</td>
+                                        <td className="p-4 text-slate-700">4%–5% gross sales + 4%+ A&amp;P</td>
+                                        <td className="p-4 text-slate-700">Plus master-lease rent layer</td>
+                                        <td className="p-4 text-slate-700">Modest entry screens committed operators while compounding recurring income via revenue-linked fees &amp; site control.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <h2 className="text-2xl sm:text-3xl font-black text-slate-950 tracking-tight pt-6">
+                            4. Separate Ancillary Fees &amp; Define &ldquo;Gross Sales&rdquo; Precisely
+                        </h2>
+                        <ul className="list-disc pl-6 space-y-3 text-base sm:text-lg text-slate-700">
+                            <li>
+                                <strong>Ring-Fence the Marketing / A&amp;P Fund (1% – 4% of Sales):</strong> Track advertising and promotion contributions separately from operating royalties so franchisees see clearly that marketing dollars fund brand building, not HQ salaries.
+                            </li>
+                            <li>
+                                <strong>Disclose All Ancillary Charges Upfront:</strong> Schedule POS/technology subscriptions, transfer fees, renewal fees, central-kitchen logistics mark-ups, and additional training costs transparently before signing.
+                            </li>
+                            <li>
+                                <strong>Define &ldquo;Gross Sales&rdquo; in Black and White:</strong> Explicitly state exclusions—specifically <strong>9% Singapore GST</strong>, customer refunds, staff discounts, gift card redemptions, and crucially <strong>third-party delivery aggregator commissions (GrabFood, Foodpanda, Deliveroo taking 25%–32%)</strong>. Charging a 6% royalty on gross platform prices before aggregator deductions silently turns a 6% royalty into an effective <strong>8.5%–9% drain</strong> on net store revenue.
+                            </li>
+                        </ul>
+
+                        <h2 className="text-2xl sm:text-3xl font-black text-slate-950 tracking-tight pt-6">
+                            5. The 7 Deadliest Pitfalls When Pricing Franchise Fees &amp; Royalties
+                        </h2>
+                        <div className="space-y-4 my-6">
+                            <div className="p-5 rounded-2xl bg-rose-50/60 border border-rose-200">
+                                <p className="m-0 text-base text-slate-800"><strong>1. Underpricing the Initial Fee Out of Discomfort:</strong> Setting upfront fees too low (&lt;S$10K) signals weak system value, attracts under-capitalized operators, and starves HQ of onboarding capital.</p>
+                            </div>
+                            <div className="p-5 rounded-2xl bg-rose-50/60 border border-rose-200">
+                                <p className="m-0 text-base text-slate-800"><strong>2. Relying on Pure-Fee or Pure-Royalty Extremes:</strong> Pure upfront fees turn franchising into a one-off sale with zero support incentive; pure royalties leave HQ underfunded during launch.</p>
+                            </div>
+                            <div className="p-5 rounded-2xl bg-rose-50/60 border border-rose-200">
+                                <p className="m-0 text-base text-slate-800"><strong>3. Ad-Hoc Fee Discounting:</strong> Informal discounts erode network trust and create disclosure friction when new franchisees discover unequal terms. Standardize multi-unit incentives in writing.</p>
+                            </div>
+                            <div className="p-5 rounded-2xl bg-rose-50/60 border border-rose-200">
+                                <p className="m-0 text-base text-slate-800"><strong>4. Ignoring Cumulative Layered Fees:</strong> A 5% royalty plus a 2% A&amp;P fund, S$450/mo POS fee, and 20% central-kitchen mark-up can silently overwhelm store EBITDA. Always audit Total Effective Fee Burden.</p>
+                            </div>
+                            <div className="p-5 rounded-2xl bg-rose-50/60 border border-rose-200">
+                                <p className="m-0 text-base text-slate-800"><strong>5. Gross-Sales Royalties Without Cash-Flow Timing Checks:</strong> Gross-sales fees apply even during low-margin or high-expense months; align weekly/monthly billing cadence to avoid triggering defaults.</p>
+                            </div>
+                            <div className="p-5 rounded-2xl bg-rose-50/60 border border-rose-200">
+                                <p className="m-0 text-base text-slate-800"><strong>6. Pricing Before Validating a Multi-Outlet Pilot:</strong> Never price fees off a single flagship P&amp;L. Validate repeatable unit economics across at least 2–3 locations first.</p>
+                            </div>
+                            <div className="p-5 rounded-2xl bg-rose-50/60 border border-rose-200">
+                                <p className="m-0 text-base text-slate-800"><strong>7. Failing to Budget for Ongoing System Reinvestment:</strong> Royalties must continuously fund R&amp;D, POS telemetry, and field coaching so franchisees see real value at renewal.</p>
+                            </div>
+                        </div>
+
+                        <div className="p-6 sm:p-8 rounded-2xl bg-slate-950 text-white border border-slate-800 space-y-4 my-8">
+                            <span className="text-xs font-black uppercase tracking-wider text-emerald-400 block">Pre-Launch Fee Stress-Test &amp; Advisory Resources</span>
+                            <p className="text-sm sm:text-base text-slate-200 leading-relaxed m-0">
+                                Before locking your fee schedule or signing an FDD in Singapore, benchmark against our{' '}
+                                <Link href="/insights/singapore-fb-franchise-capital-payback-audit-2026" className="text-emerald-300 underline hover:text-emerald-200 font-semibold">
+                                    2026 Singapore F&amp;B Capital &amp; Payback Audit
+                                </Link>{' '}
+                                and{' '}
+                                <Link href="/insights/500-outlet-blueprint-how-profitable-singapore-brands-scale-global-franchises-2026" className="text-emerald-300 underline hover:text-emerald-200 font-semibold">
+                                    The 500-Outlet Global Scaling Blueprint
+                                </Link>. Qualifying Singapore SMEs structuring their franchise financial model and legal agreements can also tap up to 50% co-funding via{' '}
+                                <a href="https://www.ftsynergist.com/franchise-consultant" target="_blank" rel="noopener" className="text-emerald-300 underline hover:text-emerald-200 font-semibold">
+                                    FT Synergist Franchise Advisory
+                                </a>.
+                            </p>
+                        </div>
+                    </section>
+                </>
+            );
+        }
+    },
     'singapore-asean-franchise-trends-2027-forensic-outlook-sectors-unit-economics': {
         title: 'Singapore & ASEAN Franchise Trends 2027: Forensic Outlook on the 10 High-Conviction Sectors, Unit Economics & Capital Shifts',
         description: 'Forensic 2027 franchise outlook for Singapore, ASEAN, and APAC by Chen Yong Lin. Evaluates the 10 high-conviction sectors—micro-kiosks, functional beverages, Halal Asian food, senior care, STEM/AI enrichment, boutique wellness, pet care, urban home organizing, IP licensing, and AI-enabled operations.',
