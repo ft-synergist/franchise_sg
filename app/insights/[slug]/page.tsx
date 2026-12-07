@@ -842,7 +842,7 @@ const insightsMap: Record<string, { title: string; description: string; publishA
     'franchise-fee-singapore-how-to-price-initial-fee-royalty-rate-guide': {
         title: 'Franchise Fee Singapore (2026/2027 Guide): How to Price Your Initial Franchise Fee & Royalty Rate Without Breaking Unit Economics',
         description: 'Forensic guide by Chen Yong Lin on pricing initial franchise fees (S$10K–S$50K+) and ongoing royalties (4%–8%) in Singapore. Includes Shihlin Taiwan Street Snacks, 7-Eleven Singapore, and McDonald\'s benchmarks, 5 royalty models, SFRS(I) 15 accounting rules, and the 7 deadliest pricing pitfalls.',
-        publishAt: '2026-12-08T08:00:00+08:00',
+        publishAt: '2026-12-07T09:30:00+08:00',
         faqs: [
             {
                 question: "What is the typical franchise fee and royalty rate in Singapore?",
@@ -893,7 +893,7 @@ const insightsMap: Record<string, { title: string; description: string; publishA
                                 </Link>
                                 <div className="sm:ml-auto">
                                     <span className="text-slate-500 block text-[10px] mb-0.5">Published On</span>
-                                    <time className="text-slate-200 font-bold normal-case text-sm">8 December 2026</time>
+                                    <time className="text-slate-200 font-bold normal-case text-sm">7 December 2026</time>
                                 </div>
                             </div>
                         </div>
