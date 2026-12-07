@@ -52,8 +52,8 @@ const AUTHOR_ARTICLES: Record<string, Array<{ slug: string; title: string; descr
         },
         {
             slug: 'vending-machine-illusion-singapore-franchise-lease',
-            title: 'The $200,000 Vending Machine Illusion: What Singapore’s Retail Scandals Must Teach Franchise Buyers About Their Leases',
-            description: 'As automated retail scandals shock local investors, commercial property strategist Maggie Png breaks down the 5-point Singapore lease audit every franchisee needs before signing.',
+            title: 'Singapore Condo & Retail Vending Machine Lawsuit: S$200K Lease Audit',
+            description: "From CloudRetail's S$200K+ losses and Vendshare criminal charges to unverified condo & mall sites: Maggie Png's 5-point Singapore lease audit before you sign.",
             date: 'July 31, 2026',
             category: 'Commercial Leasing Audit',
         }

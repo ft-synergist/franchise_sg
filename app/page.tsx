@@ -735,7 +735,7 @@ export default async function FranchiseDirectoryHome() {
                 <div>
                   <div className="text-xs font-semibold text-teal-300">Lease Due Diligence</div>
                   <div className="text-sm font-bold text-white group-hover:text-teal-200 mt-1 line-clamp-2">
-                    The S$200,000 Vending Machine Illusion: 5-Point Lease Audit
+                    Singapore Condo &amp; Retail Vending Machine Lawsuit: S$200K Lease Audit
                   </div>
                 </div>
                 <div className="text-[11px] text-slate-400 mt-3 flex items-center gap-1">

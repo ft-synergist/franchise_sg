@@ -3201,8 +3201,22 @@ const insightsMap: Record<string, { title: string; description: string; publishA
         )
     },
     'vending-machine-illusion-singapore-franchise-lease': {
-        title: 'The $200,000 Vending Machine Illusion: What Singapore’s Retail Scandals Must Teach Franchise Buyers About Their Leases',
-        description: 'As automated retail scandals shock local investors, commercial property strategist Maggie Png breaks down the 5-point Singapore lease audit every franchisee needs before signing.',
+        title: 'Singapore Condo & Retail Vending Machine Lawsuit: S$200K Lease Audit',
+        description: "From CloudRetail's S$200K+ losses and Vendshare criminal charges to unverified condo & mall sites: Maggie Png's 5-point Singapore lease audit before you sign.",
+        faqs: [
+            {
+                question: "What happened in Singapore's vending machine lawsuits and scandals (CloudRetail & Vendshare)?",
+                answer: "High-profile automated retail failures in Singapore—including the collapse of CloudRetail, where investors allegedly lost over S$200,000 on machines that never materialized, and dozens of criminal cheating charges linked to Vendshare coffee vending co-ownership schemes—highlighted the danger of paying capital before verifying physical equipment and executed site agreements."
+            },
+            {
+                question: "How can investors verify a Singapore condo (MCST) or commercial vending machine placement before paying?",
+                answer: "Never rely on WhatsApp screenshots or pitch-deck promises of 'confirmed' condo lobbies or mall spots. Demand to inspect the executed tenancy or MCST license agreement directly, confirm who holds the master lease or license, and verify approval with the building management before transferring deposits."
+            },
+            {
+                question: "How does Singapore's mandatory FTIC Code of Conduct protect retail franchise tenants?",
+                answer: "Since February 1, 2024, the Fair Tenancy Industry Committee (FTIC) Code of Conduct mandates upfront disclosure of all bundled rent, service, and A&P charges, caps security deposits at three months' gross rent for qualifying retail spaces up to 5,000 sq ft (up to 3-year terms), and requires at least 6 months' notice plus compensation for redevelopment pre-termination."
+            }
+        ],
         content: () => {
             const author = EDITORS['maggie-png'];
             return (
@@ -3217,8 +3231,11 @@ const insightsMap: Record<string, { title: string; description: string; publishA
                                 <span className="text-base font-bold uppercase tracking-wider text-teal-400 block">Insights:</span>
                             </div>
                             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white max-w-4xl leading-tight">
-                                The $200,000 Vending Machine Illusion: What Singapore’s Retail Scandals Must Teach Franchise Buyers About Their Leases
+                                Singapore Condo &amp; Retail Vending Machine Lawsuit: S$200K Lease Audit
                             </h1>
+                            <p className="text-base sm:text-lg text-slate-300 font-medium mt-3 max-w-3xl leading-snug">
+                                The $200,000 Vending Machine Illusion: What Singapore’s Retail Scandals Must Teach Franchise Buyers About Their Leases
+                            </p>
                             <div className="flex flex-wrap items-center gap-y-4 gap-x-8 text-xs font-semibold uppercase tracking-wider text-slate-400 border-t border-slate-800/80 mt-8 pt-6">
                                 <Link href={`/author/${author?.slug || 'maggie-png'}`} className="flex items-center gap-3 group">
                                     <div className="w-9 h-9 rounded-xl bg-teal-700 text-white font-black text-xs flex items-center justify-center shrink-0 border border-teal-500">
@@ -3347,6 +3364,32 @@ const insightsMap: Record<string, { title: string; description: string; publishA
                         <p className="font-bold text-slate-950 text-2xl tracking-tight pt-2">
                             Go see the lease, not just the pitch deck.
                         </p>
+
+                        <hr className="my-10 border-slate-200" />
+
+                        <h2 className="text-2xl sm:text-3xl font-black text-slate-950 tracking-tight">
+                            Frequently Asked Questions: Singapore Vending Machine Lawsuits &amp; Lease Verification
+                        </h2>
+                        <div className="space-y-4">
+                            <div className="p-5 rounded-xl bg-slate-50 border border-slate-200">
+                                <h3 className="text-base font-bold text-slate-950 m-0 mb-2">1. What happened in Singapore&rsquo;s vending machine lawsuits and scandals (CloudRetail &amp; Vendshare)?</h3>
+                                <p className="text-sm sm:text-base text-slate-700 m-0">
+                                    High-profile automated retail failures in Singapore—including the collapse of CloudRetail, where investors allegedly lost over S$200,000 on machines that never materialized, and dozens of criminal cheating charges linked to Vendshare coffee vending co-ownership schemes—highlighted the danger of paying capital before verifying physical equipment and executed site agreements.
+                                </p>
+                            </div>
+                            <div className="p-5 rounded-xl bg-slate-50 border border-slate-200">
+                                <h3 className="text-base font-bold text-slate-950 m-0 mb-2">2. How can investors verify a Singapore condo (MCST) or commercial vending machine placement before paying?</h3>
+                                <p className="text-sm sm:text-base text-slate-700 m-0">
+                                    Never rely on WhatsApp screenshots or pitch-deck promises of &lsquo;confirmed&rsquo; condo lobbies or mall spots. Demand to inspect the executed tenancy or MCST license agreement directly, confirm who holds the master lease or license, and verify approval with the building management before transferring deposits.
+                                </p>
+                            </div>
+                            <div className="p-5 rounded-xl bg-slate-50 border border-slate-200">
+                                <h3 className="text-base font-bold text-slate-950 m-0 mb-2">3. How does Singapore&rsquo;s mandatory FTIC Code of Conduct protect retail franchise tenants?</h3>
+                                <p className="text-sm sm:text-base text-slate-700 m-0">
+                                    Since February 1, 2024, the Fair Tenancy Industry Committee (FTIC) Code of Conduct mandates upfront disclosure of all bundled rent, service, and A&amp;P charges, caps security deposits at three months&rsquo; gross rent for qualifying retail spaces up to 5,000 sq ft (up to 3-year terms), and requires at least 6 months&rsquo; notice plus compensation for redevelopment pre-termination.
+                                </p>
+                            </div>
+                        </div>
 
                         {/* Due Diligence & Verified Directory Bridge */}
                         <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8 text-white my-8 space-y-4">
