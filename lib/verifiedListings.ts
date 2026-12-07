@@ -18,6 +18,8 @@ export interface VerifiedListing {
     description: string;
     verified_source: string;
     verification_notes: string;
+    seo_title?: string;
+    seo_description?: string;
 }
 
 export const VERIFIED_LISTINGS: Record<string, VerifiedListing> = {
@@ -59,7 +61,9 @@ export const VERIFIED_LISTINGS: Record<string, VerifiedListing> = {
         projected_roi_text: '25% – 35% ROI',
         description: 'Anytime Fitness is the world’s largest 24-hour co-ed fitness club chain. In Asia, it is spearheaded by master franchisee Inspire Brands Asia. The club model features 24/7 keycard security access, recurring member subscription cash flows, and lean on-site staffing requirements.',
         verified_source: 'https://www.anytimefitness.sg / https://www.inspirebrandsasia.com / FLA Singapore',
-        verification_notes: 'Total startup investment varies between S$400K and S$600K depending on floor plate (4,000–6,000 sq ft) and commercial equipment leasing.'
+        verification_notes: 'Total startup investment varies between S$400K and S$600K depending on floor plate (4,000–6,000 sq ft) and commercial equipment leasing.',
+        seo_title: 'Anytime Fitness Franchise Cost Singapore: S$450K & S$60K Fee',
+        seo_description: 'Anytime Fitness Singapore franchise cost: S$450,000–S$600,000 startup capital, S$60,000 franchise fee, ~US$1,500/mo fixed fee & 24–36 mo payback. Audit ROI.'
     },
     'arnolds-fried-chicken': {
         slug: 'arnolds-fried-chicken',
@@ -620,7 +624,9 @@ export const VERIFIED_LISTINGS: Record<string, VerifiedListing> = {
         projected_roi_text: '30% – 45% ROI',
         description: 'Luckin Coffee is a tech-driven coffee retail giant utilizing 100% mobile app ordering, automated espresso extraction, and high-efficiency pick-up kiosks. In Singapore, all 35+ locations are directly owned and managed by the corporate group.',
         verified_source: 'https://www.luckincoffee.com / Corporate SEC/Public Regulatory Filings',
-        verification_notes: 'Corporate direct operation model in Singapore; individual single-unit franchising is not offered.'
+        verification_notes: 'Corporate direct operation model in Singapore; individual single-unit franchising is not offered.',
+        seo_title: 'Luckin Coffee Franchise Cost Singapore: S$200K? (2026 Reality)',
+        seo_description: 'Can you buy a Luckin Coffee franchise in Singapore? All 35+ SG outlets are 100% corporate-owned (est. S$200K store capex; no single-unit franchising). Audit.'
     },
     'mindchamps-preschool': {
         slug: 'mindchamps-preschool',
@@ -721,7 +727,9 @@ export const VERIFIED_LISTINGS: Record<string, VerifiedListing> = {
         projected_roi_text: '25% – 35% ROI',
         description: 'Old Chang Kee is Singapore’s iconic heritage curry puff and snack institution. Listed on SGX (SGX: 5ML), Old Chang Kee operates over 80 outlets in Singapore backed by a massive automated central manufacturing facility, and franchises internationally across the UK, Australia, Malaysia, and Indonesia.',
         verified_source: 'https://www.oldchangkee.com / SGX Filings / FLA Singapore',
-        verification_notes: 'Direct Singapore retail footprint is company-operated; international master franchising is available via FLA Singapore.'
+        verification_notes: 'Direct Singapore retail footprint is company-operated; international master franchising is available via FLA Singapore.',
+        seo_title: 'Old Chang Kee Franchise Cost Singapore: S$220K & S$50K Fee',
+        seo_description: 'Old Chang Kee franchise cost: S$220,000 est. capital, S$50,000 fee & 5% royalty (16–22 mo payback). SG outlets are corporate; international master open.'
     },
     'old-chang-kee-express': {
         slug: 'old-chang-kee-express',
@@ -1002,7 +1010,9 @@ export const VERIFIED_LISTINGS: Record<string, VerifiedListing> = {
         projected_roi_text: '28% – 38% ROI',
         description: "Stuff'd is Singapore’s leading halal-certified quick-service kiosk chain specializing in made-to-order burritos, kebabs, quesadillas, and daily bowls with high nutritional density and rapid service speed.",
         verified_source: 'https://stuffd.com / FLA Singapore',
-        verification_notes: 'Lean footprint (200–400 sq ft) with high daily sales velocity and proprietary sauce supply.'
+        verification_notes: 'Lean footprint (200–400 sq ft) with high daily sales velocity and proprietary sauce supply.',
+        seo_title: "Stuff'd Franchise Fee & Cost Singapore: S$40K Fee | S$160K",
+        seo_description: "Stuff'd Singapore franchise fee is S$40,000 with S$160,000 min. capital, 5%–6% monthly royalty & 15–22 mo payback for 200–400 sq ft Halal kiosks. Audit."
     },
     'subway-singapore': {
         slug: 'subway-singapore',
@@ -1122,7 +1132,9 @@ export const VERIFIED_LISTINGS: Record<string, VerifiedListing> = {
         projected_roi_text: '25% – 35% ROI',
         description: 'Toast Box is a contemporary Nanyang coffee chain founded by BreadTalk Group in 2005. Recreating the nostalgic aroma of freshly brewed traditional kopi, toasted thick toast, and laksa across 170+ outlets in Singapore and Asia.',
         verified_source: 'https://toastbox.com.sg / https://www.breadtalk.com / BreadTalk Group',
-        verification_notes: 'Direct Singapore outlets are company-owned by BreadTalk Group; international master franchising is available.'
+        verification_notes: 'Direct Singapore outlets are company-owned by BreadTalk Group; international master franchising is available.',
+        seo_title: 'Toast Box Franchise Cost Singapore: S$250K Capital & S$40K Fee',
+        seo_description: 'Toast Box Singapore franchise cost: S$250,000 capital, S$40,000 fee & 5% overseas royalty. SG outlets are BreadTalk corporate-owned; overseas master open.'
     },
     'uparcel-logistics': {
         slug: 'uparcel-logistics',

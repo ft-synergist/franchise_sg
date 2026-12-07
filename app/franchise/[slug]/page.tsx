@@ -32,7 +32,10 @@ export async function generateMetadata({ params }: PageProps) {
     }
 
     const brandName = verified?.brand_name || franchise?.brand_name || 'Franchise';
+    const cleanBrandName = brandName.replace(/\s*\(?\bSingapore\b\)?/gi, '').trim() || brandName;
     const minCapitalNum = verified?.min_capital_sgd ?? franchise?.min_capital_sgd ?? 0;
+    const formatCompactSgd = (n: number) =>
+        n >= 1000 && n % 1000 === 0 ? `S$${n / 1000}K` : `S$${n.toLocaleString()}`;
     const formattedCapital = minCapitalNum > 0 ? `S$${minCapitalNum.toLocaleString()}` : null;
     const rawFee = verified?.franchise_fee_sgd ?? franchise?.franchise_fee_sgd;
     const formattedFee = typeof rawFee === 'number'
@@ -41,12 +44,22 @@ export async function generateMetadata({ params }: PageProps) {
     const royaltyText = verified?.royalty_fee_text || franchise?.royalty_fee_text || 'On Application';
     const projectedPayback = verified?.projected_payback_text || franchise?.extended_data?.projected_payback_text || '18–24 Months';
 
-    const titleText = formattedCapital
-        ? `${brandName} Franchise Cost Singapore (2026): From ${formattedCapital} | Fees & ROI`
-        : `${brandName} Franchise Cost, Fees & ROI | Singapore (2026)`;
-    const descText = formattedCapital
-        ? `${brandName} Singapore franchise cost (2026): Min. capital ${formattedCapital}, franchise fee ${formattedFee}, royalty ${royaltyText}, est. payback ${projectedPayback}. Verified on Franchise.sg.`
-        : `Audit ${brandName} Singapore franchise cost (2026): initial franchise fee ${formattedFee}, royalty ${royaltyText}, est. payback ${projectedPayback}, and verified unit economics on Franchise.sg.`;
+    const titleText = verified?.seo_title
+        ? verified.seo_title
+        : minCapitalNum > 0 && typeof rawFee === 'number'
+            ? `${cleanBrandName} Franchise Cost SG: ${formatCompactSgd(minCapitalNum)} | ${formatCompactSgd(rawFee)} Fee`
+            : minCapitalNum > 0
+                ? `${cleanBrandName} Franchise Cost Singapore: From ${formatCompactSgd(minCapitalNum)} | Fees & ROI`
+                : `${cleanBrandName} Franchise Cost, Fees & ROI | Singapore`;
+
+    const baseCapitalDesc = formattedCapital
+        ? `${cleanBrandName} Singapore franchise cost: Min. capital ${formattedCapital}, fee ${formattedFee}, royalty ${royaltyText}, payback ${projectedPayback}.`
+        : null;
+    const descText = verified?.seo_description
+        ? verified.seo_description
+        : baseCapitalDesc
+            ? (baseCapitalDesc.length <= 135 ? `${baseCapitalDesc} Verified on Franchise.sg.` : baseCapitalDesc)
+            : `Audit ${cleanBrandName} Singapore franchise cost: initial fee ${formattedFee}, royalty ${royaltyText}, payback ${projectedPayback}, and verified unit economics on Franchise.sg.`;
     const itemUrl = `https://www.franchise.sg/franchise/${slug}`;
 
     return {
