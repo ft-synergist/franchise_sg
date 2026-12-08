@@ -330,7 +330,7 @@ const insightsMap: Record<string, { title: string; description: string; publishA
                         </p>
                         <p>
                             If you are ready to explore whether your business is truly franchise-ready for 2027, you can{' '}
-                            <Link href="/list-your-franchise" className="text-teal-700 font-semibold underline hover:text-teal-800">
+                            <Link href="/apply" className="text-teal-700 font-semibold underline hover:text-teal-800">
                                 list and benchmark your franchise opportunity on Franchise.sg
                             </Link>
                             ,{' '}
@@ -1079,8 +1079,8 @@ const insightsMap: Record<string, { title: string; description: string; publishA
                                 <Link href="/insights/500-outlet-blueprint-how-profitable-singapore-brands-scale-global-franchises-2026" className="text-emerald-300 underline hover:text-emerald-200 font-semibold">
                                     The 500-Outlet Global Scaling Blueprint
                                 </Link>. Qualifying Singapore SMEs structuring their franchise financial model and legal agreements can also tap up to 50% co-funding via{' '}
-                                <a href="https://www.ftsynergist.com/franchise-consultant" target="_blank" rel="noopener" className="text-emerald-300 underline hover:text-emerald-200 font-semibold">
-                                    FT Synergist Franchise Advisory
+                                <a href="https://www.ftsynergist.com/edge-grant" target="_blank" rel="noopener" className="text-emerald-300 underline hover:text-emerald-200 font-semibold">
+                                    FT Synergist EDGE Grant Advisory
                                 </a>.
                             </p>
                         </div>
@@ -1961,13 +1961,13 @@ const insightsMap: Record<string, { title: string; description: string; publishA
                             </p>
                             <div className="flex flex-wrap gap-4 pt-2">
                                 <Link
-                                    href="/list-your-franchise"
+                                    href="/apply"
                                     className="inline-flex items-center justify-center rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-black text-sm px-6 py-3.5 transition-colors shadow-sm"
                                 >
                                     Onboard Your Brand &amp; Request Scaling Audit →
                                 </Link>
                                 <a
-                                    href="https://www.ftsynergist.com/franchise-consultant"
+                                    href="https://www.ftsynergist.com/edge-grant"
                                     target="_blank"
                                     rel="noopener"
                                     className="inline-flex items-center justify-center rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-sm px-6 py-3.5 transition-colors"
@@ -6201,54 +6201,56 @@ export default async function DynamicInsightRouter({ params }: PageProps) {
                     {insight.content()}
 
                     {/* Contextual Advisory & Ecosystem Callout */}
-                    <div className="mt-14 p-6 sm:p-8 bg-slate-950 text-white rounded-2xl border border-slate-800 space-y-6">
-                        <div className="flex items-center gap-2">
-                            <span className="w-2 h-2 rounded-full bg-teal-400"></span>
-                            <span className="text-xs font-bold uppercase tracking-wider text-teal-400">
-                                Franchise Advisory &amp; International Growth Ecosystem
-                            </span>
-                        </div>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2">
-                            <div className="space-y-2 border-l-2 border-teal-500 pl-4">
-                                <h4 className="font-bold text-sm text-white">Singapore Franchise Advisory</h4>
-                                <p className="text-xs text-slate-400 leading-relaxed">
-                                    Need professional assistance structuring your franchise legal framework, IP protection, or FDD disclosures?
-                                </p>
-                                <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-1">
+                    {slug !== '500-outlet-blueprint-how-profitable-singapore-brands-scale-global-franchises-2026' && (
+                        <div className="mt-14 p-6 sm:p-8 bg-slate-950 text-white rounded-2xl border border-slate-800 space-y-6">
+                            <div className="flex items-center gap-2">
+                                <span className="w-2 h-2 rounded-full bg-teal-400"></span>
+                                <span className="text-xs font-bold uppercase tracking-wider text-teal-400">
+                                    Franchise Advisory &amp; International Growth Ecosystem
+                                </span>
+                            </div>
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2">
+                                <div className="space-y-2 border-l-2 border-teal-500 pl-4">
+                                    <h4 className="font-bold text-sm text-white">Singapore Franchise Advisory</h4>
+                                    <p className="text-xs text-slate-400 leading-relaxed">
+                                        Need professional assistance structuring your franchise legal framework, IP protection, or FDD disclosures?
+                                    </p>
+                                    <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-1">
+                                        <a
+                                            href="https://www.ftsynergist.com/franchise-consultant"
+                                            target="_blank"
+                                            rel="noopener"
+                                            className="inline-block text-xs font-bold text-teal-300 hover:text-teal-200 underline transition-colors"
+                                        >
+                                            Consult FT Synergist Advisory →
+                                        </a>
+                                        <a
+                                            href="https://form.gov.sg/6969e61868c5d3bca23af091"
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="inline-block text-xs font-bold text-amber-300 hover:text-amber-200 underline transition-colors"
+                                        >
+                                            Book Complimentary IP Consult (FormSG) →
+                                        </a>
+                                    </div>
+                                </div>
+                                <div className="space-y-2 border-l-2 border-sky-500 pl-4">
+                                    <h4 className="font-bold text-sm text-white">Global &amp; ASEAN Expansion</h4>
+                                    <p className="text-xs text-slate-400 leading-relaxed">
+                                        Looking to expand your homegrown brand into regional master franchise territories across Southeast Asia and beyond?
+                                    </p>
                                     <a
-                                        href="https://www.ftsynergist.com/franchise-consultant"
+                                        href="https://www.growingbeyondborders.com/"
                                         target="_blank"
                                         rel="noopener"
-                                        className="inline-block text-xs font-bold text-teal-300 hover:text-teal-200 underline transition-colors"
+                                        className="inline-block text-xs font-bold text-sky-300 hover:text-sky-200 underline pt-1 transition-colors"
                                     >
-                                        Consult FT Synergist Advisory →
-                                    </a>
-                                    <a
-                                        href="https://form.gov.sg/6969e61868c5d3bca23af091"
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="inline-block text-xs font-bold text-amber-300 hover:text-amber-200 underline transition-colors"
-                                    >
-                                        Book Complimentary IP Consult (FormSG) →
+                                        Explore Growing Beyond Borders →
                                     </a>
                                 </div>
                             </div>
-                            <div className="space-y-2 border-l-2 border-sky-500 pl-4">
-                                <h4 className="font-bold text-sm text-white">Global &amp; ASEAN Expansion</h4>
-                                <p className="text-xs text-slate-400 leading-relaxed">
-                                    Looking to expand your homegrown brand into regional master franchise territories across Southeast Asia and beyond?
-                                </p>
-                                <a
-                                    href="https://www.growingbeyondborders.com/"
-                                    target="_blank"
-                                    rel="noopener"
-                                    className="inline-block text-xs font-bold text-sky-300 hover:text-sky-200 underline pt-1 transition-colors"
-                                >
-                                    Explore Growing Beyond Borders →
-                                </a>
-                            </div>
                         </div>
-                    </div>
+                    )}
 
                     {/* Shared Utility Card Footprint */}
                     <div className="mt-8 p-8 border border-slate-200 rounded-2xl bg-gradient-to-br from-white to-slate-50 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
