@@ -43,7 +43,7 @@ const ARTICLES = [
         date: 'December 22, 2026',
         publishAt: '2026-12-22T08:00:00+08:00',
         authorName: 'Frederick Tan',
-        authorRole: 'Guest Contributor · Certified Management Consultant',
+        authorRole: 'Strategic Insights Contributor · Singapore Certified Management Consultant (SCMC)',
         authorSlug: 'frederick-tan',
     },
     {
@@ -103,7 +103,7 @@ const ARTICLES = [
         date: 'November 10, 2026',
         publishAt: '2026-11-10T08:00:00+08:00',
         authorName: 'Frederick Tan',
-        authorRole: 'Guest Contributor · Certified Management Consultant',
+        authorRole: 'Strategic Insights Contributor · Singapore Certified Management Consultant (SCMC)',
         authorSlug: 'frederick-tan',
     },
     {
@@ -198,7 +198,7 @@ const ARTICLES = [
         categoryColor: 'bg-emerald-50 text-emerald-700 border-emerald-200',
         date: 'August 26, 2026',
         authorName: 'Frederick Tan',
-        authorRole: 'Guest Contributor · Certified Management Consultant',
+        authorRole: 'Strategic Insights Contributor · Singapore Certified Management Consultant (SCMC)',
         authorSlug: 'frederick-tan',
     },
     {

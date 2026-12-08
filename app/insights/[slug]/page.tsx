@@ -62,7 +62,7 @@ const insightsMap: Record<string, { title: string; description: string; publishA
                                     </div>
                                     <div>
                                         <strong className="text-white font-bold text-sm normal-case group-hover:text-amber-300 transition-colors">{author?.name || 'Frederick Tan'}</strong>
-                                        <span className="text-slate-400 font-normal normal-case"> · {author?.role || 'Guest Contributor · Certified Management Consultant'}</span>
+                                        <span className="text-slate-400 font-normal normal-case"> · {author?.role || 'Strategic Insights Contributor · Singapore Certified Management Consultant (SCMC)'}</span>
                                     </div>
                                 </Link>
                                 <div className="sm:ml-auto">
@@ -387,7 +387,7 @@ const insightsMap: Record<string, { title: string; description: string; publishA
                                 From all of us at FT Synergist and Franchise.sg, thank you for reading, building, and sharing this journey with us. Wishing you, your family, and your team a very Merry Christmas—and a happy, bold, and exciting 2027!
                             </p>
                             <p className="text-sm text-slate-600 m-0 pt-1">
-                                — <strong>Frederick Tan</strong> · <em>Certified Management Consultant · Managing Principal, FT Synergist Pte. Ltd.</em>
+                                — <strong>Frederick Tan</strong> · <em>Singapore Certified Management Consultant (SCMC) · Founder &amp; Principal Management Consultant, FT Synergist Pte. Ltd.</em>
                             </p>
                         </div>
                     </section>
@@ -1608,7 +1608,7 @@ const insightsMap: Record<string, { title: string; description: string; publishA
                                     </div>
                                     <div>
                                         <strong className="text-white font-bold text-sm normal-case group-hover:text-indigo-300 transition-colors">{author?.name || 'Frederick Tan'}</strong>
-                                        <span className="text-slate-400 font-normal normal-case"> · {author?.role || 'Guest Contributor · Certified Management Consultant'}</span>
+                                        <span className="text-slate-400 font-normal normal-case"> · {author?.role || 'Strategic Insights Contributor · Singapore Certified Management Consultant (SCMC)'}</span>
                                     </div>
                                 </Link>
                                 <div className="sm:ml-auto">
@@ -1951,37 +1951,31 @@ const insightsMap: Record<string, { title: string; description: string; publishA
                         <div className="p-8 rounded-3xl bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900 text-white border border-indigo-800/60 space-y-5 my-10">
                             <div className="inline-flex items-center gap-2 bg-teal-500/15 border border-teal-400/30 px-3 py-1 rounded-full">
                                 <span className="w-2 h-2 rounded-full bg-teal-400"></span>
-                                <span className="text-xs font-bold uppercase tracking-wider text-teal-300">B2B Franchisor Scaling &amp; EDG/MRA Grant Desk</span>
+                                <span className="text-xs font-bold uppercase tracking-wider text-teal-300">Complimentary GoBusiness IP Grow Advisory</span>
                             </div>
                             <h3 className="text-2xl sm:text-3xl font-black text-white m-0 leading-tight">
-                                Book a Forensic Franchise Readiness &amp; EDG/MRA Scaling Audit
+                                Scaling From 2–10 Outlets to Regional Franchising? Start With a Complimentary IP Consult
                             </h3>
                             <p className="text-base text-slate-300 leading-relaxed m-0">
-                                Are you operating a profitable Singapore F&amp;B, retail, education, or wellness brand with <strong>2 to 10 outlets</strong> and evaluating how to scale to 50+ regional stores without burning your balance sheet? In collaboration with our strategic insights contributor <strong>FT Synergist</strong> (an accredited Singapore GoBusiness IP Grow advisory provider), the <strong>Franchise.sg Institutional Desk</strong> conducts end-to-end <strong>Franchise Readiness, Unit-Economics Engineering, and Enterprise Singapore EDG / MRA Grant Structuring Audits</strong> for homegrown Singapore brands.
+                                Before investing in operations manuals, franchise agreements, or ASEAN expansion, lock down your trademark protection, licensing architecture, and Enterprise Singapore grant readiness. Request a complimentary 1-on-1 IP Consult with Franchise.sg strategic insights contributor <strong>Frederick Tan</strong> (TÜV SÜD SCMC, FT Synergist — listed GoBusiness IP Grow provider).
                             </p>
-                            <div className="flex flex-wrap gap-4 pt-2">
-                                <Link
-                                    href="/apply"
-                                    className="inline-flex items-center justify-center rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-black text-sm px-6 py-3.5 transition-colors shadow-sm"
-                                >
-                                    Onboard Your Brand &amp; Request Scaling Audit →
-                                </Link>
-                                <a
-                                    href="https://www.ftsynergist.com/edge-grant"
-                                    target="_blank"
-                                    rel="noopener"
-                                    className="inline-flex items-center justify-center rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-sm px-6 py-3.5 transition-colors"
-                                >
-                                    Check EDG / MRA 50% Grant Eligibility →
-                                </a>
-                                <a
-                                    href="https://form.gov.sg/6969e61868c5d3bca23af091"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="inline-flex items-center justify-center rounded-xl bg-amber-400/15 hover:bg-amber-400/25 text-amber-200 border border-amber-400/40 font-bold text-sm px-6 py-3.5 transition-colors"
-                                >
-                                    Book Complimentary IP Consult (FormSG) →
-                                </a>
+                            <div className="pt-2 space-y-3">
+                                <div>
+                                    <a
+                                        href="https://form.gov.sg/6969e61868c5d3bca23af091"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="inline-flex items-center justify-center rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-black text-sm px-6 py-3.5 transition-colors shadow-sm"
+                                    >
+                                        Request a Complimentary IP Consult →
+                                    </a>
+                                </div>
+                                <p className="text-xs text-slate-400 m-0 pt-1">
+                                    Already operating a franchise network?{' '}
+                                    <Link href="/apply" className="text-slate-300 hover:text-white underline underline-offset-2 transition-colors">
+                                        List your brand on Franchise.sg →
+                                    </Link>
+                                </p>
                             </div>
                         </div>
                     </section>
@@ -3477,7 +3471,7 @@ const insightsMap: Record<string, { title: string; description: string; publishA
                                         <strong className="text-white font-bold text-sm normal-case group-hover:text-teal-300 transition-colors">
                                             {author?.name || 'Frederick Tan'}
                                         </strong>
-                                        <span className="text-slate-400 font-normal normal-case"> · {author?.role || 'Guest Contributor · Certified Management Consultant'}</span>
+                                        <span className="text-slate-400 font-normal normal-case"> · {author?.role || 'Strategic Insights Contributor · Singapore Certified Management Consultant (SCMC)'}</span>
                                     </div>
                                 </Link>
                                 <div className="sm:ml-auto">
@@ -3752,7 +3746,7 @@ const insightsMap: Record<string, { title: string; description: string; publishA
                                         About the Contributor
                                     </span>
                                     <h3 className="font-bold text-slate-950 mt-1">{author?.name || 'Frederick Tan'}</h3>
-                                    <p className="text-xs font-semibold text-teal-800">{author?.role || 'Guest Contributor · Certified Management Consultant'}</p>
+                                    <p className="text-xs font-semibold text-teal-800">{author?.role || 'Strategic Insights Contributor · Singapore Certified Management Consultant (SCMC)'}</p>
                                     <p className="text-xs text-slate-600 mt-0.5">{author?.bio}</p>
                                 </div>
                             </div>

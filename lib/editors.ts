@@ -30,10 +30,10 @@ export const EDITORS: Record<string, Editor> = {
     'frederick-tan': {
         slug: 'frederick-tan',
         name: 'Frederick Tan',
-        role: 'Guest Contributor · Certified Management Consultant',
+        role: 'Strategic Insights Contributor · Singapore Certified Management Consultant (SCMC)',
         vertical: 'Franchise Expansion & IP Commercialization',
-        bio: 'Frederick Tan is a Certified Management Consultant and founder of FT Synergist, an accredited Intellectual Property service provider listed on the Singapore GoBusiness IP Grow directory. He advises local Singapore and international brands on franchise expansion, intellectual property commercialization, and go to market strategies.',
+        bio: "Frederick Tan is the Founder & Principal Management Consultant of FT Synergist, a TÜV SÜD-certified Singapore Certified Management Consultant (SCMC), a Certified Sustainability (ESG) Practitioner, and an IP service provider listed on Singapore's GoBusiness IP Grow directory. Formerly Managing Director of Adam Khoo Learning Centre (scaling regionally across Singapore, Indonesia, and Vietnam prior to its 2018 exit) with early franchise expansion experience in China with I Can Read, he advises SMEs and international brands on franchising, IP commercialization, and ASEAN expansion.",
         initials: 'FT',
-        specialties: ['Franchise System Design', 'Intellectual Property Commercialization', 'Go-To-Market Strategies', 'Cross-Border Master Licensing']
+        specialties: ['Franchise System Design', 'Intellectual Property Commercialization', 'ASEAN Expansion & Master Licensing', 'ESG & Sustainability Strategy']
     }
 };

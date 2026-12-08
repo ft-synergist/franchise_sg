@@ -122,12 +122,22 @@ const publisherSchema = {
       "@type": "Person",
       "@id": "https://www.ftsynergist.com/#frederick-tan",
       "name": "Frederick Tan",
-      "jobTitle": "Certified Franchise Consultant",
+      "jobTitle": "Founder & Principal Management Consultant (TÜV SÜD SCMC)",
+      "description": "Founder & Principal Management Consultant of FT Synergist, TÜV SÜD-certified Singapore Certified Management Consultant (SCMC), Certified Sustainability (ESG) Practitioner, and IP service provider listed on Singapore's GoBusiness IP Grow directory.",
       "worksFor": {
         "@id": "https://www.ftsynergist.com/#organization"
       },
+      "knowsAbout": [
+        "Franchising in Singapore",
+        "Intellectual Property Commercialization",
+        "ASEAN Expansion",
+        "Sustainability (ESG) Strategy"
+      ],
       "sameAs": [
+        "https://www.ftsynergist.com/about",
         "https://www.ftsynergist.com/franchise-consultant",
+        "https://ipgrow.gobusiness.gov.sg/service-provider-directory/ft-synergist-pte-ltd",
+        "https://sg.linkedin.com/in/tanfrederick",
         "https://www.growingbeyondborders.com/"
       ]
     }

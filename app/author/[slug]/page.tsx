@@ -209,7 +209,19 @@ export default async function AuthorProfilePage({ params }: Props) {
             },
             'url': `https://www.franchise.sg/author/${editor.slug}`,
             'description': editor.bio,
-            'knowsAbout': editor.specialties
+            'knowsAbout': editor.specialties,
+            ...(editor.slug === 'frederick-tan' ? {
+                'hasCredential': [
+                    'TÜV SÜD-certified Singapore Certified Management Consultant (SCMC)',
+                    'Certified Sustainability (ESG) Practitioner'
+                ],
+                'sameAs': [
+                    'https://www.ftsynergist.com/about',
+                    'https://www.ftsynergist.com/franchise-consultant',
+                    'https://ipgrow.gobusiness.gov.sg/service-provider-directory/ft-synergist-pte-ltd',
+                    'https://sg.linkedin.com/in/tanfrederick'
+                ]
+            } : {})
         }
     };
 
