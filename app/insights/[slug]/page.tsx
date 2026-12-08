@@ -333,11 +333,15 @@ const insightsMap: Record<string, { title: string; description: string; publishA
                             <Link href="/list-your-franchise" className="text-teal-700 font-semibold underline hover:text-teal-800">
                                 list and benchmark your franchise opportunity on Franchise.sg
                             </Link>
+                            ,{' '}
+                            <a href="https://form.gov.sg/6969e61868c5d3bca23af091" target="_blank" rel="noopener noreferrer" className="text-teal-700 font-semibold underline hover:text-teal-800">
+                                book a complimentary IP Consult via FormSG
+                            </a>
                             , or reach out to my team at{' '}
                             <a href="https://www.ftsynergist.com/franchise-consultant" target="_blank" rel="noopener" className="text-teal-700 font-semibold underline hover:text-teal-800">
                                 FT Synergist&rsquo;s Franchise Consultancy Practice
                             </a>{' '}
-                            and explore{' '}
+                            to explore{' '}
                             <a href="https://www.ftsynergist.com/edge-grant" target="_blank" rel="noopener" className="text-teal-700 font-semibold underline hover:text-teal-800">
                                 Enterprise Singapore EDGE Grant eligibility
                             </a>.
@@ -1953,7 +1957,7 @@ const insightsMap: Record<string, { title: string; description: string; publishA
                                 Book a Forensic Franchise Readiness &amp; EDG/MRA Scaling Audit
                             </h3>
                             <p className="text-base text-slate-300 leading-relaxed m-0">
-                                Are you operating a profitable Singapore F&amp;B, retail, education, or wellness brand with <strong>2 to 10 outlets</strong> and evaluating how to scale to 50+ regional stores without burning your balance sheet? In partnership with our corporate advisory arm <strong>FT Synergist</strong>, the <strong>Franchise.sg Institutional Desk</strong> conducts end-to-end <strong>Franchise Readiness, Unit-Economics Engineering, and Enterprise Singapore EDG / MRA Grant Structuring Audits</strong> for homegrown Singapore brands.
+                                Are you operating a profitable Singapore F&amp;B, retail, education, or wellness brand with <strong>2 to 10 outlets</strong> and evaluating how to scale to 50+ regional stores without burning your balance sheet? In collaboration with our strategic insights contributor <strong>FT Synergist</strong> (an accredited Singapore GoBusiness IP Grow advisory provider), the <strong>Franchise.sg Institutional Desk</strong> conducts end-to-end <strong>Franchise Readiness, Unit-Economics Engineering, and Enterprise Singapore EDG / MRA Grant Structuring Audits</strong> for homegrown Singapore brands.
                             </p>
                             <div className="flex flex-wrap gap-4 pt-2">
                                 <Link
@@ -1969,6 +1973,14 @@ const insightsMap: Record<string, { title: string; description: string; publishA
                                     className="inline-flex items-center justify-center rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-sm px-6 py-3.5 transition-colors"
                                 >
                                     Check EDG / MRA 50% Grant Eligibility →
+                                </a>
+                                <a
+                                    href="https://form.gov.sg/6969e61868c5d3bca23af091"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex items-center justify-center rounded-xl bg-amber-400/15 hover:bg-amber-400/25 text-amber-200 border border-amber-400/40 font-bold text-sm px-6 py-3.5 transition-colors"
+                                >
+                                    Book Complimentary IP Consult (FormSG) →
                                 </a>
                             </div>
                         </div>
@@ -6202,14 +6214,24 @@ export default async function DynamicInsightRouter({ params }: PageProps) {
                                 <p className="text-xs text-slate-400 leading-relaxed">
                                     Need professional assistance structuring your franchise legal framework, IP protection, or FDD disclosures?
                                 </p>
-                                <a
-                                    href="https://www.ftsynergist.com/franchise-consultant"
-                                    target="_blank"
-                                    rel="noopener"
-                                    className="inline-block text-xs font-bold text-teal-300 hover:text-teal-200 underline pt-1 transition-colors"
-                                >
-                                    Consult FT Synergist Advisory →
-                                </a>
+                                <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-1">
+                                    <a
+                                        href="https://www.ftsynergist.com/franchise-consultant"
+                                        target="_blank"
+                                        rel="noopener"
+                                        className="inline-block text-xs font-bold text-teal-300 hover:text-teal-200 underline transition-colors"
+                                    >
+                                        Consult FT Synergist Advisory →
+                                    </a>
+                                    <a
+                                        href="https://form.gov.sg/6969e61868c5d3bca23af091"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="inline-block text-xs font-bold text-amber-300 hover:text-amber-200 underline transition-colors"
+                                    >
+                                        Book Complimentary IP Consult (FormSG) →
+                                    </a>
+                                </div>
                             </div>
                             <div className="space-y-2 border-l-2 border-sky-500 pl-4">
                                 <h4 className="font-bold text-sm text-white">Global &amp; ASEAN Expansion</h4>

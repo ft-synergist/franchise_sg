@@ -47,6 +47,15 @@ export default function Footer() {
                     >
                       FT Synergist – Certified Franchise Consultant Singapore
                     </a>
+                    {' · '}
+                    <a
+                      href="https://form.gov.sg/6969e61868c5d3bca23af091"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-semibold text-teal-400 hover:text-teal-300 underline decoration-teal-700 underline-offset-2 transition-colors"
+                    >
+                      Complimentary IP Consult (FormSG)
+                    </a>
                   </p>
                 </div>
                 <div>

@@ -368,14 +368,24 @@ export default function InsightsPage() {
                         <p className="text-slate-600 text-sm leading-relaxed">
                             Looking to transform your existing Singapore business into a certified franchise system? Consult with recognized Singapore IP &amp; franchise specialists.
                         </p>
-                        <a
-                            href="https://www.ftsynergist.com/franchise-consultant"
-                            target="_blank"
-                            rel="noopener"
-                            className="inline-flex items-center gap-2 text-teal-600 hover:text-teal-700 font-bold text-sm transition-colors pt-2"
-                        >
-                            Explore FT Synergist Advisory →
-                        </a>
+                        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-2">
+                            <a
+                                href="https://www.ftsynergist.com/franchise-consultant"
+                                target="_blank"
+                                rel="noopener"
+                                className="inline-flex items-center gap-2 text-teal-600 hover:text-teal-700 font-bold text-sm transition-colors"
+                            >
+                                Explore FT Synergist Advisory →
+                            </a>
+                            <a
+                                href="https://form.gov.sg/6969e61868c5d3bca23af091"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1.5 text-slate-900 hover:text-teal-700 font-bold text-sm underline decoration-teal-500/60 underline-offset-4 transition-colors"
+                            >
+                                Book Complimentary IP Consult (FormSG) →
+                            </a>
+                        </div>
                     </div>
 
                     <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-4">
