@@ -1,7 +1,7 @@
 import { supabase } from '@/lib/supabase';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { VERIFIED_LISTINGS } from '@/lib/verifiedListings';
+import { VERIFIED_LISTINGS, REDIRECTED_FRANCHISE_SLUGS } from '@/lib/verifiedListings';
 
 // Exact routing taxonomy configuration map with verified third-party citations
 const categoryMap: Record<string, { dbNames: string[]; displayName: string; canonicalSlug: string; marketSummary: string; citation: string }> = {
@@ -114,24 +114,27 @@ export default async function CategoryDirectoryPage({ params }: CategoryPageProp
     const dbList = rawFranchises || [];
     const dbSlugs = new Set(dbList.map((item) => item.slug));
 
-    const enrichedFromDb = dbList.map((item) => {
-        const v = VERIFIED_LISTINGS[item.slug];
-        if (!v) return item;
-        return {
-            ...item,
-            brand_name: v.brand_name || item.brand_name,
-            category: v.category || item.category,
-            brand_origin: v.brand_origin || item.brand_origin,
-            current_outlets: v.current_outlets_sg || item.current_outlets,
-            min_capital_sgd: v.min_capital_sgd ?? item.min_capital_sgd,
-            franchise_fee_sgd: typeof v.franchise_fee_sgd === 'number' ? v.franchise_fee_sgd : (item.franchise_fee_sgd || v.franchise_fee_sgd),
-            royalty_fee_text: v.royalty_fee_text || item.royalty_fee_text,
-            description: v.description || item.description
-        };
-    });
+    const enrichedFromDb = dbList
+        .filter((item) => !REDIRECTED_FRANCHISE_SLUGS.has(item.slug) && !VERIFIED_LISTINGS[item.slug]?.hide_from_grid)
+        .map((item) => {
+            const v = VERIFIED_LISTINGS[item.slug];
+            if (!v) return { ...item, availability_status: undefined };
+            return {
+                ...item,
+                brand_name: v.brand_name || item.brand_name,
+                category: v.category || item.category,
+                brand_origin: v.brand_origin || item.brand_origin,
+                current_outlets: v.current_outlets_sg || item.current_outlets,
+                min_capital_sgd: v.min_capital_sgd ?? item.min_capital_sgd,
+                franchise_fee_sgd: v.franchise_fee_sgd ?? item.franchise_fee_sgd,
+                royalty_fee_text: v.royalty_fee_text || item.royalty_fee_text,
+                description: v.description || item.description,
+                availability_status: v.availability_status,
+            };
+        });
 
     const extraVerified = Object.values(VERIFIED_LISTINGS)
-        .filter((v) => config.dbNames.includes(v.category) && !dbSlugs.has(v.slug))
+        .filter((v) => config.dbNames.includes(v.category) && !dbSlugs.has(v.slug) && !v.hide_from_grid && !REDIRECTED_FRANCHISE_SLUGS.has(v.slug))
         .map((v) => ({
             id: v.slug,
             brand_name: v.brand_name,
@@ -143,7 +146,8 @@ export default async function CategoryDirectoryPage({ params }: CategoryPageProp
             franchise_fee_sgd: v.franchise_fee_sgd,
             royalty_fee_text: v.royalty_fee_text,
             description: v.description,
-            is_featured: false
+            is_featured: false,
+            availability_status: v.availability_status,
         }));
 
     const franchises = [...enrichedFromDb, ...extraVerified].sort((a, b) => 
@@ -270,19 +274,36 @@ export default async function CategoryDirectoryPage({ params }: CategoryPageProp
                     </div>
                 ) : (
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                        {franchises.map((item) => (
-                            <div key={item.id} className={`bg-white border rounded-2xl p-6 flex flex-col transition-all shadow-sm hover:shadow-md ${item.is_featured ? 'border-teal-500/40 bg-gradient-to-b from-teal-50/10 to-white' : 'border-slate-200/80'}`}>
+                        {franchises.map((item) => {
+                            const statusLabel =
+                                item.availability_status === 'overseas_master'
+                                    ? { text: 'Overseas Master', cls: 'bg-sky-50 text-sky-800 border-sky-200' }
+                                    : item.availability_status === 'corporate_benchmark'
+                                        ? { text: 'Benchmark Only', cls: 'bg-slate-100 text-slate-700 border-slate-200' }
+                                        : item.availability_status === 'open_sg'
+                                            ? { text: 'Open SG', cls: 'bg-emerald-50 text-emerald-800 border-emerald-200' }
+                                            : null;
 
-                                <div className="flex justify-between items-start mb-2">
-                                    <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
-                                        {item.category}
-                                    </span>
-                                    {item.is_featured && (
-                                        <span className="text-[10px] font-extrabold bg-teal-600 text-white px-2 py-0.5 rounded uppercase tracking-wide shadow-sm">
-                                            Premium Partner
+                            return (
+                                <div key={item.id} className={`bg-white border rounded-2xl p-6 flex flex-col transition-all shadow-sm hover:shadow-md ${item.is_featured ? 'border-teal-500/40 bg-gradient-to-b from-teal-50/10 to-white' : 'border-slate-200/80'}`}>
+
+                                    <div className="flex justify-between items-start gap-2 mb-2">
+                                        <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                                            {item.category}
                                         </span>
-                                    )}
-                                </div>
+                                        <div className="flex items-center gap-1.5 shrink-0">
+                                            {statusLabel && (
+                                                <span className={`text-[10px] font-bold px-2 py-0.5 rounded border ${statusLabel.cls}`}>
+                                                    {statusLabel.text}
+                                                </span>
+                                            )}
+                                            {item.is_featured && (
+                                                <span className="text-[10px] font-extrabold bg-teal-600 text-white px-2 py-0.5 rounded uppercase tracking-wide shadow-sm">
+                                                    Premium Partner
+                                                </span>
+                                            )}
+                                        </div>
+                                    </div>
 
                                 <h3 className="text-xl font-black text-slate-950">{item.brand_name}</h3>
                                 <p className="text-slate-500 text-xs sm:text-sm mt-2 line-clamp-3 leading-relaxed flex-1">
@@ -306,14 +327,15 @@ export default async function CategoryDirectoryPage({ params }: CategoryPageProp
                                     💰 <span className="text-slate-700 font-semibold">Royalty:</span> {item.royalty_fee_text}
                                 </div>
 
-                                <Link
-                                    href={`/franchise/${item.slug}`}
-                                    className="w-full mt-6 border border-slate-200 bg-white hover:bg-slate-50 text-slate-800 text-center font-bold py-2.5 px-4 rounded-xl text-xs shadow-sm transition-colors duration-150 block"
-                                >
-                                    View Full Capital &amp; Unit Breakdown
-                                </Link>
-                            </div>
-                        ))}
+                                    <Link
+                                        href={`/franchise/${item.slug}`}
+                                        className="w-full mt-6 border border-slate-200 bg-white hover:bg-slate-50 text-slate-800 text-center font-bold py-2.5 px-4 rounded-xl text-xs shadow-sm transition-colors duration-150 block"
+                                    >
+                                        View Full Capital &amp; Unit Breakdown
+                                    </Link>
+                                </div>
+                            );
+                        })}
                     </div>
                 )}
 

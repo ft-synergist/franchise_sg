@@ -3,7 +3,7 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import Link from 'next/link';
 import { createClient } from '@supabase/supabase-js';
-import { VERIFIED_LISTINGS } from '@/lib/verifiedListings';
+import { VERIFIED_LISTINGS, REDIRECTED_FRANCHISE_SLUGS, type VerifiedListing } from '@/lib/verifiedListings';
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
 const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
@@ -18,14 +18,17 @@ interface FranchiseItem {
     category: string;
     is_verified_partner?: boolean;
     min_capital_sgd: number;
-    franchise_fee_sgd: number;
+    franchise_fee_sgd: number | string;
     royalty_fee_text: string;
     description: string;
     brand_origin?: string;
     current_outlets?: number | string;
+    availability_status?: VerifiedListing['availability_status'];
+    hide_from_grid?: boolean;
 }
 
 const INITIAL_VERIFIED_FRANCHISES: FranchiseItem[] = Object.values(VERIFIED_LISTINGS)
+    .filter((v) => !v.hide_from_grid && !REDIRECTED_FRANCHISE_SLUGS.has(v.slug))
     .map((v) => ({
         id: v.slug,
         brand_name: v.brand_name,
@@ -35,9 +38,11 @@ const INITIAL_VERIFIED_FRANCHISES: FranchiseItem[] = Object.values(VERIFIED_LIST
         brand_origin: v.brand_origin,
         current_outlets: v.current_outlets_sg,
         min_capital_sgd: v.min_capital_sgd,
-        franchise_fee_sgd: typeof v.franchise_fee_sgd === 'number' ? v.franchise_fee_sgd : 0,
+        franchise_fee_sgd: v.franchise_fee_sgd,
         royalty_fee_text: v.royalty_fee_text,
-        description: v.description
+        description: v.description,
+        availability_status: v.availability_status,
+        hide_from_grid: Boolean(v.hide_from_grid),
     }))
     .sort((a, b) => {
         if (a.is_verified_partner && !b.is_verified_partner) return -1;
@@ -52,6 +57,7 @@ export default function FranchiseGridEngine() {
 
     const [selectedCategory, setSelectedCategory] = useState<string>('All');
     const [maxBudget, setMaxBudget] = useState<number>(500000);
+    const [openSgOnly, setOpenSgOnly] = useState<boolean>(false);
 
     // Dynamic Spec Matching Taxonomy 
     const MASTER_CATEGORIES = [
@@ -81,24 +87,28 @@ export default function FranchiseGridEngine() {
                 const dbList = data || [];
                 const dbSlugs = new Set(dbList.map((item) => item.slug));
 
-                const enriched: FranchiseItem[] = dbList.map((item) => {
-                    const v = VERIFIED_LISTINGS[item.slug];
-                    return {
-                        ...item,
-                        brand_name: v?.brand_name || item.brand_name,
-                        category: v?.category || item.category,
-                        is_verified_partner: Boolean(v?.is_verified_partner),
-                        brand_origin: v?.brand_origin || item.brand_origin,
-                        current_outlets: v?.current_outlets_sg || item.current_outlets,
-                        min_capital_sgd: v?.min_capital_sgd ?? item.min_capital_sgd,
-                        franchise_fee_sgd: typeof v?.franchise_fee_sgd === 'number' ? v.franchise_fee_sgd : (item.franchise_fee_sgd || 0),
-                        royalty_fee_text: v?.royalty_fee_text || item.royalty_fee_text,
-                        description: v?.description || item.description
-                    };
-                });
+                const enriched: FranchiseItem[] = dbList
+                    .filter((item) => !REDIRECTED_FRANCHISE_SLUGS.has(item.slug) && !VERIFIED_LISTINGS[item.slug]?.hide_from_grid)
+                    .map((item) => {
+                        const v = VERIFIED_LISTINGS[item.slug];
+                        return {
+                            ...item,
+                            brand_name: v?.brand_name || item.brand_name,
+                            category: v?.category || item.category,
+                            is_verified_partner: Boolean(v?.is_verified_partner),
+                            brand_origin: v?.brand_origin || item.brand_origin,
+                            current_outlets: v?.current_outlets_sg || item.current_outlets,
+                            min_capital_sgd: v?.min_capital_sgd ?? item.min_capital_sgd,
+                            franchise_fee_sgd: v?.franchise_fee_sgd ?? (item.franchise_fee_sgd || 0),
+                            royalty_fee_text: v?.royalty_fee_text || item.royalty_fee_text,
+                            description: v?.description || item.description,
+                            availability_status: v?.availability_status,
+                            hide_from_grid: Boolean(v?.hide_from_grid),
+                        };
+                    });
 
                 const extraVerified: FranchiseItem[] = Object.values(VERIFIED_LISTINGS)
-                    .filter((v) => !dbSlugs.has(v.slug))
+                    .filter((v) => !dbSlugs.has(v.slug) && !v.hide_from_grid && !REDIRECTED_FRANCHISE_SLUGS.has(v.slug))
                     .map((v) => ({
                         id: v.slug,
                         brand_name: v.brand_name,
@@ -108,9 +118,11 @@ export default function FranchiseGridEngine() {
                         brand_origin: v.brand_origin,
                         current_outlets: v.current_outlets_sg,
                         min_capital_sgd: v.min_capital_sgd,
-                        franchise_fee_sgd: typeof v.franchise_fee_sgd === 'number' ? v.franchise_fee_sgd : 0,
+                        franchise_fee_sgd: v.franchise_fee_sgd,
                         royalty_fee_text: v.royalty_fee_text,
-                        description: v.description
+                        description: v.description,
+                        availability_status: v.availability_status,
+                        hide_from_grid: Boolean(v.hide_from_grid),
                     }));
 
                 // Layer 1: Priority Grid Sorting (Verified Partners float to top)
@@ -123,23 +135,27 @@ export default function FranchiseGridEngine() {
                 setFranchises(combined);
             } catch (err: any) {
                 console.error("Error fetching franchises from DB, falling back to verified listings:", err);
-                const allVerified = Object.values(VERIFIED_LISTINGS).map((v) => ({
-                    id: v.slug,
-                    brand_name: v.brand_name,
-                    slug: v.slug,
-                    category: v.category,
-                    is_verified_partner: Boolean(v.is_verified_partner),
-                    brand_origin: v.brand_origin,
-                    current_outlets: v.current_outlets_sg,
-                    min_capital_sgd: v.min_capital_sgd,
-                    franchise_fee_sgd: typeof v.franchise_fee_sgd === 'number' ? v.franchise_fee_sgd : 0,
-                    royalty_fee_text: v.royalty_fee_text,
-                    description: v.description
-                })).sort((a, b) => {
-                    if (a.is_verified_partner && !b.is_verified_partner) return -1;
-                    if (!a.is_verified_partner && b.is_verified_partner) return 1;
-                    return a.brand_name.localeCompare(b.brand_name);
-                });
+                const allVerified: FranchiseItem[] = Object.values(VERIFIED_LISTINGS)
+                    .filter((v) => !v.hide_from_grid && !REDIRECTED_FRANCHISE_SLUGS.has(v.slug))
+                    .map((v) => ({
+                        id: v.slug,
+                        brand_name: v.brand_name,
+                        slug: v.slug,
+                        category: v.category,
+                        is_verified_partner: Boolean(v.is_verified_partner),
+                        brand_origin: v.brand_origin,
+                        current_outlets: v.current_outlets_sg,
+                        min_capital_sgd: v.min_capital_sgd,
+                        franchise_fee_sgd: v.franchise_fee_sgd,
+                        royalty_fee_text: v.royalty_fee_text,
+                        description: v.description,
+                        availability_status: v.availability_status,
+                        hide_from_grid: Boolean(v.hide_from_grid),
+                    })).sort((a, b) => {
+                        if (a.is_verified_partner && !b.is_verified_partner) return -1;
+                        if (!a.is_verified_partner && b.is_verified_partner) return 1;
+                        return a.brand_name.localeCompare(b.brand_name);
+                    });
                 setFranchises(allVerified);
             } finally {
                 setIsLoading(false);
@@ -162,12 +178,14 @@ export default function FranchiseGridEngine() {
 
     const filteredFranchises = useMemo(() => {
         return franchises.filter((item) => {
+            if (item.hide_from_grid || REDIRECTED_FRANCHISE_SLUGS.has(item.slug)) return false;
             const matchCat = selectedCategory === 'All' || item.category === selectedCategory;
             const capital = item.min_capital_sgd || 0;
             const matchBudget = capital <= maxBudget;
-            return matchCat && matchBudget;
+            const matchOpen = !openSgOnly || item.availability_status === 'open_sg' || !item.availability_status;
+            return matchCat && matchBudget && matchOpen;
         });
-    }, [franchises, selectedCategory, maxBudget]);
+    }, [franchises, selectedCategory, maxBudget, openSgOnly]);
 
     // Separate verified brand partners for Spotlight Section
     const featuredVerifiedPartners = useMemo(() => {
@@ -369,8 +387,28 @@ export default function FranchiseGridEngine() {
                 )}
 
                 {/* --- Results Section Indicator --- */}
-                <div className="text-xs text-slate-600 font-bold tracking-wide">
-                    Showing <span className="text-slate-950 font-black">{filteredFranchises.length}</span> verified open investment options matching your metrics
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div className="text-xs text-slate-600 font-bold tracking-wide">
+                        Showing <span className="text-slate-950 font-black">{filteredFranchises.length}</span> verified franchise &amp; market benchmark profiles matching your metrics
+                    </div>
+                    <div className="inline-flex items-center gap-1.5 bg-white border border-slate-200 p-1 rounded-xl self-start sm:self-auto shadow-xs">
+                        <button
+                            onClick={() => setOpenSgOnly(false)}
+                            className={`px-3 py-1 rounded-lg text-[11px] font-bold transition-colors ${
+                                !openSgOnly ? 'bg-slate-900 text-white' : 'text-slate-600 hover:text-slate-900'
+                            }`}
+                        >
+                            All Verified
+                        </button>
+                        <button
+                            onClick={() => setOpenSgOnly(true)}
+                            className={`px-3 py-1 rounded-lg text-[11px] font-bold transition-colors ${
+                                openSgOnly ? 'bg-emerald-700 text-white' : 'text-slate-600 hover:text-slate-900'
+                            }`}
+                        >
+                            Open SG Franchises Only
+                        </button>
+                    </div>
                 </div>
 
                 {/* High Contrast Structural Grid Layout */}
@@ -454,7 +492,14 @@ export default function FranchiseGridEngine() {
                             );
                         }
 
-                        // Standard Unverified / Directory Card
+                        // Standard Verified / Benchmark Directory Card
+                        const statusPill =
+                            item.availability_status === 'overseas_master'
+                                ? { label: 'Overseas Master Franchise Only', cls: 'text-sky-800 bg-sky-50 border-sky-200', dot: 'bg-sky-500', cta: 'Inquire Regional Master Rights →' }
+                                : item.availability_status === 'corporate_benchmark'
+                                    ? { label: 'Corporate / Master Locked in SG', cls: 'text-slate-700 bg-slate-100 border-slate-200', dot: 'bg-slate-400', cta: 'View Market Benchmark Profile →' }
+                                    : { label: 'Open for SG Franchising', cls: 'text-emerald-800 bg-emerald-50 border-emerald-200', dot: 'bg-emerald-500', cta: 'Request Franchise Disclosure Document (FDD)' };
+
                         return (
                             <Link
                                 key={item.id}
@@ -471,9 +516,16 @@ export default function FranchiseGridEngine() {
                                     </div>
                                 </div>
 
-                                <h3 className="text-lg font-black text-slate-950 mb-2 group-hover:text-teal-700 transition-colors duration-150 leading-snug">
+                                <h3 className="text-lg font-black text-slate-950 mb-1.5 group-hover:text-teal-700 transition-colors duration-150 leading-snug">
                                     {item.brand_name}
                                 </h3>
+
+                                <div className="mb-3">
+                                    <span className={`text-[10px] font-bold border px-2 py-0.5 rounded-md inline-flex items-center gap-1.5 ${statusPill.cls}`}>
+                                        <span className={`w-1.5 h-1.5 rounded-full ${statusPill.dot}`}></span>
+                                        {statusPill.label}
+                                    </span>
+                                </div>
 
                                 <div className="flex gap-4 text-[10px] text-slate-600 font-black uppercase tracking-wider mb-3 bg-slate-50 p-2 rounded-lg border border-slate-100">
                                     <div>Origin: <span className="text-slate-800 normal-case">{item.brand_origin || 'Singapore'}</span></div>
@@ -498,7 +550,7 @@ export default function FranchiseGridEngine() {
                                 </div>
 
                                 <div className="mt-4 pt-3 border-t border-slate-100 w-full text-center bg-slate-50 rounded-xl group-hover:bg-teal-50/70 transition-colors py-2.5 text-[10px] font-black text-slate-800 uppercase tracking-wider group-hover:text-teal-800">
-                                    Request Franchise Disclosure Document (FDD)
+                                    {statusPill.cta}
                                 </div>
                             </Link>
                         );

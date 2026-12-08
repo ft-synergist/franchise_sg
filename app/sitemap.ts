@@ -1,6 +1,6 @@
 import { MetadataRoute } from 'next';
 import { supabase } from '@/lib/supabase';
-import { VERIFIED_LISTINGS } from '@/lib/verifiedListings';
+import { VERIFIED_LISTINGS, REDIRECTED_FRANCHISE_SLUGS } from '@/lib/verifiedListings';
 
 export const revalidate = 86400; // Securely cache the structural map on Edge nodes for 24 hours
 
@@ -81,10 +81,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
             .from('crm_franchises')
             .select('slug, updated_at');
 
-        const allFranchiseSlugs = new Set([
-            ...(franchises || []).map((item) => item.slug),
-            ...Object.keys(VERIFIED_LISTINGS)
-        ]);
+        const allFranchiseSlugs = new Set(
+            [
+                ...(franchises || []).map((item) => item.slug),
+                ...Object.keys(VERIFIED_LISTINGS)
+            ].filter((slug) => !REDIRECTED_FRANCHISE_SLUGS.has(slug))
+        );
 
         const dbUpdatedMap = new Map((franchises || []).map((item) => [item.slug, item.updated_at]));
 

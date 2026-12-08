@@ -2,12 +2,14 @@ import { supabase } from '@/lib/supabase';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import FddRequestForm from './FddRequestForm';
-import { getVerifiedListing, VERIFIED_LISTINGS } from '@/lib/verifiedListings';
+import { getVerifiedListing, VERIFIED_LISTINGS, REDIRECTED_FRANCHISE_SLUGS } from '@/lib/verifiedListings';
 
 const TENANT_ID = '8e04819b-c506-4c6c-955a-473c22ee8c8b';
 
 export async function generateStaticParams() {
-    return Object.keys(VERIFIED_LISTINGS).map((slug) => ({ slug }));
+    return Object.keys(VERIFIED_LISTINGS)
+        .filter((slug) => !REDIRECTED_FRANCHISE_SLUGS.has(slug))
+        .map((slug) => ({ slug }));
 }
 
 interface PageProps {
@@ -127,6 +129,8 @@ export default async function FranchiseProfilePage({ params }: PageProps) {
     const description = verified?.description || franchise?.description || 'Commercial franchise operational profile.';
     const verifiedSource = verified?.verified_source || 'FLA Singapore & Official Corporate Portals';
     const verificationNotes = verified?.verification_notes || 'Audited against official Singapore corporate filings and disclosure frameworks.';
+    const availabilityStatus = verified?.availability_status;
+    const statusNotice = verified?.status_notice;
 
     const q1Answer = `The minimum capital required for the ${brandName} franchise in Singapore is estimated at S$${formattedCapital}, with an initial upfront franchise fee set at ${formattedFee}. This capital structure covers baseline store fit-out, operational equipment, licenses, and initial inventory allocations required before opening standard operations.`;
     const q2Answer = `The ongoing royalty model for ${brandName} requires ${royaltyText}. Under standard operating performance parameters, the projected operational baseline breakeven timeframe is targeted at approximately ${projectedBreakeven}, contingent on location footfall and labor efficiencies.`;
@@ -223,6 +227,41 @@ export default async function FranchiseProfilePage({ params }: PageProps) {
                         </div>
                     </div>
 
+                    {(availabilityStatus === 'exited_sg' || availabilityStatus === 'unverified_hidden' || availabilityStatus === 'corporate_benchmark' || availabilityStatus === 'overseas_master') && (
+                        <div className={`rounded-2xl p-4 border text-xs sm:text-sm leading-relaxed flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
+                            availabilityStatus === 'exited_sg'
+                                ? 'bg-rose-50 border-rose-200 text-rose-950'
+                                : availabilityStatus === 'unverified_hidden'
+                                    ? 'bg-amber-50 border-amber-200 text-amber-950'
+                                    : availabilityStatus === 'overseas_master'
+                                        ? 'bg-sky-50 border-sky-200 text-sky-950'
+                                        : 'bg-slate-100 border-slate-200 text-slate-900'
+                        }`}>
+                            <div>
+                                <span className="font-black uppercase tracking-wider text-[10px] block mb-0.5">
+                                    {availabilityStatus === 'exited_sg'
+                                        ? 'Market Status Notice: Exited / Suspended in Singapore'
+                                        : availabilityStatus === 'unverified_hidden'
+                                            ? 'Verification Notice: No Active Public SG Franchise Program'
+                                            : availabilityStatus === 'overseas_master'
+                                                ? 'Availability Notice: Overseas / Regional Master Franchising Only'
+                                                : 'Market Benchmark Profile: Corporate-Owned / Territory Locked in Singapore'}
+                                </span>
+                                <p className="m-0">
+                                    {statusNotice || 'This profile is maintained as an industry market benchmark rather than an open Singapore single-unit franchise.'}
+                                </p>
+                            </div>
+                            {availabilityStatus !== 'overseas_master' && (
+                                <Link
+                                    href="/categories/food-beverage"
+                                    className="shrink-0 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs px-4 py-2 rounded-xl transition-colors"
+                                >
+                                    Browse Open Franchises →
+                                </Link>
+                            )}
+                        </div>
+                    )}
+
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 bg-slate-50/60 p-4 rounded-2xl border border-slate-100 text-xs font-bold text-slate-500 uppercase tracking-wider">
                         <div>
                             <span className="text-[9px] text-slate-400 block mb-0.5">Brand Origin</span>
@@ -304,7 +343,29 @@ export default async function FranchiseProfilePage({ params }: PageProps) {
                     </div>
 
                     <div className="pt-4 border-t border-slate-100">
-                        <FddRequestForm brandName={brandName} />
+                        {availabilityStatus === 'exited_sg' || availabilityStatus === 'unverified_hidden' || availabilityStatus === 'corporate_benchmark' ? (
+                            <div className="bg-slate-950 text-white rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6 border border-slate-800">
+                                <div className="space-y-1.5 max-w-xl">
+                                    <span className="text-[10px] font-black uppercase tracking-wider text-teal-400 block">
+                                        Benchmark Directory Routing
+                                    </span>
+                                    <h3 className="text-lg font-black text-white m-0">
+                                        Not Open for Single-Unit Franchising in Singapore
+                                    </h3>
+                                    <p className="text-xs text-slate-300 leading-relaxed m-0">
+                                        {statusNotice || `${brandName} does not currently offer open single-unit franchising in Singapore. Compare verified F&B concepts actively recruiting Singapore franchisees below.`}
+                                    </p>
+                                </div>
+                                <Link
+                                    href="/categories/food-beverage"
+                                    className="shrink-0 inline-flex items-center justify-center rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-black text-xs px-5 py-3.5 transition-colors shadow-sm"
+                                >
+                                    Explore Open Verified F&amp;B Franchises →
+                                </Link>
+                            </div>
+                        ) : (
+                            <FddRequestForm brandName={brandName} />
+                        )}
                     </div>
                 </div>
 

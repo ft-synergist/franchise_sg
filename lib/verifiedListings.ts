@@ -20,7 +20,15 @@ export interface VerifiedListing {
     verification_notes: string;
     seo_title?: string;
     seo_description?: string;
+    availability_status?: 'open_sg' | 'overseas_master' | 'corporate_benchmark' | 'exited_sg' | 'unverified_hidden';
+    hide_from_grid?: boolean;
+    status_notice?: string;
 }
+
+export const REDIRECTED_FRANCHISE_SLUGS = new Set([
+    'saku-saku-chicken',
+    'tiki-taka-seafood',
+]);
 
 export const VERIFIED_LISTINGS: Record<string, VerifiedListing> = {
     '7-eleven-singapore': {
@@ -83,7 +91,10 @@ export const VERIFIED_LISTINGS: Record<string, VerifiedListing> = {
         projected_roi_text: '18% – 25% ROI',
         description: "Arnold's Fried Chicken is Singapore's pioneer homegrown halal-certified fast-food institution, founded in 1984. Renowned for its whole fried chicken and spring meals, the brand operates high-volume family dining locations across Singapore heartlands.",
         verified_source: 'https://arnoldsfriedchicken.com / Singapore National Library Board Archives',
-        verification_notes: 'Primary operations remain company-managed; direct commercial licensing inquiries are evaluated on a case-by-case basis.'
+        verification_notes: 'Primary operations remain company-managed; direct commercial licensing inquiries are evaluated on a case-by-case basis.',
+        availability_status: "unverified_hidden",
+        hide_from_grid: true,
+        status_notice: "Arnold's Fried Chicken operates primarily as a privately held corporate chain with no public franchise program."
     },
     'astons-specialities': {
         slug: 'astons-specialities',
@@ -103,7 +114,9 @@ export const VERIFIED_LISTINGS: Record<string, VerifiedListing> = {
         projected_roi_text: '24% – 32% ROI',
         description: 'Astons Specialities is Singapore’s leading casual Western steakhouse chain, built on the philosophy of great food at affordable prices. Founded by Aston Soon in 2005, Astons Group has scaled to over 40 dining outlets across multiple sister concepts.',
         verified_source: 'https://www.astons.com.sg/franchise / FLA Singapore',
-        verification_notes: 'Official franchise agreement terms specify S$50,000 franchise fee per restaurant with 10-year term and 5% ongoing royalty.'
+        verification_notes: 'Official franchise agreement terms specify S$50,000 franchise fee per restaurant with 10-year term and 5% ongoing royalty.',
+        availability_status: "overseas_master",
+        status_notice: "Singapore casual steakhouses are group-operated; franchising targets regional & international Area Franchise Agreements."
     },
     'barber-25': {
         slug: 'barber-25',
@@ -143,7 +156,9 @@ export const VERIFIED_LISTINGS: Record<string, VerifiedListing> = {
         projected_roi_text: '30% – 42% ROI',
         description: 'Chagee is a premium modern Chinese tea beverage titan renowned for its authentic tea brews and fresh milk pairings. Following its Singapore re-entry in August 2024, Chagee operates flagship corporate stores in prime commercial hubs including Orchard Gateway, Plaza Singapura, and VivoCity.',
         verified_source: 'https://chagee.com / Straits Times & CNA Corporate Disclosures',
-        verification_notes: 'Singapore network is directly operated under company management; single-unit sub-franchising is not currently available to individual retail operators.'
+        verification_notes: 'Singapore network is directly operated under company management; single-unit sub-franchising is not currently available to individual retail operators.',
+        availability_status: "corporate_benchmark",
+        status_notice: "Chagee re-entered Singapore in 2024 on a 100% company-owned model; single-unit franchising is closed in Singapore."
     },
     'cheers-convenience-store': {
         slug: 'cheers-convenience-store',
@@ -183,7 +198,9 @@ export const VERIFIED_LISTINGS: Record<string, VerifiedListing> = {
         projected_roi_text: '32% – 45% ROI',
         description: 'CHICHA San Chen is an acclaimed artisan tea brand from Taiwan using patented Teapresso machines to freshly brew high-grade loose-leaf teas on order. In Singapore, the master franchise is exclusively held and operated by SGX-listed YKGI Limited.',
         verified_source: 'https://www.chichasanchen.com / SGX Filings (YKGI Limited)',
-        verification_notes: 'All 30+ Singapore outlets are company-operated under YKGI’s 10-year exclusive master agreement; direct individual sub-franchising is closed in Singapore.'
+        verification_notes: 'All 30+ Singapore outlets are company-operated under YKGI’s 10-year exclusive master agreement; direct individual sub-franchising is closed in Singapore.',
+        availability_status: "corporate_benchmark",
+        status_notice: "Exclusive 10-year Singapore master franchise rights are held by SGX-listed YKGI Limited."
     },
     'cleanpro-express': {
         slug: 'cleanpro-express',
@@ -223,7 +240,8 @@ export const VERIFIED_LISTINGS: Record<string, VerifiedListing> = {
         projected_roi_text: '22% – 30% ROI',
         description: 'Coffee Hive is a modern casual café chain serving traditional Nanyang kopi, toast, and local fusion delights. Engineered for high-speed counter service in commercial office hubs and suburban malls.',
         verified_source: 'https://thecoffeehive.com / http://coffeehiveholdings.com / FLA Singapore',
-        verification_notes: 'Standard single-unit franchise package includes central kitchen sauce supply, barista training, and operational standard operating procedures.'
+        verification_notes: 'Standard single-unit franchise package includes central kitchen sauce supply, barista training, and operational standard operating procedures.',
+        availability_status: "open_sg"
     },
     'crave-nasi-lemak': {
         slug: 'crave-nasi-lemak',
@@ -243,7 +261,8 @@ export const VERIFIED_LISTINGS: Record<string, VerifiedListing> = {
         projected_roi_text: '25% – 35% ROI',
         description: 'CRAVE brings the legendary Adam Road Selera Rasa Nasi Lemak recipe into high-efficiency retail mall kiosks across Singapore. Managed by Kiosks Collective, CRAVE combines heritage basmati rice recipes with standardized central kitchen supply chains.',
         verified_source: 'https://kioskscollective.com / https://crave.com.sg / FLA Singapore',
-        verification_notes: 'Operates compact 200–400 sq ft quick-service food kiosk layouts with high volume throughput.'
+        verification_notes: 'Operates compact 200–400 sq ft quick-service food kiosk layouts with high volume throughput.',
+        availability_status: "open_sg"
     },
     'crestar-learning-centre': {
         slug: 'crestar-learning-centre',
@@ -283,7 +302,8 @@ export const VERIFIED_LISTINGS: Record<string, VerifiedListing> = {
         projected_roi_text: '28% – 38% ROI',
         description: 'Each-A-Cup is one of Singapore’s founding bubble tea franchise institutions, established in 1999. Specializing in freshly brewed teas, healthy wellness infusions, and fruit teas with low barriers to entry and strong heartland market penetration.',
         verified_source: 'https://www.each-a-cup.com / FLA Singapore',
-        verification_notes: 'Compact kiosk footprint (150–300 sq ft) with proven localized consumer retention and standardized training.'
+        verification_notes: 'Compact kiosk footprint (150–300 sq ft) with proven localized consumer retention and standardized training.',
+        availability_status: "open_sg"
     },
     'ec-house': {
         slug: 'ec-house',
@@ -383,7 +403,8 @@ export const VERIFIED_LISTINGS: Record<string, VerifiedListing> = {
         projected_roi_text: '22% – 30% ROI',
         description: 'Heavenly Wang is the halal-certified heritage café brand under NTUC FairPrice Group. Serving signature Nanyang coffee, open-flame kaya toast, and local comfort food dishes in high-traffic shopping centers and hospitals.',
         verified_source: 'https://heavenlywang.com / FairPrice Group / FLA Singapore',
-        verification_notes: 'Backed by FairPrice Group central supply and halal compliance auditing standards.'
+        verification_notes: 'Backed by FairPrice Group central supply and halal compliance auditing standards.',
+        availability_status: "open_sg"
     },
     'heuristics-hub': {
         slug: 'heuristics-hub',
@@ -444,7 +465,8 @@ export const VERIFIED_LISTINGS: Record<string, VerifiedListing> = {
         projected_roi_text: '20% – 28% ROI',
         description: 'Jie Bakery is one of Singapore’s few remaining traditional Hainanese bakeries, baking preservative-free traditional white loaves, rainbow bread, and kaya buns daily since 1988.',
         verified_source: 'Jie Bakery Heritage Archives / Singapore Food Directory',
-        verification_notes: 'Operates traditional company facilities; retail expansion licensing is evaluated on direct commercial application.'
+        verification_notes: 'Operates traditional company facilities; retail expansion licensing is evaluated on direct commercial application.',
+        availability_status: "open_sg"
     },
     'jumbo-seafood-express': {
         slug: 'jumbo-seafood-express',
@@ -464,7 +486,9 @@ export const VERIFIED_LISTINGS: Record<string, VerifiedListing> = {
         projected_roi_text: '22% – 30% ROI',
         description: 'JUMBO Seafood is Singapore’s world-renowned culinary ambassador, famous for its award-winning Singapore Chilli Crab. SGX-listed JUMBO Group operates full-service restaurants and fast-casual express seafood concepts across Asia.',
         verified_source: 'https://www.jumbogroup.sg / SGX Filings / FLA Singapore',
-        verification_notes: 'FLA Singapore member with extensive international franchise footprints across China, Vietnam, Thailand, and South Korea.'
+        verification_notes: 'FLA Singapore member with extensive international franchise footprints across China, Vietnam, Thailand, and South Korea.',
+        availability_status: "overseas_master",
+        status_notice: "Core Singapore outlets are company-operated (SGX: 42R); international franchising targets overseas ASEAN & China territories."
     },
     'k-skin-facials': {
         slug: 'k-skin-facials',
@@ -524,7 +548,8 @@ export const VERIFIED_LISTINGS: Record<string, VerifiedListing> = {
         projected_roi_text: '22% – 30% ROI',
         description: 'Killiney Kopitiam is Singapore’s oldest existing Hainanese coffee shop brand, tracing its roots back to 1919. Famous for traditional Nanyang roast coffee, handmade kaya, and local curry chicken, Killiney has expanded across 8 international markets.',
         verified_source: 'https://killiney-kopitiam.com / FLA Singapore',
-        verification_notes: 'Active FLA Singapore member; provides comprehensive barista and culinary standard operating manuals.'
+        verification_notes: 'Active FLA Singapore member; provides comprehensive barista and culinary standard operating manuals.',
+        availability_status: "open_sg"
     },
     'education-enrichment': {
         slug: 'education-enrichment',
@@ -604,7 +629,9 @@ export const VERIFIED_LISTINGS: Record<string, VerifiedListing> = {
         projected_roi_text: '28% – 38% ROI',
         description: 'LiHO TEA is Singapore’s largest homegrown bubble tea chain, launched in 2017 by Royal T Group. Famous for pioneering cheese tea and fresh avocado shakes in Singapore, LiHO operates over 90 outlets across shopping malls and transport terminals.',
         verified_source: 'https://liho.com.sg / https://royal-t-group.com',
-        verification_notes: 'Turnkey kiosk build-out with direct supply chain sourcing and marketing support.'
+        verification_notes: 'Turnkey kiosk build-out with direct supply chain sourcing and marketing support.',
+        availability_status: "overseas_master",
+        status_notice: "Singapore outlets are directly operated by Royal T Group; regional/overseas franchise partnerships are evaluated via FLA Singapore."
     },
     'luckin-coffee': {
         slug: 'luckin-coffee',
@@ -626,7 +653,9 @@ export const VERIFIED_LISTINGS: Record<string, VerifiedListing> = {
         verified_source: 'https://www.luckincoffee.com / Corporate SEC/Public Regulatory Filings',
         verification_notes: 'Corporate direct operation model in Singapore; individual single-unit franchising is not offered.',
         seo_title: 'Luckin Coffee Franchise Cost Singapore: S$200K? (2026 Reality)',
-        seo_description: 'Can you buy a Luckin Coffee franchise in Singapore? All 35+ SG outlets are 100% corporate-owned (est. S$200K store capex; no single-unit franchising). Audit.'
+        seo_description: 'Can you buy a Luckin Coffee franchise in Singapore? All 35+ SG outlets are 100% corporate-owned (est. S$200K store capex; no single-unit franchising). Audit.',
+        availability_status: "corporate_benchmark",
+        status_notice: "All 35+ Singapore stores are directly owned and managed by Luckin Coffee corporate (no open SG single-unit franchising)."
     },
     'mindchamps-preschool': {
         slug: 'mindchamps-preschool',
@@ -666,7 +695,9 @@ export const VERIFIED_LISTINGS: Record<string, VerifiedListing> = {
         projected_roi_text: '35% – 50% ROI',
         description: 'Mr. Coconut is Singapore’s viral fresh coconut shake phenomenon with over 50 outlets islandwide. To maintain stringent cold-chain coconut milk quality, all Singapore retail units are 100% company-owned and managed.',
         verified_source: 'Mr. Coconut Official Corporate Disclosures / CNA & Straits Times Features',
-        verification_notes: 'Management has publicly confirmed single-unit franchising is not offered in Singapore.'
+        verification_notes: 'Management has publicly confirmed single-unit franchising is not offered in Singapore.',
+        availability_status: "corporate_benchmark",
+        status_notice: "Management has publicly confirmed all Singapore outlets are 100% company-owned; no single-unit franchising is offered."
     },
     'my-gym-enrichment': {
         slug: 'my-gym-enrichment',
@@ -707,7 +738,8 @@ export const VERIFIED_LISTINGS: Record<string, VerifiedListing> = {
         projected_roi_text: '22% – 30% ROI',
         description: "Nanay's Kitchen is a local Singapore-founded F&B brand serving authentic, halal-certified Filipino comfort food classics including chicken inasal, beef pares, and halo-halo.",
         verified_source: 'https://thenanayskitchen.com',
-        verification_notes: 'Commercial licensing and food stall operations available on direct application.'
+        verification_notes: 'Commercial licensing and food stall operations available on direct application.',
+        availability_status: "open_sg"
     },
     'old-chang-kee': {
         slug: 'old-chang-kee',
@@ -729,7 +761,9 @@ export const VERIFIED_LISTINGS: Record<string, VerifiedListing> = {
         verified_source: 'https://www.oldchangkee.com / SGX Filings / FLA Singapore',
         verification_notes: 'Direct Singapore retail footprint is company-operated; international master franchising is available via FLA Singapore.',
         seo_title: 'Old Chang Kee Franchise Cost Singapore: S$220K & S$50K Fee',
-        seo_description: 'Old Chang Kee franchise cost: S$220,000 est. capital, S$50,000 fee & 5% royalty (16–22 mo payback). SG outlets are corporate; international master open.'
+        seo_description: 'Old Chang Kee franchise cost: S$220,000 est. capital, S$50,000 fee & 5% royalty (16–22 mo payback). SG outlets are corporate; international master open.',
+        availability_status: "overseas_master",
+        status_notice: "Singapore outlets are 100% company-operated by SGX-listed Old Chang Kee Ltd; franchising is open for international/overseas territories."
     },
     'old-chang-kee-express': {
         slug: 'old-chang-kee-express',
@@ -749,7 +783,9 @@ export const VERIFIED_LISTINGS: Record<string, VerifiedListing> = {
         projected_roi_text: '28% – 38% ROI',
         description: 'Old Chang Kee Express is the high-efficiency grab-and-go kiosk model designed specifically for mass-transit MRT stations, bus interchanges, and compact suburban thoroughfares.',
         verified_source: 'https://www.oldchangkee.com / SGX Filings',
-        verification_notes: 'High throughput, low-footprint snack kiosk supplied by daily morning central factory logistics.'
+        verification_notes: 'High throughput, low-footprint snack kiosk supplied by daily morning central factory logistics.',
+        availability_status: "overseas_master",
+        status_notice: "Singapore MRT/kiosk outlets are company-operated by Old Chang Kee Ltd; licensing is oriented toward overseas master expansion."
     },
     'pawa-bakery': {
         slug: 'pawa-bakery',
@@ -770,7 +806,8 @@ export const VERIFIED_LISTINGS: Record<string, VerifiedListing> = {
         projected_roi_text: '20% – 28% ROI',
         description: 'Pawa Bakery is a modern Japanese-European fusion artisanal bakery concept in Singapore, known for soft-crust buns, taro pastries, and specialty sourdough breads.',
         verified_source: 'https://pawabakery.com',
-        verification_notes: 'Turnkey bakery franchise system with equipment specifications and centralized dough prep.'
+        verification_notes: 'Turnkey bakery franchise system with equipment specifications and centralized dough prep.',
+        availability_status: "open_sg"
     },
     'petale-tea': {
         slug: 'petale-tea',
@@ -790,7 +827,8 @@ export const VERIFIED_LISTINGS: Record<string, VerifiedListing> = {
         projected_roi_text: '32% – 45% ROI',
         description: 'Pétale Tea is Singapore’s premier blooming floral tea specialist, crafting hand-tied organic tea balls that blossom in hot water. Operating an asset-light corporate gift, luxury hotel, and retail licensing distribution model.',
         verified_source: 'https://petaletea.com / Singapore GoBusiness IP Grow Case Studies',
-        verification_notes: 'Asset-light distribution model with minimal retail overhead and high corporate margin velocity.'
+        verification_notes: "Personally verified and represented through FT Synergist / GoBusiness IP Grow.",
+        availability_status: "open_sg"
     },
     'pezzo-pizza': {
         slug: 'pezzo-pizza',
@@ -810,7 +848,8 @@ export const VERIFIED_LISTINGS: Record<string, VerifiedListing> = {
         projected_roi_text: '25% – 35% ROI',
         description: 'Pezzo is Singapore’s largest pizza-by-the-slice kiosk operator, founded in 2012 by Kiosks Collective. Pezzo’s colorful carnival-themed kiosks offer fresh baked individual slices with low operational friction and rapid throughput.',
         verified_source: 'https://kioskscollective.com / FLA Singapore',
-        verification_notes: 'Turnkey kiosk with industrial pizza conveyor oven and heated display counters.'
+        verification_notes: 'Turnkey kiosk with industrial pizza conveyor oven and heated display counters.',
+        availability_status: "open_sg"
     },
     'primadeli': {
         slug: 'primadeli',
@@ -830,7 +869,8 @@ export const VERIFIED_LISTINGS: Record<string, VerifiedListing> = {
         projected_roi_text: '20% – 28% ROI',
         description: 'PrimaDeli is Singapore’s first homegrown halal bakery franchise network, founded in 1992 by Prima Food. Celebrated for freshly made pandan waffles, custom cakes, and Singapore pastries across suburban heartlands.',
         verified_source: 'https://www.primadeli.com / Prima Food Pte Ltd / FLA Singapore',
-        verification_notes: 'Standard heartland bakery layout with central dough delivery and standardized baking equipment.'
+        verification_notes: 'Standard heartland bakery layout with central dough delivery and standardized baking equipment.',
+        availability_status: "open_sg"
     },
     'sakae-sushi': {
         slug: 'sakae-sushi',
@@ -850,7 +890,8 @@ export const VERIFIED_LISTINGS: Record<string, VerifiedListing> = {
         projected_roi_text: '20% – 28% ROI',
         description: 'Sakae Sushi is Singapore’s pioneering conveyor belt sushi chain, listed on SGX (SGX: 5DO). Sakae Sushi utilizes automated sushi robotics, interactive ordering, and vitamin E-enriched sushi rice.',
         verified_source: 'https://sakaesushi.com.sg / Sakae Holdings Ltd / SGX Filings / FLA Singapore',
-        verification_notes: 'Restaurant format requiring 1,500–2,500 sq ft dining footprint, mechanical kaiten conveyor belt, and grease filtration.'
+        verification_notes: 'Restaurant format requiring 1,500–2,500 sq ft dining footprint, mechanical kaiten conveyor belt, and grease filtration.',
+        availability_status: "open_sg"
     },
     'seriously-addictive-mathematics': {
         slug: 'seriously-addictive-mathematics',
@@ -910,7 +951,8 @@ export const VERIFIED_LISTINGS: Record<string, VerifiedListing> = {
         projected_roi_text: '25% – 35% ROI',
         description: 'Shihlin Taiwan Street Snacks is a Singapore-founded QSR chain famous for Taiwanese night market favorites such as XXL Crispy Chicken, Handmade Oyster Mee Sua, and Seafood Tempura across Southeast Asia and the US.',
         verified_source: 'https://shihlinsnacks.com.tw / FLA Singapore',
-        verification_notes: 'Compact 200–350 sq ft food kiosk layout with deep-fryers and high-efficiency oil filtration systems.'
+        verification_notes: 'Compact 200–350 sq ft food kiosk layout with deep-fryers and high-efficiency oil filtration systems.',
+        availability_status: "open_sg"
     },
     'skingo-facials': {
         slug: 'skingo-facials',
@@ -970,7 +1012,9 @@ export const VERIFIED_LISTINGS: Record<string, VerifiedListing> = {
         projected_roi_text: '24% – 32% ROI',
         description: 'Song Fa Bak Kut Teh is Singapore’s Michelin Bib Gourmand awarded peppery pork rib soup institution, established in 1969. Song Fa operates flagship dining restaurants across Singapore and regional master franchises in China, Indonesia, and Thailand.',
         verified_source: 'https://songfa.com.sg / Michelin Guide Singapore / FLA Singapore',
-        verification_notes: 'Direct Singapore units are corporate-managed; international territory licensing managed via FLA Singapore.'
+        verification_notes: 'Direct Singapore units are corporate-managed; international territory licensing managed via FLA Singapore.',
+        availability_status: "overseas_master",
+        status_notice: "Singapore outlets are corporate-owned; international growth operates via overseas JVs and master franchises."
     },
     'spartans-boxing': {
         slug: 'spartans-boxing',
@@ -1012,7 +1056,8 @@ export const VERIFIED_LISTINGS: Record<string, VerifiedListing> = {
         verified_source: 'https://stuffd.com / FLA Singapore',
         verification_notes: 'Lean footprint (200–400 sq ft) with high daily sales velocity and proprietary sauce supply.',
         seo_title: "Stuff'd Franchise Fee & Cost Singapore: S$40K Fee | S$160K",
-        seo_description: "Stuff'd Singapore franchise fee is S$40,000 with S$160,000 min. capital, 5%–6% monthly royalty & 15–22 mo payback for 200–400 sq ft Halal kiosks. Audit."
+        seo_description: "Stuff'd Singapore franchise fee is S$40,000 with S$160,000 min. capital, 5%–6% monthly royalty & 15–22 mo payback for 200–400 sq ft Halal kiosks. Audit.",
+        availability_status: "open_sg"
     },
     'subway-singapore': {
         slug: 'subway-singapore',
@@ -1032,7 +1077,8 @@ export const VERIFIED_LISTINGS: Record<string, VerifiedListing> = {
         projected_roi_text: '20% – 28% ROI',
         description: 'Subway is the world’s largest submarine sandwich chain. In Singapore, all outlets are halal-certified and feature freshly baked breads, customizable subs, and salads with standardized global supply chain backing.',
         verified_source: 'https://www.subway.com / https://www.subwayfranchise.com / FLA Singapore',
-        verification_notes: 'Standard initial fee of US$15,000 (~S$20,000); requires comprehensive 2-week HQ franchisee training.'
+        verification_notes: 'Standard initial fee of US$15,000 (~S$20,000); requires comprehensive 2-week HQ franchisee training.',
+        availability_status: "open_sg"
     },
     'sugawa-retail': {
         slug: 'sugawa-retail',
@@ -1072,7 +1118,9 @@ export const VERIFIED_LISTINGS: Record<string, VerifiedListing> = {
         projected_roi_text: '20% – 28% ROI',
         description: "Swensen's is an iconic family dining and premium ice cream restaurant brand. Managed in Singapore since 1979 by SGX-listed ABR Holdings Limited, Swensen's operates 25+ full-service halal-certified family restaurants.",
         verified_source: 'https://www.swensens.com.sg / https://www.abr.com.sg / SGX Filings / FLA Singapore',
-        verification_notes: 'Extensive dine-in facility (2,500–4,000 sq ft) with ice cream sundae bars and hot kitchen infrastructure.'
+        verification_notes: 'Extensive dine-in facility (2,500–4,000 sq ft) with ice cream sundae bars and hot kitchen infrastructure.',
+        availability_status: "corporate_benchmark",
+        status_notice: "Exclusive Singapore master development and operations are held by SGX-listed ABR Holdings Ltd."
     },
     'tenderfresh': {
         slug: 'tenderfresh',
@@ -1092,7 +1140,8 @@ export const VERIFIED_LISTINGS: Record<string, VerifiedListing> = {
         projected_roi_text: '24% – 32% ROI',
         description: 'Tenderfresh is a beloved Singapore institution renowned for golden crispy fried chicken and grilled spring chickens. Acquired by SGX-listed Kimly Group in 2021, Tenderfresh operates multiple formats including Tenderfresh Classic, Hawkerman, and Tenderbest Makcik Tuckshop.',
         verified_source: 'https://www.tenderfresh.com.sg / Kimly Limited / SGX Filings',
-        verification_notes: 'Centralized halal poultry processing factory ensuring consistent food cost margins.'
+        verification_notes: 'Centralized halal poultry processing factory ensuring consistent food cost margins.',
+        availability_status: "open_sg"
     },
     'the-soup-spoon': {
         slug: 'the-soup-spoon',
@@ -1112,7 +1161,10 @@ export const VERIFIED_LISTINGS: Record<string, VerifiedListing> = {
         projected_roi_text: '22% – 30% ROI',
         description: 'The Soup Spoon is Singapore’s market leader in wholesome, preservative-free artisanal soups, salads, and grain bowls. Supported by high-tech sous-vide central food manufacturing and retail soup pack distribution.',
         verified_source: 'https://www.thesoupspoon.com / FLA Singapore',
-        verification_notes: 'FLA Singapore member; retail stores benefit from centralized vacuum-sealed soup packs minimizing on-site cooking labor.'
+        verification_notes: 'FLA Singapore member; retail stores benefit from centralized vacuum-sealed soup packs minimizing on-site cooking labor.',
+        availability_status: "unverified_hidden",
+        hide_from_grid: true,
+        status_notice: "The Soup Spoon operates corporate retail outlets and FMCG distribution with no active public SG franchise portal."
     },
     'toast-box': {
         slug: 'toast-box',
@@ -1134,7 +1186,9 @@ export const VERIFIED_LISTINGS: Record<string, VerifiedListing> = {
         verified_source: 'https://toastbox.com.sg / https://www.breadtalk.com / BreadTalk Group',
         verification_notes: 'Direct Singapore outlets are company-owned by BreadTalk Group; international master franchising is available.',
         seo_title: 'Toast Box Franchise Cost Singapore: S$250K Capital & S$40K Fee',
-        seo_description: 'Toast Box Singapore franchise cost: S$250,000 capital, S$40,000 fee & 5% overseas royalty. SG outlets are BreadTalk corporate-owned; overseas master open.'
+        seo_description: 'Toast Box Singapore franchise cost: S$250,000 capital, S$40,000 fee & 5% overseas royalty. SG outlets are BreadTalk corporate-owned; overseas master open.',
+        availability_status: "overseas_master",
+        status_notice: "Singapore outlets are company-owned by BreadTalk Group; franchising is open for international master licensing."
     },
     'uparcel-logistics': {
         slug: 'uparcel-logistics',
@@ -1174,7 +1228,9 @@ export const VERIFIED_LISTINGS: Record<string, VerifiedListing> = {
         projected_roi_text: '22% – 30% ROI',
         description: 'Wee Nam Kee is one of Singapore’s most iconic Hainanese chicken rice institutions, established in 1987. Famed for its poached and roasted chicken with ginger puree and chili sauce, with franchised restaurants in Japan, the Philippines, and Indonesia.',
         verified_source: 'https://wnk.com.sg / WNK International Franchise Pte Ltd',
-        verification_notes: 'Heritage culinary brand with standardized chicken poaching and rice cooking recipes.'
+        verification_notes: 'Heritage culinary brand with standardized chicken poaching and rice cooking recipes.',
+        availability_status: "overseas_master",
+        status_notice: "Singapore flagship operations are family/company-managed; franchising is structured for overseas territories (Japan, Philippines, Indonesia)."
     },
     'wonderwash': {
         slug: 'wonderwash',
@@ -1214,7 +1270,8 @@ export const VERIFIED_LISTINGS: Record<string, VerifiedListing> = {
         projected_roi_text: '25% – 35% ROI',
         description: 'Ya Kun Kaya Toast is Singapore’s quintessential breakfast icon, dating back to 1944. Renowned for crispy charcoal-toasted brown bread with signature kaya, runny soft-boiled eggs, and Hainanese butter coffee across 10 Asian countries.',
         verified_source: 'https://yakun.com / FLA Singapore / Singapore Heritage Board',
-        verification_notes: 'Multiple-time FLA Singapore Franchisor of the Year winner; standardized toaster lines and central kaya manufacturing.'
+        verification_notes: 'Multiple-time FLA Singapore Franchisor of the Year winner; standardized toaster lines and central kaya manufacturing.',
+        availability_status: "open_sg"
     },
     'ajisen-ramen': {
         slug: 'ajisen-ramen',
@@ -1234,7 +1291,9 @@ export const VERIFIED_LISTINGS: Record<string, VerifiedListing> = {
         projected_roi_text: '22% – 30% ROI',
         description: 'Ajisen Ramen is the world-renowned Kumamoto pork-bone broth (Tonkotsu) ramen chain. Introduced to Singapore in 1997 by SGX-listed Japan Foods Holding Ltd, it operates standardized central noodle and soup seasoning preparation.',
         verified_source: 'https://www.jfh.com.sg / SGX: Japan Foods Holding Ltd Annual Report / FLA Singapore',
-        verification_notes: 'Pioneer Japanese ramen chain in Singapore with centralized kitchen broth distribution and standardized POS ticketing.'
+        verification_notes: 'Pioneer Japanese ramen chain in Singapore with centralized kitchen broth distribution and standardized POS ticketing.',
+        availability_status: "corporate_benchmark",
+        status_notice: "Exclusive Singapore operations are held and managed directly by SGX-listed Japan Foods Holding Ltd."
     },
     'bali-thai': {
         slug: 'bali-thai',
@@ -1254,7 +1313,10 @@ export const VERIFIED_LISTINGS: Record<string, VerifiedListing> = {
         projected_roi_text: '20% – 28% ROI',
         description: 'Bali Thai is Singapore\'s established Indonesian and Thai fusion casual dining concept operated by SGX-listed ABR Holdings Ltd. Features MUIS Halal certification, authentic spices, and prime regional shopping mall locations.',
         verified_source: 'https://www.balithai.com.sg / SGX: ABR Holdings Ltd Annual Filings / FLA Singapore',
-        verification_notes: 'Halal-certified dining chain with standardized central preparation of marinades and sauces.'
+        verification_notes: 'Halal-certified dining chain with standardized central preparation of marinades and sauces.',
+        availability_status: "unverified_hidden",
+        hide_from_grid: true,
+        status_notice: "Bali Thai is operated by SGX-listed ABR Holdings Ltd with no open public single-unit franchising portal."
     },
     'boost-juice-bars': {
         slug: 'boost-juice-bars',
@@ -1274,7 +1336,8 @@ export const VERIFIED_LISTINGS: Record<string, VerifiedListing> = {
         projected_roi_text: '25% – 35% ROI',
         description: 'Boost Juice Bars is Australia\'s iconic smoothie and freshly squeezed juice retailer with a high-density presence across Singapore MRT stations and premier shopping malls. Features compact retail footprints and high gross margins on fresh fruits and frozen yoghurt.',
         verified_source: 'https://www.boostjuicebars.com.sg / Craveable Brands International / FLA Singapore',
-        verification_notes: 'High volume grab-and-go juice kiosk system with direct fruit and dairy supply chain integration.'
+        verification_notes: 'High volume grab-and-go juice kiosk system with direct fruit and dairy supply chain integration.',
+        availability_status: "open_sg"
     },
     'breadtalk': {
         slug: 'breadtalk',
@@ -1294,7 +1357,9 @@ export const VERIFIED_LISTINGS: Record<string, VerifiedListing> = {
         projected_roi_text: '24% – 32% ROI',
         description: 'BreadTalk revolutionized Asian bakery culture with its signature open-kitchen see-through boutique bakeries and iconic Flosss buns. A multi-national powerhouse with franchise networks operating across 15 territories worldwide.',
         verified_source: 'https://www.breadtalk.com.sg / BreadTalk Group / FLA Singapore',
-        verification_notes: 'FLA Hall of Fame franchisor with global supply chain, proprietary dough mixes, and on-site automated baking SOPs.'
+        verification_notes: 'FLA Hall of Fame franchisor with global supply chain, proprietary dough mixes, and on-site automated baking SOPs.',
+        availability_status: "overseas_master",
+        status_notice: "Direct Singapore bakeries are corporate-managed by BreadTalk Group; franchising focuses on overseas master territories."
     },
     'carls-jr': {
         slug: 'carls-jr',
@@ -1314,7 +1379,9 @@ export const VERIFIED_LISTINGS: Record<string, VerifiedListing> = {
         projected_roi_text: '20% – 28% ROI',
         description: 'Carl\'s Jr. is a premier American fast-food burger chain famed for its big, juicy charbroiled 100% Angus beef Thickburgers, hand-scooped real ice cream shakes, and free-flow beverage bar service.',
         verified_source: 'https://www.carlsjr.com / CKE Restaurants International Franchise Portal / ACRA Singapore',
-        verification_notes: 'Requires commercial kitchen footprint (1,500–2,500 sq ft) with charbroiler ventilation and standardized POS.'
+        verification_notes: 'Requires commercial kitchen footprint (1,500–2,500 sq ft) with charbroiler ventilation and standardized POS.',
+        availability_status: "corporate_benchmark",
+        status_notice: "Singapore master franchise rights are held by Aspac F&B Pte Ltd (Fong Tat Group)."
     },
     'collins-grille': {
         slug: 'collins-grille',
@@ -1334,7 +1401,9 @@ export const VERIFIED_LISTINGS: Record<string, VerifiedListing> = {
         projected_roi_text: '22% – 30% ROI',
         description: 'COLLIN\'S Grille is a homegrown casual Western dining brand founded by Chef Collin Ho, delivering premium steaks, ribs, and pasta dishes at accessible price points across Singapore heartlands and major malls.',
         verified_source: 'https://www.collins.sg / SF Group Pte Ltd / FLA Singapore',
-        verification_notes: 'Supports both mall dining restaurants and express food court counters with central sous-vide meat prep.'
+        verification_notes: 'Supports both mall dining restaurants and express food court counters with central sous-vide meat prep.',
+        availability_status: "overseas_master",
+        status_notice: "Singapore full-service outlets are operated by SF Group; regional/strategic partnerships are evaluated internationally."
     },
     'daily-chicken': {
         slug: 'daily-chicken',
@@ -1354,7 +1423,9 @@ export const VERIFIED_LISTINGS: Record<string, VerifiedListing> = {
         projected_roi_text: '22% – 30% ROI',
         description: 'Daily Chicken is a family-friendly Korean fast-casual chicken concept developed by the creators of Daily Beer, Korea\'s top craft beer pub chain. Features authentic Korean crispy fried chicken, cupbap, and tteokbokki.',
         verified_source: 'https://dailybeer.co.kr / SGX: Katrina Group Ltd / FLA Singapore',
-        verification_notes: 'Operated in partnership with SGX-listed Katrina Group; standardized batter, Korean sauce packets, and auto-fryers.'
+        verification_notes: 'Operated in partnership with SGX-listed Katrina Group; standardized batter, Korean sauce packets, and auto-fryers.',
+        availability_status: "corporate_benchmark",
+        status_notice: "Exclusive Singapore territory rights are held and operated by Katrina Group Ltd."
     },
     'dian-xiao-er': {
         slug: 'dian-xiao-er',
@@ -1374,7 +1445,9 @@ export const VERIFIED_LISTINGS: Record<string, VerifiedListing> = {
         projected_roi_text: '22% – 28% ROI',
         description: 'Dian Xiao Er is Singapore\'s premier herbal roast duck restaurant chain, inspired by traditional Chinese inn culture. Renowned for its signature Ten Tonic Ginseng, Angelica Herb (Dang Gui), and Wild Ginseng herbal roast ducks.',
         verified_source: 'https://www.dianxiaoer.com.sg / Dian Xiao Er Group Pte Ltd / EnterpriseSG',
-        verification_notes: 'Centralized duck processing facility in Singapore supplying pre-marinated birds for on-site roasting.'
+        verification_notes: 'Centralized duck processing facility in Singapore supplying pre-marinated birds for on-site roasting.',
+        availability_status: "overseas_master",
+        status_notice: "Singapore restaurants are centrally managed; regional expansion targets overseas franchising markets."
     },
     'encik-tan': {
         slug: 'encik-tan',
@@ -1394,7 +1467,9 @@ export const VERIFIED_LISTINGS: Record<string, VerifiedListing> = {
         projected_roi_text: '24% – 32% ROI',
         description: 'Encik Tan is Singapore\'s leading halal-certified local hawker food chain operated by Fei Siong Group, serving iconic halal versions of Hainanese curry rice, fishball noodles, and wanton mee in air-conditioned food hall environments.',
         verified_source: 'https://enciktan.com.sg / Fei Siong Group / MUIS Halal Certification Directory',
-        verification_notes: 'Standardized central kitchen noodle and curry paste production with multi-outlet heartland footprint.'
+        verification_notes: 'Standardized central kitchen noodle and curry paste production with multi-outlet heartland footprint.',
+        availability_status: "overseas_master",
+        status_notice: "Operated centrally by Fei Siong Group in Singapore; regional expansion targets overseas markets such as Indonesia and Malaysia."
     },
     'fish-and-co': {
         slug: 'fish-and-co',
@@ -1414,7 +1489,8 @@ export const VERIFIED_LISTINGS: Record<string, VerifiedListing> = {
         projected_roi_text: '20% – 28% ROI',
         description: 'Fish & Co. is Singapore\'s established Mediterranean-inspired casual seafood restaurant chain, serving seafood dishes directly in rustic cooking pans. Certified Halal in Singapore with an expansive franchise presence across Southeast Asia and the Middle East.',
         verified_source: 'https://www.fish-co.com / Fish & Co. Restaurants Pte Ltd / FLA Singapore',
-        verification_notes: 'Pioneer seafood chain with established supply agreements for wild-caught fish fillets and signature lemon butter sauce.'
+        verification_notes: 'Pioneer seafood chain with established supply agreements for wild-caught fish fillets and signature lemon butter sauce.',
+        availability_status: "open_sg"
     },
     'gong-cha': {
         slug: 'gong-cha',
@@ -1422,7 +1498,7 @@ export const VERIFIED_LISTINGS: Record<string, VerifiedListing> = {
         category: 'Food & Beverage (QSR & Full-Service)',
         brand_origin: 'Taiwan (Founded 2006 in Kaohsiung; Master Franchise: Gong Cha SG / Gong Cha Global)',
         established_year: 2006,
-        current_outlets_sg: '30+',
+        current_outlets_sg: "0 (Suspended / Relaunch Pending)",
         current_outlets_global: '2,000+',
         franchise_model: 'Premium Tea & Bubble Tea Kiosk Franchise',
         min_capital_sgd: 150000,
@@ -1434,7 +1510,10 @@ export const VERIFIED_LISTINGS: Record<string, VerifiedListing> = {
         projected_roi_text: '26% – 36% ROI',
         description: 'Gong Cha is one of the world\'s most recognized premium bubble tea brands, famed for its signature milk foam tea series, fresh tea brewing SOPs every 4 hours, and customizable sweetness/ice profiles across 20+ countries.',
         verified_source: 'https://www.gong-cha.com / Gong Cha SG Pte Ltd / FLA Singapore',
-        verification_notes: 'Compact retail kiosk format (200–500 sq ft) with automated tea brewing machines and central syrup procurement.'
+        verification_notes: 'Compact retail kiosk format (200–500 sq ft) with automated tea brewing machines and central syrup procurement.',
+        availability_status: "exited_sg",
+        hide_from_grid: true,
+        status_notice: "Gong Cha closed all Singapore outlets in late 2025 after non-renewal with its former master franchisee; a Gong Cha 2.0 relaunch is pending."
     },
     'maki-san': {
         slug: 'maki-san',
@@ -1454,7 +1533,10 @@ export const VERIFIED_LISTINGS: Record<string, VerifiedListing> = {
         projected_roi_text: '24% – 32% ROI',
         description: 'Maki-San is Southeast Asia\'s first fully customizable DIY sushi and Japanese salad bar concept. Known for its quirky pop-art packaging, fresh ingredients, and Halal-certified menu options across mall kiosks and express cloud kitchens.',
         verified_source: 'https://www.makisan.com / Maki-San Pte Ltd / FLA Singapore',
-        verification_notes: 'High throughput assembly line model with automated sushi rolling machines and central sauce distribution.'
+        verification_notes: 'High throughput assembly line model with automated sushi rolling machines and central sauce distribution.',
+        availability_status: "unverified_hidden",
+        hide_from_grid: true,
+        status_notice: "Maki-San currently has no verified public Singapore single-unit franchise application program."
     },
     'marrybrown': {
         slug: 'marrybrown',
@@ -1462,7 +1544,7 @@ export const VERIFIED_LISTINGS: Record<string, VerifiedListing> = {
         category: 'Food & Beverage (QSR & Full-Service)',
         brand_origin: 'Malaysia (Founded 1981 in Johor Bahru by Dato Lawrence Liew; SG: Marrybrown SG)',
         established_year: 1981,
-        current_outlets_sg: '4+',
+        current_outlets_sg: "0 (No Active SG Stores)",
         current_outlets_global: '500+',
         franchise_model: 'Halal Quick-Service Restaurant Franchise (FLA Member)',
         min_capital_sgd: 300000,
@@ -1474,7 +1556,10 @@ export const VERIFIED_LISTINGS: Record<string, VerifiedListing> = {
         projected_roi_text: '22% – 30% ROI',
         description: 'Marrybrown is the world\'s largest Malaysian Halal fast-food restaurant chain, operating over 500 outlets across 16 countries. Famous for crispy chicken, Nasi Marrybrown, curry noodles, and burgers.',
         verified_source: 'https://marrybrown.com / Marrybrown International / FLA Singapore',
-        verification_notes: 'Comprehensive QSR operating system with standardized pressure fryers and Halal QA frameworks.'
+        verification_notes: 'Comprehensive QSR operating system with standardized pressure fryers and Halal QA frameworks.',
+        availability_status: "exited_sg",
+        hide_from_grid: true,
+        status_notice: "Marrybrown does not currently operate mainstream brick-and-mortar retail outlets in Singapore."
     },
     'pastamania': {
         slug: 'pastamania',
@@ -1494,7 +1579,8 @@ export const VERIFIED_LISTINGS: Record<string, VerifiedListing> = {
         projected_roi_text: '22% – 30% ROI',
         description: 'PastaMania is Singapore\'s largest homegrown Italian casual dining chain, operated by Commonwealth Capital. Delivers Halal-certified pasta made from 100% Italian durum wheat, stone-baked pizzas, and gelato in quick-service formats.',
         verified_source: 'https://www.pastamania.com.sg / Commonwealth Capital Pte Ltd / FLA Singapore',
-        verification_notes: 'FLA Hall of Fame franchisor with central food manufacturing and direct Italian sauce import supply chain.'
+        verification_notes: 'FLA Hall of Fame franchisor with central food manufacturing and direct Italian sauce import supply chain.',
+        availability_status: "open_sg"
     },
     'playmade': {
         slug: 'playmade',
@@ -1514,7 +1600,8 @@ export const VERIFIED_LISTINGS: Record<string, VerifiedListing> = {
         projected_roi_text: '26% – 35% ROI',
         description: 'Playmade is renowned for its freshly made-by-hand flavored boba pearls prepared live in store, featuring unique flavors like Chrysanthemum, Pink Cactus, Black Sesame, and Burnt Caramel pearls paired with premium tea brews.',
         verified_source: 'https://www.playmade.com.sg / Playmade SG Pte Ltd / EnterpriseSG',
-        verification_notes: 'Proprietary on-site pearl-making extrusion machine system requiring live daily batch production training.'
+        verification_notes: 'Proprietary on-site pearl-making extrusion machine system requiring live daily batch production training.',
+        availability_status: "open_sg"
     },
     'polar-puffs-and-cakes': {
         slug: 'polar-puffs-and-cakes',
@@ -1534,7 +1621,9 @@ export const VERIFIED_LISTINGS: Record<string, VerifiedListing> = {
         projected_roi_text: '22% – 30% ROI',
         description: 'Polar Puffs & Cakes is an iconic Singapore heritage pastry brand established in 1926. Famous for its handmade flaky curry puffs, sugar rolls, and character cakes, operating retail kiosks across hospital, transport, and heartland hubs.',
         verified_source: 'https://polarpuffs-cakes.com / Polar Puffs & Cakes Pte Ltd / FLA Singapore',
-        verification_notes: 'Turnkey daily inventory dispatch from ISO-22000 and Halal-certified central bakery plant.'
+        verification_notes: 'Turnkey daily inventory dispatch from ISO-22000 and Halal-certified central bakery plant.',
+        availability_status: "overseas_master",
+        status_notice: "Singapore retail & B2B operations are centrally managed; structured franchise packages focus on overseas markets."
     },
     'seoul-garden': {
         slug: 'seoul-garden',
@@ -1554,7 +1643,8 @@ export const VERIFIED_LISTINGS: Record<string, VerifiedListing> = {
         projected_roi_text: '20% – 28% ROI',
         description: 'Seoul Garden is Singapore\'s pioneer Halal-certified Korean BBQ buffet restaurant chain with 40+ years of operational history. Features smokeless tabletop grills, proprietary marinades, and extensive buffet spreads across ASEAN.',
         verified_source: 'https://seoulgarden.com.sg / Seoul Garden Group / FLA Singapore',
-        verification_notes: 'FLA Singapore Franchisor of the Year multi-awardee; standardized meat slicing and proprietary marinade supply.'
+        verification_notes: 'FLA Singapore Franchisor of the Year multi-awardee; standardized meat slicing and proprietary marinade supply.',
+        availability_status: "open_sg"
     },
     'shake-shake-in-a-tub': {
         slug: 'shake-shake-in-a-tub',
@@ -1574,7 +1664,10 @@ export const VERIFIED_LISTINGS: Record<string, VerifiedListing> = {
         projected_roi_text: '28% – 38% ROI',
         description: 'Shake Shake In A Tub is a vibrant homegrown snack brand specializing in Halal-certified flavored shoestring french fries, shake popcorn chicken, corn dogs, and onion rings with customizable seasoning powders.',
         verified_source: 'https://shakeshakeinatub.com / Shake Shake In A Tub Pte Ltd / FLA Singapore',
-        verification_notes: 'Low-capex kiosk footprint (100–300 sq ft) with high-efficiency commercial ventless fryers.'
+        verification_notes: 'Low-capex kiosk footprint (100–300 sq ft) with high-efficiency commercial ventless fryers.',
+        availability_status: "unverified_hidden",
+        hide_from_grid: true,
+        status_notice: "Shake Shake In A Tub currently has no verified public franchise prospectus or FLA listing outside third-party summaries."
     },
     'the-manhattan-fish-market': {
         slug: 'the-manhattan-fish-market',
@@ -1594,7 +1687,8 @@ export const VERIFIED_LISTINGS: Record<string, VerifiedListing> = {
         projected_roi_text: '20% – 28% ROI',
         description: 'The Manhattan FISH MARKET draws inspiration from New York\'s Fulton Fish Market, serving flamed seafood platters, fish and chips, and garlic butter mussels in a lively casual dining format across 14 countries.',
         verified_source: 'https://www.manhattanfishmarket.com / Revenue Valley Group / FLA Singapore',
-        verification_notes: 'Signature tableside flaming presentation SOP with centralized batter and seafood supply logistics.'
+        verification_notes: 'Signature tableside flaming presentation SOP with centralized batter and seafood supply logistics.',
+        availability_status: "open_sg"
     },
     'abrakadoodle-art-studio': {
         slug: 'abrakadoodle-art-studio',
@@ -2223,7 +2317,7 @@ export const VERIFIED_LISTINGS: Record<string, VerifiedListing> = {
         category: 'Food & Beverage (QSR & Full-Service)',
         brand_origin: 'Malaysia (Founded 1999 in Ipoh; Kopitiam Asia Pacific Sdn Bhd)',
         established_year: 1999,
-        current_outlets_sg: '10+',
+        current_outlets_sg: "0 (Exited SG Oct 2026)",
         current_outlets_global: '200+ Outlets (Malaysia, SG, Indonesia, China)',
         franchise_model: 'Full-Service Asian Kopitiam & Cafe Franchise',
         min_capital_sgd: 350000,
@@ -2235,7 +2329,10 @@ export const VERIFIED_LISTINGS: Record<string, VerifiedListing> = {
         projected_roi_text: '22% – 30% ROI',
         description: 'OldTown White Coffee is Southeast Asia’s premier Malaysian Kopitiam cafe chain, famous for its signature Ipoh white coffee, kaya toast, and authentic Malaysian Nasi Lemak.',
         verified_source: 'https://oldtown.com.my/franchise / FLA Singapore Member',
-        verification_notes: 'High volume mall footprint with centralized kitchen premix supply and strong brand awareness across Singapore and Malaysia.'
+        verification_notes: 'High volume mall footprint with centralized kitchen premix supply and strong brand awareness across Singapore and Malaysia.',
+        availability_status: "exited_sg",
+        hide_from_grid: true,
+        status_notice: "OldTown White Coffee exited Singapore upon closing its final Kallang Wave Mall outlet on 11 October 2026."
     },
     'texas-chicken-singapore': {
         slug: 'texas-chicken-singapore',
@@ -2255,7 +2352,9 @@ export const VERIFIED_LISTINGS: Record<string, VerifiedListing> = {
         projected_roi_text: '18% – 25% ROI',
         description: 'Texas Chicken is a global QSR fried chicken icon, delivering freshly hand-battered fried chicken, honey-butter biscuits, and signature Southern sides.',
         verified_source: 'https://texaschicken.com/franchise / Golden Donuts / ACRA',
-        verification_notes: 'High-capital QSR unit model requiring prime drive-thru or high-footfall shopping mall space (1,200–2,200 sq ft).'
+        verification_notes: 'High-capital QSR unit model requiring prime drive-thru or high-footfall shopping mall space (1,200–2,200 sq ft).',
+        availability_status: "corporate_benchmark",
+        status_notice: "Singapore development and operations are managed by Select Group."
     },
     'jollibee-singapore': {
         slug: 'jollibee-singapore',
@@ -2275,7 +2374,9 @@ export const VERIFIED_LISTINGS: Record<string, VerifiedListing> = {
         projected_roi_text: '20% – 28% ROI',
         description: 'Jollibee is Asia’s largest QSR fried chicken phenomenon, renowned worldwide for its signature Chickenjoy, Jolly Spaghetti, and Yumburgers.',
         verified_source: 'https://www.jollibee.com.ph/franchising / PSE: JFC',
-        verification_notes: 'Massive sales velocity in Singapore transit hubs (Lucky Plaza, Tampines, Jurong East) backed by JFC global supply chain.'
+        verification_notes: 'Massive sales velocity in Singapore transit hubs (Lucky Plaza, Tampines, Jurong East) backed by JFC global supply chain.',
+        availability_status: "corporate_benchmark",
+        status_notice: "Singapore outlets are directly operated by Jollibee Foods Corporation corporate subsidiaries."
     },
     'nene-chicken-singapore': {
         slug: 'nene-chicken-singapore',
@@ -2295,7 +2396,9 @@ export const VERIFIED_LISTINGS: Record<string, VerifiedListing> = {
         projected_roi_text: '25% – 35% ROI',
         description: 'NeNe Chicken is one of South Korea’s largest fried chicken chains, serving crispy double-fried chicken coated in signature sauces like Freaking Hot, Swicking, and Snowing Cheese.',
         verified_source: 'https://www.nenechicken.com.sg / FLA Singapore Member',
-        verification_notes: 'Flexible retail format suitable for heartland mall food courts or compact takeaway units (500–1,000 sq ft).'
+        verification_notes: 'Flexible retail format suitable for heartland mall food courts or compact takeaway units (500–1,000 sq ft).',
+        availability_status: "corporate_benchmark",
+        status_notice: "Singapore operations are held and managed by Royal T Group."
     },
     'wingstop-singapore': {
         slug: 'wingstop-singapore',
@@ -2315,7 +2418,9 @@ export const VERIFIED_LISTINGS: Record<string, VerifiedListing> = {
         projected_roi_text: '24% – 32% ROI',
         description: 'Wingstop is the world’s leading cook-to-order wing specialist, offering 11 signature sauces and rubs including Garlic Parmesan, Lemon Pepper, and Louisiana Rub.',
         verified_source: 'https://www.wingstop.com/franchise / NASDAQ: WING',
-        verification_notes: 'High digital delivery mix (>60%) with streamlined kitchen operations and standardized saucing stations.'
+        verification_notes: 'High digital delivery mix (>60%) with streamlined kitchen operations and standardized saucing stations.',
+        availability_status: "corporate_benchmark",
+        status_notice: "Singapore multi-store development rights are held by Abaavo Group Pte Ltd."
     },
     'mr-bean': {
         slug: 'mr-bean',
@@ -2335,7 +2440,9 @@ export const VERIFIED_LISTINGS: Record<string, VerifiedListing> = {
         projected_roi_text: '30% – 40% ROI',
         description: 'Mr Bean is Singapore’s undisputed market leader in fresh soya bean drinks, soya ice cream, and signature stuffed pancakes, operating in MRT stations and suburban malls.',
         verified_source: 'https://mrbean.com.sg/franchise / FLA Singapore Member',
-        verification_notes: 'High gross margins (>70%) with compact MRT transit retail footprints (150–400 sq ft) and non-GMO bean supply chain.'
+        verification_notes: 'High gross margins (>70%) with compact MRT transit retail footprints (150–400 sq ft) and non-GMO bean supply chain.',
+        availability_status: "overseas_master",
+        status_notice: "Singapore outlets are predominantly company-owned; Super Bean International targets overseas master franchise expansion."
     },
     'rotiboy': {
         slug: 'rotiboy',
@@ -2355,7 +2462,9 @@ export const VERIFIED_LISTINGS: Record<string, VerifiedListing> = {
         projected_roi_text: '35% – 45% ROI',
         description: 'RotiBoy is the pioneer of the viral butter-filled coffee bun, producing fresh, aromatic baked buns on-site daily across international transport and shopping centers.',
         verified_source: 'https://www.rotiboy.com/franchise / FLA Singapore',
-        verification_notes: 'Turnkey frozen dough bake-off model requiring minimal baking skill and compact kiosk footprint (200–400 sq ft).'
+        verification_notes: 'Turnkey frozen dough bake-off model requiring minimal baking skill and compact kiosk footprint (200–400 sq ft).',
+        availability_status: "corporate_benchmark",
+        status_notice: "Re-entered Singapore via local corporate/operator management; no open third-party SG sub-franchise portal verified."
     },
     'secret-recipe': {
         slug: 'secret-recipe',
@@ -2375,7 +2484,10 @@ export const VERIFIED_LISTINGS: Record<string, VerifiedListing> = {
         projected_roi_text: '20% – 28% ROI',
         description: 'Secret Recipe is one of Asia’s largest casual dining and gourmet cake chains, famous for its award-winning cheesecakes, Asian fusion main courses, and Western fare.',
         verified_source: 'https://secretrecipe.com.my/franchise / FLA Singapore Member',
-        verification_notes: 'Established regional brand with central pastry production hub supplying fresh pre-cut cakes daily.'
+        verification_notes: 'Established regional brand with central pastry production hub supplying fresh pre-cut cakes daily.',
+        availability_status: "unverified_hidden",
+        hide_from_grid: true,
+        status_notice: "Secret Recipe has scaled back its Singapore footprint; active local single-unit franchising is not publicly verified."
     },
     'cinnabon-singapore': {
         slug: 'cinnabon-singapore',
@@ -2383,7 +2495,7 @@ export const VERIFIED_LISTINGS: Record<string, VerifiedListing> = {
         category: 'Food & Beverage (QSR & Full-Service)',
         brand_origin: 'United States (Founded 1985 in Seattle; GoTo Foods / FOCUS Brands)',
         established_year: 1985,
-        current_outlets_sg: '5+',
+        current_outlets_sg: "0 (Exited SG Sep 2026)",
         current_outlets_global: '1,500+ Locations (50+ Countries)',
         franchise_model: 'Gourmet Cinnamon Roll & Bakery Kiosk Franchise',
         min_capital_sgd: 180000,
@@ -2395,7 +2507,10 @@ export const VERIFIED_LISTINGS: Record<string, VerifiedListing> = {
         projected_roi_text: '28% – 36% ROI',
         description: 'Cinnabon is the global leader in warm, freshly baked cinnamon rolls topped with signature Makara cinnamon and cream cheese frosting.',
         verified_source: 'https://focusbrandsfranchising.com / Cinnabon SG',
-        verification_notes: 'High aroma-driven impulse purchase velocity in premium shopping mall basements (Raffles City, ION Orchard).'
+        verification_notes: 'High aroma-driven impulse purchase velocity in premium shopping mall basements (Raffles City, ION Orchard).',
+        availability_status: "exited_sg",
+        hide_from_grid: true,
+        status_notice: "Cinnabon permanently closed its final Singapore outlet at ION Orchard on 22 September 2026."
     },
     'auntie-annes-singapore': {
         slug: 'auntie-annes-singapore',
@@ -2415,7 +2530,9 @@ export const VERIFIED_LISTINGS: Record<string, VerifiedListing> = {
         projected_roi_text: '30% – 40% ROI',
         description: 'Auntie Anne’s is the world’s largest soft pretzel chain, serving golden, hand-rolled pretzels, pretzel dogs, and fresh lemonade.',
         verified_source: 'https://auntieannesfranchise.com / FOCUS Brands / ACRA',
-        verification_notes: 'Low food cost ratio (<20%) with high gross margin pretzel mix dough prepared live in full view of customers.'
+        verification_notes: 'Low food cost ratio (<20%) with high gross margin pretzel mix dough prepared live in full view of customers.',
+        availability_status: "corporate_benchmark",
+        status_notice: "Singapore operations are managed under an incumbent regional master licensee."
     },
     'krispy-kreme-singapore': {
         slug: 'krispy-kreme-singapore',
@@ -2435,7 +2552,9 @@ export const VERIFIED_LISTINGS: Record<string, VerifiedListing> = {
         projected_roi_text: '20% – 28% ROI',
         description: 'Krispy Kreme is a legendary global donut and coffee chain, famous worldwide for its melt-in-your-mouth Original Glazed donuts.',
         verified_source: 'https://krispykreme.com/about/international-franchising / NASDAQ: DNUT',
-        verification_notes: 'Hub-and-spoke model where central factory store supplies daily fresh glazed donuts to secondary mall kiosks.'
+        verification_notes: 'Hub-and-spoke model where central factory store supplies daily fresh glazed donuts to secondary mall kiosks.',
+        availability_status: "corporate_benchmark",
+        status_notice: "Singapore development rights are managed by incumbent local franchise group Star360 / Manna 360."
     },
     'dunkin-donuts-singapore': {
         slug: 'dunkin-donuts-singapore',
@@ -2455,7 +2574,9 @@ export const VERIFIED_LISTINGS: Record<string, VerifiedListing> = {
         projected_roi_text: '20% – 27% ROI',
         description: 'Dunkin’ is the world’s leading baked goods and coffee chain, serving donuts, espresso beverages, breakfast sandwiches, and iced drinks.',
         verified_source: 'https://dunkinfranchise.com / Inspire Brands / Golden Donuts SG',
-        verification_notes: 'High morning peak volume with strong beverage revenue mix (>50% margin contribution).'
+        verification_notes: 'High morning peak volume with strong beverage revenue mix (>50% margin contribution).',
+        availability_status: "corporate_benchmark",
+        status_notice: "Singapore operations are held exclusively by master licensee Golden Donuts Pte Ltd."
     },
     'gloria-jeans-coffees': {
         slug: 'gloria-jeans-coffees',
@@ -2463,7 +2584,7 @@ export const VERIFIED_LISTINGS: Record<string, VerifiedListing> = {
         category: 'Food & Beverage (QSR & Full-Service)',
         brand_origin: 'Australia / United States (Founded 1979; Retail Food Group ASX: RFG)',
         established_year: 1979,
-        current_outlets_sg: '5+',
+        current_outlets_sg: "0 (Exited SG 2024)",
         current_outlets_global: '600+ Coffee Houses (40+ Countries)',
         franchise_model: 'Specialty Coffee House & Kiosk Franchise',
         min_capital_sgd: 220000,
@@ -2475,7 +2596,10 @@ export const VERIFIED_LISTINGS: Record<string, VerifiedListing> = {
         projected_roi_text: '22% – 32% ROI',
         description: 'Gloria Jean’s Coffees is a global specialty coffee house pioneer, offering hand-crafted espresso drinks, chillers, roasted bean bags, and gourmet pastries.',
         verified_source: 'https://gloriajeanscoffees.com/franchise / Retail Food Group (ASX: RFG)',
-        verification_notes: 'Comprehensive barista training and propriety coffee bean supply roasted under certified master roaster standards.'
+        verification_notes: 'Comprehensive barista training and propriety coffee bean supply roasted under certified master roaster standards.',
+        availability_status: "exited_sg",
+        hide_from_grid: true,
+        status_notice: "Gloria Jean's Coffees exited Singapore following the wind-down of local master operator Kopi Ventures in mid-2024."
     },
     'chatramue-singapore': {
         slug: 'chatramue-singapore',
@@ -2495,7 +2619,9 @@ export const VERIFIED_LISTINGS: Record<string, VerifiedListing> = {
         projected_roi_text: '30% – 42% ROI',
         description: 'ChaTraMue is Thailand’s legendary Original Thai Tea brand since 1945, famous for its rich Thai Milk Tea, Rose Tea, and Thai Tea soft-serve ice cream.',
         verified_source: 'https://www.chatramue.com.sg / ChaTraMue Thailand',
-        verification_notes: 'High brand recognition among SEA tourists and Singaporeans with compact mall kiosk footprint (150–350 sq ft).'
+        verification_notes: 'High brand recognition among SEA tourists and Singaporeans with compact mall kiosk footprint (150–350 sq ft).',
+        availability_status: "corporate_benchmark",
+        status_notice: "ChaTraMue transitioned Singapore operations back to direct corporate control following the expiry of its previous local license."
     },
     'baskin-robbins-singapore': {
         slug: 'baskin-robbins-singapore',
@@ -2515,7 +2641,9 @@ export const VERIFIED_LISTINGS: Record<string, VerifiedListing> = {
         projected_roi_text: '22% – 30% ROI',
         description: 'Baskin-Robbins is the world’s largest chain of specialty ice cream shops, famous for its 31 flavors concept, ice cream cakes, and sundaes.',
         verified_source: 'https://baskinrobbins.com/franchise / Inspire Brands',
-        verification_notes: 'High gross margins on scooped ice cream (>68%) with cold chain logistics supported by regional master importer.'
+        verification_notes: 'High gross margins on scooped ice cream (>68%) with cold chain logistics supported by regional master importer.',
+        availability_status: "corporate_benchmark",
+        status_notice: "Singapore & Malaysia master franchise rights are held by Golden Scoop Sdn Bhd."
     },
     'smoothie-king-singapore': {
         slug: 'smoothie-king-singapore',
@@ -2523,7 +2651,7 @@ export const VERIFIED_LISTINGS: Record<string, VerifiedListing> = {
         category: 'Food & Beverage (QSR & Full-Service)',
         brand_origin: 'United States (Founded 1973 in Kenner, Louisiana)',
         established_year: 1973,
-        current_outlets_sg: '5+',
+        current_outlets_sg: "0 (Exited SG)",
         current_outlets_global: '1,300+ Locations Worldwide',
         franchise_model: 'Health & Fitness Nutritional Smoothie Franchise',
         min_capital_sgd: 200000,
@@ -2535,7 +2663,10 @@ export const VERIFIED_LISTINGS: Record<string, VerifiedListing> = {
         projected_roi_text: '26% – 35% ROI',
         description: 'Smoothie King is the premier health and fitness smoothie brand, blending custom smoothies made with real fruit, organic veggies, and clean protein powders.',
         verified_source: 'https://smoothiekingfranchise.com / ACRA',
-        verification_notes: 'Strong alignment with Singapore’s health-conscious urban demographic and gym co-locations.'
+        verification_notes: 'Strong alignment with Singapore’s health-conscious urban demographic and gym co-locations.',
+        availability_status: "exited_sg",
+        hide_from_grid: true,
+        status_notice: "Smoothie King permanently closed all Singapore retail outlets and ceased local operations."
     },
     'suki-ya-creative-eateries': {
         slug: 'suki-ya-creative-eateries',
@@ -2555,7 +2686,10 @@ export const VERIFIED_LISTINGS: Record<string, VerifiedListing> = {
         projected_roi_text: '22% – 30% ROI',
         description: 'Suki-Ya is "House of Hot Pot", offering an all-you-can-eat Japanese Sukiyaki and Shabu-Shabu dining experience with premium sliced meats and healthy vegetable bar.',
         verified_source: 'https://creativeeateries.com.sg/franchise / Creative Eateries',
-        verification_notes: 'High table turnover buffet model supported by Creative Eateries central purchasing power.'
+        verification_notes: 'High table turnover buffet model supported by Creative Eateries central purchasing power.',
+        availability_status: "unverified_hidden",
+        hide_from_grid: true,
+        status_notice: "Operated within the Creative Eateries portfolio (acquired by Asia White Knight Group in late 2025); no standalone public franchise portal."
     },
     'siam-kitchen-creative-eateries': {
         slug: 'siam-kitchen-creative-eateries',
@@ -2575,7 +2709,10 @@ export const VERIFIED_LISTINGS: Record<string, VerifiedListing> = {
         projected_roi_text: '24% – 32% ROI',
         description: 'Siam Kitchen serves authentic Halal-certified Thai cuisine, featuring classic dishes cooked by native Thai chefs including Tom Yum Soup, Green Curry, and Pad Thai.',
         verified_source: 'https://creativeeateries.com.sg/franchise / Creative Eateries',
-        verification_notes: 'Halal certification attracts diverse family demographics in heartland and regional shopping malls.'
+        verification_notes: 'Halal certification attracts diverse family demographics in heartland and regional shopping malls.',
+        availability_status: "unverified_hidden",
+        hide_from_grid: true,
+        status_notice: "Operated within the Creative Eateries portfolio (acquired by Asia White Knight Group in late 2025); no standalone public franchise portal."
     },
     'typhoon-cafe-creative-eateries': {
         slug: 'typhoon-cafe-creative-eateries',
@@ -2595,7 +2732,10 @@ export const VERIFIED_LISTINGS: Record<string, VerifiedListing> = {
         projected_roi_text: '25% – 33% ROI',
         description: 'Typhoon Cafe brings "Taste of Taiwan" to casual diners, offering authentic Taiwanese street food dishes, Lu Rou Fan, Souffle Pancakes, and bubble teas.',
         verified_source: 'https://creativeeateries.com.sg/franchise / Creative Eateries',
-        verification_notes: 'High Instagrammable cafe aesthetic appealing to young adults and families.'
+        verification_notes: 'High Instagrammable cafe aesthetic appealing to young adults and families.',
+        availability_status: "unverified_hidden",
+        hide_from_grid: true,
+        status_notice: "Operated within the Creative Eateries portfolio (acquired by Asia White Knight Group in late 2025); no standalone public franchise portal."
     },
     'baristart-coffee': {
         slug: 'baristart-coffee',
@@ -2615,27 +2755,8 @@ export const VERIFIED_LISTINGS: Record<string, VerifiedListing> = {
         projected_roi_text: '26% – 35% ROI',
         description: 'Baristart Coffee is Hokkaido’s premier specialty coffee house, famous for using pure imported Hokkaido Biei Jersey Milk in its coffees, cream puffs, and shaved ice desserts.',
         verified_source: 'https://baristartcoffee.sg / Hokkaido Baristart Group',
-        verification_notes: 'Cult following in Tanjong Pagar and Sentosa with high average customer spend (S$18–S$25).'
-    },
-    'saku-saku-chicken': {
-        slug: 'saku-saku-chicken',
-        brand_name: 'Saku Saku Chicken',
-        category: 'Food & Beverage (QSR & Full-Service)',
-        brand_origin: 'Singapore (Founded 2021 by Saku Saku Food Group)',
-        established_year: 2021,
-        current_outlets_sg: '10+',
-        current_outlets_global: '10+',
-        franchise_model: 'Japanese Crispy Fried Chicken Takeaway Franchise',
-        min_capital_sgd: 75000,
-        franchise_fee_sgd: 18000,
-        royalty_fee_text: 'Fixed Monthly License Fee',
-        investment_tier: 'Entry-Tier',
-        projected_breakeven_text: '1 – 3 Months',
-        projected_payback_text: '10 – 15 Months',
-        projected_roi_text: '35% – 48% ROI',
-        description: 'Saku Saku Chicken is an express Japanese crispy chicken concept offering Karaage boxes, chicken cutlets, and rice bowls at accessible price points.',
-        verified_source: 'https://sakusakuchicken.com / FLA Singapore Member',
-        verification_notes: 'Compact kiosk footprint (100–250 sq ft) for food courts and MRT station retail booths.'
+        verification_notes: 'Cult following in Tanjong Pagar and Sentosa with high average customer spend (S$18–S$25).',
+        availability_status: "open_sg"
     },
     'superstar-k-bbq': {
         slug: 'superstar-k-bbq',
@@ -2655,7 +2776,10 @@ export const VERIFIED_LISTINGS: Record<string, VerifiedListing> = {
         projected_roi_text: '28% – 36% ROI',
         description: 'Superstar K is Tanjong Pagar’s original authentic Korean charcoal BBQ restaurant, renowned for prime pork belly, marinated beef short ribs, and lively atmosphere.',
         verified_source: 'Top Franchise Asia / ACRA Registered',
-        verification_notes: 'High alcohol and dinner beverage turnover driving solid evening profitability.'
+        verification_notes: 'High alcohol and dinner beverage turnover driving solid evening profitability.',
+        availability_status: "unverified_hidden",
+        hide_from_grid: true,
+        status_notice: "Core Tanjong Pagar Superstar K-BBQ outlets transitioned into Jomaru Korean Hot Pot; no verified public franchise program exists."
     },
     'mindstretcher': {
         slug: 'mindstretcher',
@@ -3197,27 +3321,810 @@ export const VERIFIED_LISTINGS: Record<string, VerifiedListing> = {
         verified_source: 'https://ziebart.com/franchise / Ziebart International',
         verification_notes: 'High margin per car detail (>70%) with proprietary chemical formulations supplied directly by franchisor.'
     },
-    'tiki-taka-seafood': {
-        slug: 'tiki-taka-seafood',
-        brand_name: 'Tiki Taka Seafood',
-        category: 'Food & Beverage (QSR & Full-Service)',
-        brand_origin: 'Singapore (Founded 2020 by Fish & Co. Group)',
-        established_year: 2020,
-        current_outlets_sg: '5+',
-        current_outlets_global: '5+ Outlets',
-        franchise_model: 'Express Seafood & Fish & Chips QSR Franchise',
-        min_capital_sgd: 140000,
-        franchise_fee_sgd: 28000,
-        royalty_fee_text: '5% Royalty Fee',
-        investment_tier: 'Mid-Tier',
-        projected_breakeven_text: '2 – 4 Months',
-        projected_payback_text: '14 – 20 Months',
-        projected_roi_text: '30% – 40% ROI',
-        description: 'Tiki Taka Seafood is a fast-casual seafood concept developed by the creators of Fish & Co., serving express fish & chips, seafood buckets, and grilled platters.',
-        verified_source: 'FLA Singapore Member Directory / Fish & Co. Group',
-        verification_notes: 'Leverages Fish & Co.’s global seafood procurement scale to deliver low food cost percentages.'
-    }
 
+    'kopifellas': {
+        slug: "kopifellas",
+        brand_name: "Kopifellas",
+        category: "Food & Beverage (QSR & Full-Service)",
+        brand_origin: "Singapore (Founded 2017)",
+        established_year: 2017,
+        current_outlets_sg: "10+",
+        current_outlets_global: "10+ Outlets",
+        franchise_model: "Single-Unit Kiosk & Cafe Franchise",
+        min_capital_sgd: 120000,
+        franchise_fee_sgd: 30000,
+        royalty_fee_text: "On Application (Structured Royalty + Marketing Support)",
+        investment_tier: "Mid-Tier",
+        projected_breakeven_text: "2 – 4 Months",
+        projected_payback_text: "14 – 22 Months",
+        projected_roi_text: "25% – 36% ROI",
+        description: "Kopifellas is a modern Singapore heritage cafe and kopi kiosk chain blending traditional sock-brewed Nanyang kopi and kaya toast with local comfort dishes like laksa and lor mee.",
+        verified_source: "https://kopifellas.com.sg (Official Franchise Portal)",
+        verification_notes: "Official website offers both single-unit and corporate cafe franchise packages with proprietary SOPs and training.",
+        availability_status: "open_sg"
+    },
+    'kopi-korner': {
+        slug: "kopi-korner",
+        brand_name: "Kopi Korner",
+        category: "Food & Beverage (QSR & Full-Service)",
+        brand_origin: "Singapore (Coffee Hive Group)",
+        established_year: 2015,
+        current_outlets_sg: "5+",
+        current_outlets_global: "5+ Outlets",
+        franchise_model: "Compact Kopi & Local Toast Stall Franchise",
+        min_capital_sgd: 85000,
+        franchise_fee_sgd: 25000,
+        royalty_fee_text: "On Application",
+        investment_tier: "Entry-Tier",
+        projected_breakeven_text: "2 – 4 Months",
+        projected_payback_text: "14 – 20 Months",
+        projected_roi_text: "25% – 35% ROI",
+        description: "Kopi Korner is the compact Nanyang coffee and toast stall concept under Coffee Hive Holdings, engineered for high-frequency morning and lunch footfall in heartland and commercial hubs.",
+        verified_source: "https://kopikorner.com.sg / BusinessForSale.sg",
+        verification_notes: "Operates under Coffee Hive Holdings structured franchise framework backed by company-owned flagship outlets.",
+        availability_status: "open_sg"
+    },
+    'kopi-and-tarts': {
+        slug: "kopi-and-tarts",
+        brand_name: "Kopi & Tarts",
+        category: "Food & Beverage (QSR & Full-Service)",
+        brand_origin: "Singapore (Mayson Bakery)",
+        established_year: 2013,
+        current_outlets_sg: "20+",
+        current_outlets_global: "20+ Outlets",
+        franchise_model: "Halal Kopi & Egg Tart Cafe / Regional Area Master Franchise",
+        min_capital_sgd: 160000,
+        franchise_fee_sgd: 35000,
+        royalty_fee_text: "On Application (Central Kitchen Supply)",
+        investment_tier: "Mid-Tier",
+        projected_breakeven_text: "2 – 4 Months",
+        projected_payback_text: "15 – 24 Months",
+        projected_roi_text: "26% – 35% ROI",
+        description: "Kopi & Tarts is a MUIS Halal-certified Singapore bakery-cafe chain pairing freshly brewed Nanyang coffee with signature Portuguese and original egg tarts, pastries, and light local meals.",
+        verified_source: "https://flasingapore.org / Astreem / TopFranchiseAsia",
+        verification_notes: "Listed with FLA Singapore & Astreem; relies on a central kitchen baking pipeline that reduces skilled pastry-chef labor.",
+        availability_status: "open_sg"
+    },
+    'chewy-junior': {
+        slug: "chewy-junior",
+        brand_name: "Chewy Junior",
+        category: "Food & Beverage (QSR & Full-Service)",
+        brand_origin: "Singapore (Founded 2007; Champion Foods)",
+        established_year: 2007,
+        current_outlets_sg: "5+",
+        current_outlets_global: "50+ Regional Outlets",
+        franchise_model: "Single-Unit, Multi-Unit & Master Franchise",
+        min_capital_sgd: 100000,
+        franchise_fee_sgd: 25000,
+        royalty_fee_text: "On Application",
+        investment_tier: "Entry-Tier",
+        projected_breakeven_text: "2 – 4 Months",
+        projected_payback_text: "14 – 22 Months",
+        projected_roi_text: "26% – 38% ROI",
+        description: "Chewy Junior is Singapore's Halal-certified creator of chewy choux cream puffs and artisanal pastries, engineered for compact mall kiosks and inline bakeries.",
+        verified_source: "https://chewyjunior.com.sg / FLA Singapore / Astreem",
+        verification_notes: "Actively recruits single-unit, multi-unit, and master franchisees via official site, FLA Singapore, and Astreem.",
+        availability_status: "open_sg"
+    },
+    'snackz-it': {
+        slug: "snackz-it",
+        brand_name: "Snackz It!",
+        category: "Food & Beverage (QSR & Full-Service)",
+        brand_origin: "Singapore (Founded 2005; Foodtech F&B Ventures)",
+        established_year: 2005,
+        current_outlets_sg: "10+",
+        current_outlets_global: "10+ Outlets",
+        franchise_model: "Taiwanese Street Snack Kiosk Franchise",
+        min_capital_sgd: 95000,
+        franchise_fee_sgd: 25000,
+        royalty_fee_text: "On Application",
+        investment_tier: "Entry-Tier",
+        projected_breakeven_text: "2 – 4 Months",
+        projected_payback_text: "12 – 20 Months",
+        projected_roi_text: "26% – 36% ROI",
+        description: "Snackz It! is a long-running Singapore homegrown Taiwanese street-snack chain famous for handmade oyster mee sua, XXL crispy chicken, and sweet potato fries.",
+        verified_source: "https://www.snackzit.com / TopFranchiseAsia",
+        verification_notes: "Operating in major Singapore malls (e.g., Bugis Junction, Changi City Point) since 2005 with open franchise inquiries.",
+        availability_status: "open_sg"
+    },
+    'saap-saap-thai': {
+        slug: "saap-saap-thai",
+        brand_name: "Saap Saap Thai",
+        category: "Food & Beverage (QSR & Full-Service)",
+        brand_origin: "Singapore (Est. 2016)",
+        established_year: 2016,
+        current_outlets_sg: "10+",
+        current_outlets_global: "10+ Outlets",
+        franchise_model: "Halal Casual Thai Restaurant & Express Franchise",
+        min_capital_sgd: 180000,
+        franchise_fee_sgd: 35000,
+        royalty_fee_text: "On Application",
+        investment_tier: "Mid-Tier",
+        projected_breakeven_text: "3 – 5 Months",
+        projected_payback_text: "16 – 24 Months",
+        projected_roi_text: "24% – 34% ROI",
+        description: "Saap Saap Thai is a MUIS Halal-certified casual Thai dining chain in Singapore celebrated for authentic Thai boat noodles, crispy fried chicken, and signature chili sauces.",
+        verified_source: "https://saapsaapthai.sg / TopFranchiseAsia",
+        verification_notes: "Actively markets an automated, scalable Halal Thai QSR franchise system tailored for suburban mall spaces.",
+        availability_status: "open_sg"
+    },
+    'traditional-sarawak-kolo-mee': {
+        slug: "traditional-sarawak-kolo-mee",
+        brand_name: "Traditional Sarawak Kolo Mee",
+        category: "Food & Beverage (QSR & Full-Service)",
+        brand_origin: "Singapore / Sarawak Heritage",
+        established_year: 2018,
+        current_outlets_sg: "5+",
+        current_outlets_global: "5+ Outlets",
+        franchise_model: "Single-Unit Stall & Cafe Franchise (5-Year Term)",
+        min_capital_sgd: 50000,
+        franchise_fee_sgd: 20000,
+        royalty_fee_text: "5% of Gross Monthly Revenue",
+        investment_tier: "Entry-Tier",
+        projected_breakeven_text: "1 – 3 Months",
+        projected_payback_text: "10 – 16 Months",
+        projected_roi_text: "30% – 45% ROI",
+        description: "Traditional Sarawak Kolo Mee brings authentic springy egg noodles, char siew, and minced pork/chicken recipes into low-CAPEX food court stalls and heartland cafes.",
+        verified_source: "https://traditionalkolomee.com (Official Franchise Page)",
+        verification_notes: "Publicly discloses S$20K franchise fee (5-year term), S$50K+ opening capital (excl. rental deposit), and 5% revenue royalty.",
+        availability_status: "open_sg"
+    },
+    'springleaf-prata-place': {
+        slug: "springleaf-prata-place",
+        brand_name: "Springleaf Prata Place",
+        category: "Food & Beverage (QSR & Full-Service)",
+        brand_origin: "Singapore (Founded 2003)",
+        established_year: 2003,
+        current_outlets_sg: "12+",
+        current_outlets_global: "12+ Outlets",
+        franchise_model: "Area Master & Multi-Unit Restaurant Franchise",
+        min_capital_sgd: 250000,
+        franchise_fee_sgd: "On Application",
+        royalty_fee_text: "On Application",
+        investment_tier: "Mid-Tier",
+        projected_breakeven_text: "3 – 5 Months",
+        projected_payback_text: "18 – 26 Months",
+        projected_roi_text: "24% – 34% ROI",
+        description: "Springleaf Prata Place is a Michelin-listed heritage casual Indian-Muslim eatery famous for innovative fusion creations like Murtaburger and Plaster Blaster backed by central kitchen prep.",
+        verified_source: "https://www.springleafprataplace.com / TopFranchiseAsia",
+        verification_notes: "Offers structured area/regional master franchise models anchored by a central kitchen in Singapore.",
+        availability_status: "open_sg"
+    },
+    'smashed-sg': {
+        slug: "smashed-sg",
+        brand_name: "Smashed SG",
+        category: "Food & Beverage (QSR & Full-Service)",
+        brand_origin: "Singapore (Arab Street)",
+        established_year: 2022,
+        current_outlets_sg: "3+",
+        current_outlets_global: "3+ Outlets",
+        franchise_model: "Street-Style Smash Burger Franchise (3-Year Term)",
+        min_capital_sgd: 180000,
+        franchise_fee_sgd: "On Application",
+        royalty_fee_text: "On Application",
+        investment_tier: "Mid-Tier",
+        projected_breakeven_text: "3 – 5 Months",
+        projected_payback_text: "16 – 24 Months",
+        projected_roi_text: "24% – 34% ROI",
+        description: "Smashed SG is a Halal-friendly London-inspired smash burger brand born on Arab Street, offering high-margin crispy-edge beef burgers and fries in vibrant urban footprints.",
+        verified_source: "https://topfranchiseasia.com (Smashed SG Listing)",
+        verification_notes: "Featured on TopFranchiseAsia with structured 3-year franchise terms targeting ~1,000 sq ft urban units.",
+        availability_status: "open_sg"
+    },
+    'cravy-korean-chicken': {
+        slug: "cravy-korean-chicken",
+        brand_name: "Cravy Korean Chicken",
+        category: "Food & Beverage (QSR & Full-Service)",
+        brand_origin: "Singapore (Cravy / Coffee Hive Network)",
+        established_year: 2020,
+        current_outlets_sg: "4+",
+        current_outlets_global: "4+ Outlets",
+        franchise_model: "Halal Korean Fried Chicken QSR Franchise",
+        min_capital_sgd: 120000,
+        franchise_fee_sgd: 28000,
+        royalty_fee_text: "On Application",
+        investment_tier: "Mid-Tier",
+        projected_breakeven_text: "2 – 4 Months",
+        projected_payback_text: "14 – 22 Months",
+        projected_roi_text: "25% – 35% ROI",
+        description: "Cravy is a Halal-certified Korean fried chicken QSR concept offering crispy double-fried soy garlic and sweet-spicy chicken paired with tteokbokki and quick rice bowls.",
+        verified_source: "https://cravychicken.com / BusinessForSale.sg",
+        verification_notes: "Actively listed for local QSR franchising with standardized kitchen equipment and Halal supply chain support.",
+        availability_status: "open_sg"
+    },
+    'chicking-singapore': {
+        slug: "chicking-singapore",
+        brand_name: "ChicKing",
+        category: "Food & Beverage (QSR & Full-Service)",
+        brand_origin: "UAE (Founded 2000 in Dubai)",
+        established_year: 2000,
+        current_outlets_sg: "Seeking SG Entry / Master Partner",
+        current_outlets_global: "300+ Outlets (35+ Countries)",
+        franchise_model: "Unit, Food Court & Master Franchise",
+        min_capital_sgd: 280000,
+        franchise_fee_sgd: "On Application",
+        royalty_fee_text: "On Application",
+        investment_tier: "Enterprise-Tier",
+        projected_breakeven_text: "3 – 6 Months",
+        projected_payback_text: "18 – 28 Months",
+        projected_roi_text: "24% – 34% ROI",
+        description: "ChicKing is a global 100% Halal-compliant QSR fried and grilled chicken chain spanning 35+ countries, actively recruiting unit and regional master partners across Southeast Asia.",
+        verified_source: "https://chickingglobal.com / SMERGERS",
+        verification_notes: "Active international franchise recruitment portal covering inline QSR stores, food courts, and country master territories.",
+        availability_status: "open_sg"
+    },
+    'ramen-bari-uma': {
+        slug: "ramen-bari-uma",
+        brand_name: "Ramen Bari-Uma",
+        category: "Food & Beverage (QSR & Full-Service)",
+        brand_origin: "Japan (Founded in Hiroshima; WithLoveJapan)",
+        established_year: 2003,
+        current_outlets_sg: "3+",
+        current_outlets_global: "50+ International Outlets",
+        franchise_model: "Full-Service Japanese Ramen Franchise",
+        min_capital_sgd: 320000,
+        franchise_fee_sgd: "On Application",
+        royalty_fee_text: "On Application",
+        investment_tier: "Enterprise-Tier",
+        projected_breakeven_text: "4 – 6 Months",
+        projected_payback_text: "18 – 28 Months",
+        projected_roi_text: "22% – 32% ROI",
+        description: "Hiroshima-born Ramen Bari-Uma is celebrated for rich pork-shoyu broth and flame-seared chashu, operating an established ASEAN franchise footprint including Singapore and Indonesia.",
+        verified_source: "https://bariuma.asia / J-Food Franchise Guide",
+        verification_notes: "Actively recruits international and Singapore multi-unit franchise partners with imported proprietary tare soup bases.",
+        availability_status: "open_sg"
+    },
+    'chuka-soba-tomita': {
+        slug: "chuka-soba-tomita",
+        brand_name: "Chuka Soba Tomita (Tsukemen)",
+        category: "Food & Beverage (QSR & Full-Service)",
+        brand_origin: "Japan (Matsudo; Seeking Exclusive SG Partner)",
+        established_year: 2006,
+        current_outlets_sg: "0 (Open Exclusive SG Market)",
+        current_outlets_global: "Flagship & Licensed APAC",
+        franchise_model: "Exclusive Single-Partner Country Representation",
+        min_capital_sgd: 400000,
+        franchise_fee_sgd: "On Application (Master License)",
+        royalty_fee_text: "Master License / Supply Agreement",
+        investment_tier: "Enterprise-Tier",
+        projected_breakeven_text: "3 – 6 Months",
+        projected_payback_text: "18 – 26 Months",
+        projected_roi_text: "25% – 35% ROI",
+        description: "Chuka Soba Tomita is Japan's multi-award-winning tsukemen icon from Matsudo, currently offered for exclusive single-partner representation in Singapore via accredited F&B licensing channels.",
+        verified_source: "https://tomita-license.jp / SecretSauce.sg",
+        verification_notes: "Singapore is currently unrepresented and actively seeking one qualified exclusive master operator.",
+        availability_status: "open_sg"
+    },
+    'tonkatsu-narikura': {
+        slug: "tonkatsu-narikura",
+        brand_name: "Tonkatsu Narikura",
+        category: "Food & Beverage (QSR & Full-Service)",
+        brand_origin: "Japan (Tokyo; Seeking Exclusive SG Partner)",
+        established_year: 2010,
+        current_outlets_sg: "0 (Open Exclusive SG Market)",
+        current_outlets_global: "Tokyo Flagship",
+        franchise_model: "Exclusive Single-Partner Country Representation",
+        min_capital_sgd: 380000,
+        franchise_fee_sgd: "On Application (Master License)",
+        royalty_fee_text: "Master License Agreement",
+        investment_tier: "Enterprise-Tier",
+        projected_breakeven_text: "3 – 6 Months",
+        projected_payback_text: "18 – 26 Months",
+        projected_roi_text: "25% – 35% ROI",
+        description: "Tokyo's acclaimed low-temperature snow-white tonkatsu specialist consistently ranked at the top of Japanese Tabelog ratings, open for exclusive Singapore partner representation.",
+        verified_source: "https://www.secretsauce.sg/franchising",
+        verification_notes: "Explicitly listed via SecretSauce.sg as open for single-partner exclusive country representation in Singapore.",
+        availability_status: "open_sg"
+    },
+    'teppan-chop': {
+        slug: "teppan-chop",
+        brand_name: "Teppan Chop",
+        category: "Food & Beverage (QSR & Full-Service)",
+        brand_origin: "Singapore",
+        established_year: 2021,
+        current_outlets_sg: "3+",
+        current_outlets_global: "3+ Outlets",
+        franchise_model: "Food Court Teppan Western & Pasta Stall Franchise",
+        min_capital_sgd: 45000,
+        franchise_fee_sgd: "Included in Turnkey Package",
+        royalty_fee_text: "On Application",
+        investment_tier: "Entry-Tier",
+        projected_breakeven_text: "2 – 4 Months",
+        projected_payback_text: "10 – 16 Months",
+        projected_roi_text: "28% – 40% ROI",
+        description: "Teppan Chop is a fast-casual sizzling teppan Western grill and pasta stall concept optimized for high-volume Singapore food courts and coffee shops with simplified prep workflows.",
+        verified_source: "https://www.businessforsale.sg / SellBuyBusiness.com",
+        verification_notes: "Actively marketed on Singapore commercial brokerage portals as a low-CAPEX food court stall franchise.",
+        availability_status: "open_sg"
+    },
+    'deli-delight': {
+        slug: "deli-delight",
+        brand_name: "Deli Delight",
+        category: "Food & Beverage (QSR & Full-Service)",
+        brand_origin: "Singapore",
+        established_year: 2020,
+        current_outlets_sg: "3+",
+        current_outlets_global: "3+ Outlets",
+        franchise_model: "Low-CAPEX Hainanese Western Stall Franchise",
+        min_capital_sgd: 40000,
+        franchise_fee_sgd: "Included in Turnkey Package",
+        royalty_fee_text: "On Application",
+        investment_tier: "Entry-Tier",
+        projected_breakeven_text: "2 – 4 Months",
+        projected_payback_text: "10 – 16 Months",
+        projected_roi_text: "28% – 38% ROI",
+        description: "Deli Delight specializes in traditional Singapore Hainanese Western fare packaged into a chef-free, standardized stall workflow starting around S$40,000 for new food entrepreneurs.",
+        verified_source: "https://www.businessforsale.sg (Deli Delight Listing)",
+        verification_notes: "Listed on BusinessForSale.sg with turnkey workflow training eliminating reliance on experienced Western chefs.",
+        availability_status: "open_sg"
+    },
+    'kin-fish': {
+        slug: "kin-fish",
+        brand_name: "Kin Fish",
+        category: "Food & Beverage (QSR & Full-Service)",
+        brand_origin: "Singapore",
+        established_year: 2022,
+        current_outlets_sg: "2+",
+        current_outlets_global: "2+ Outlets",
+        franchise_model: "Hawker & Food Court Thai-Style Fish Soup Franchise",
+        min_capital_sgd: 48000,
+        franchise_fee_sgd: "Included in Turnkey Package",
+        royalty_fee_text: "On Application",
+        investment_tier: "Entry-Tier",
+        projected_breakeven_text: "2 – 4 Months",
+        projected_payback_text: "10 – 16 Months",
+        projected_roi_text: "28% – 40% ROI",
+        description: "Kin Fish is a compact Singapore stall concept serving Thai-style fish soup, mini fish hotpots, and noodle bowls designed for sub-S$50K hawker centre and food-court deployment.",
+        verified_source: "https://www.businessforsale.sg / SellBuyBusiness.com",
+        verification_notes: "Actively marketed on Singapore business-for-sale portals for entry-tier food-court operators under S$50K.",
+        availability_status: "open_sg"
+    },
+    'swee-choon': {
+        slug: "swee-choon",
+        brand_name: "Swee Choon Tim Sum",
+        category: "Food & Beverage (QSR & Full-Service)",
+        brand_origin: "Singapore (Founded 1962 on Jalan Besar)",
+        established_year: 1962,
+        current_outlets_sg: "6+ Corporate Outlets",
+        current_outlets_global: "Expanding Regionally",
+        franchise_model: "Corporate Fleet in SG / Regional Multi-Unit Franchising",
+        min_capital_sgd: 300000,
+        franchise_fee_sgd: "On Application (Regional Master)",
+        royalty_fee_text: "On Application",
+        investment_tier: "Enterprise-Tier",
+        projected_breakeven_text: "3 – 6 Months",
+        projected_payback_text: "18 – 26 Months",
+        projected_roi_text: "24% – 34% ROI",
+        description: "Swee Choon is Singapore's iconic 60-year heritage Cantonese dim sum institution, backed by automated central kitchen manufacturing and digitized SOPs for regional expansion.",
+        verified_source: "https://www.sweechoon.com / Astreem Consulting",
+        verification_notes: "Partnered with Astreem to build a franchise-ready international expansion model; SG outlets remain centrally operated.",
+        availability_status: "overseas_master",
+        status_notice: "Swee Choon operates corporate outlets in Singapore while targeting regional & international multi-unit franchise partners."
+    },
+    'nandhanas': {
+        slug: "nandhanas",
+        brand_name: "Nandhana's",
+        category: "Food & Beverage (QSR & Full-Service)",
+        brand_origin: "Singapore (Founded 2018)",
+        established_year: 2018,
+        current_outlets_sg: "5+ Corporate Outlets",
+        current_outlets_global: "5+ Outlets (Expanding Globally)",
+        franchise_model: "International Country Master Franchise",
+        min_capital_sgd: 280000,
+        franchise_fee_sgd: "On Application (Country Master)",
+        royalty_fee_text: "On Application",
+        investment_tier: "Enterprise-Tier",
+        projected_breakeven_text: "4 – 6 Months",
+        projected_payback_text: "18 – 28 Months",
+        projected_roi_text: "22% – 32% ROI",
+        description: "Nandhana's is a Singapore-born South and North Indian casual dining restaurant chain scaling internationally following Samuthra Group's 50% strategic investment.",
+        verified_source: "https://nandhanas.com / Press Disclosures",
+        verification_notes: "Scaling into Asia, Middle East, UK & US via country master franchise agreements; local Singapore outlets remain group-managed.",
+        availability_status: "overseas_master",
+        status_notice: "Nandhana's Singapore restaurants are group-operated; franchising is structured for overseas country master partners."
+    },
+    'jamba-singapore': {
+        slug: "jamba-singapore",
+        brand_name: "Jamba Singapore",
+        category: "Food & Beverage (QSR & Full-Service)",
+        brand_origin: "United States (Founded 1990; GoTo Foods; SG: Manna 360)",
+        established_year: 1990,
+        current_outlets_sg: "3+ (Changi T1, Wisma Atria, Suntec)",
+        current_outlets_global: "800+ Stores Globally",
+        franchise_model: "Exclusive SG Master Franchise (Manna 360 Pte Ltd)",
+        min_capital_sgd: 200000,
+        franchise_fee_sgd: "Master Territory Locked in SG",
+        royalty_fee_text: "6% Global Standard (Master Tier)",
+        investment_tier: "Mid-Tier",
+        projected_breakeven_text: "3 – 5 Months",
+        projected_payback_text: "16 – 24 Months",
+        projected_roi_text: "24% – 34% ROI",
+        description: "American smoothie, juice, and acai bowl icon Jamba debuted in Singapore in 2023 under local master franchisee Manna 360 Pte Ltd across Changi Airport, Orchard, and Suntec City.",
+        verified_source: "https://gotofoods.com / HungryGoWhere / 8days",
+        verification_notes: "Singapore master franchise rights are held by Manna 360 Pte Ltd (same group operating Krispy Kreme SG).",
+        availability_status: "corporate_benchmark",
+        status_notice: "Jamba's Singapore territory is exclusively operated by master franchisee Manna 360 Pte Ltd (benchmark listing)."
+    },
+    'prata-wala': {
+        slug: "prata-wala",
+        brand_name: "Prata Wala",
+        category: "Food & Beverage (QSR & Full-Service)",
+        brand_origin: "Singapore (First Gourmet Pte Ltd)",
+        established_year: 2009,
+        current_outlets_sg: "2+ Outlets",
+        current_outlets_global: "2+ Outlets",
+        franchise_model: "Corporate / Selective Group Franchise (First Gourmet)",
+        min_capital_sgd: 180000,
+        franchise_fee_sgd: "Managed by First Gourmet Group",
+        royalty_fee_text: "Group Operating Model",
+        investment_tier: "Mid-Tier",
+        projected_breakeven_text: "3 – 5 Months",
+        projected_payback_text: "16 – 24 Months",
+        projected_roi_text: "22% – 30% ROI",
+        description: "Prata Wala is a MUIS Halal-certified casual Indian flatbread and curry QSR chain developed by First Gourmet Pte Ltd, serving freshly flipped roti prata, briyani, and thosai.",
+        verified_source: "https://pratawala.food / SethLui / AsiaOne",
+        verification_notes: "Historically operated both corporate and franchised mall units (e.g., Chinatown Point) before recent outlet rationalizations.",
+        availability_status: "corporate_benchmark",
+        status_notice: "Prata Wala is managed under First Gourmet Pte Ltd and has undergone recent outlet rationalizations in Singapore."
+    },
+    'mixue-singapore': {
+        slug: "mixue-singapore",
+        brand_name: "Mixue Singapore",
+        category: "Food & Beverage (QSR & Full-Service)",
+        brand_origin: "China (Founded 1997 in Zhengzhou; HKEX-Listed Group)",
+        established_year: 1997,
+        current_outlets_sg: "20+",
+        current_outlets_global: "40,000+ Outlets Globally",
+        franchise_model: "High-Volume Value Ice Cream & Tea Store Franchise",
+        min_capital_sgd: 150000,
+        franchise_fee_sgd: "On Application (Strict HQ Supply Chain)",
+        royalty_fee_text: "Annual Management Fee + Proprietary Supply Margin",
+        investment_tier: "Mid-Tier",
+        projected_breakeven_text: "2 – 5 Months",
+        projected_payback_text: "14 – 24 Months",
+        projected_roi_text: "24% – 36% ROI",
+        description: "Mixue Ice Cream & Tea is the world's largest value-driven beverage and soft-serve chain by store count, expanding rapidly across Singapore heartland malls with S$1 cones and S$2–S$3 teas.",
+        verified_source: "https://www.menusmixue.com / FLA Singapore Guides",
+        verification_notes: "Operates on ultra-low gross ticket pricing requiring high footfall and strict procurement from Mixue's centralized supply chain.",
+        availability_status: "open_sg"
+    },
+    'bingxue-singapore': {
+        slug: "bingxue-singapore",
+        brand_name: "Bingxue Singapore",
+        category: "Food & Beverage (QSR & Full-Service)",
+        brand_origin: "China (SG Master: NutriSmart Group)",
+        established_year: 2014,
+        current_outlets_sg: "5+",
+        current_outlets_global: "3,000+ Outlets Globally",
+        franchise_model: "Single-Store Value Tea & Ice Cream Franchise",
+        min_capital_sgd: 100000,
+        franchise_fee_sgd: 25000,
+        royalty_fee_text: "On Application (Master Partner: NutriSmart Group)",
+        investment_tier: "Entry-Tier",
+        projected_breakeven_text: "2 – 4 Months",
+        projected_payback_text: "12 – 20 Months",
+        projected_roi_text: "25% – 38% ROI",
+        description: "Bingxue is a fast-growing ice cream and freshly brewed tea franchise scaling in Singapore heartland malls (Canberra Plaza, Yishun Junction 9) via local master accelerator NutriSmart Group.",
+        verified_source: "https://bingxueglobal.com / https://nutrismartgroup.com",
+        verification_notes: "NutriSmart Group actively recruits single-store Singapore franchisees with estimated turnkey investment of S$100K–S$130K.",
+        availability_status: "open_sg"
+    },
+    'heytea-singapore': {
+        slug: "heytea-singapore",
+        brand_name: "Heytea Singapore",
+        category: "Food & Beverage (QSR & Full-Service)",
+        brand_origin: "China (Founded 2012 in Guangdong)",
+        established_year: 2012,
+        current_outlets_sg: "6+",
+        current_outlets_global: "4,000+ Stores Globally",
+        franchise_model: "Global Partner / Store Franchise Program",
+        min_capital_sgd: 220000,
+        franchise_fee_sgd: "On Application (HEYTEA Partner Portal)",
+        royalty_fee_text: "Structured Partner Fee + Supply Chain",
+        investment_tier: "Enterprise-Tier",
+        projected_breakeven_text: "3 – 5 Months",
+        projected_payback_text: "16 – 24 Months",
+        projected_roi_text: "25% – 36% ROI",
+        description: "HEYTEA pioneered modern Chinese cheese tea and real-fruit tea creations, opening its global international store-partner franchise program for vetted multi-unit retail operators.",
+        verified_source: "https://www.heytea.com (HEYTEA GO Partner Portal)",
+        verification_notes: "International partner tiers typically span USD 160K–USD 460K+ depending on footprint and prime mall fit-out specs.",
+        availability_status: "open_sg"
+    },
+    'cotti-coffee-singapore': {
+        slug: "cotti-coffee-singapore",
+        brand_name: "Cotti Coffee Singapore",
+        category: "Food & Beverage (QSR & Full-Service)",
+        brand_origin: "China (Founded 2022)",
+        established_year: 2022,
+        current_outlets_sg: "10+",
+        current_outlets_global: "7,500+ Stores Globally",
+        franchise_model: "Tech-Enabled Small-Format Coffee Partner Model",
+        min_capital_sgd: 140000,
+        franchise_fee_sgd: "Gross-Profit-Share / Zero Traditional Fee Tier",
+        royalty_fee_text: "Progressive Gross Profit Share",
+        investment_tier: "Mid-Tier",
+        projected_breakeven_text: "2 – 5 Months",
+        projected_payback_text: "14 – 24 Months",
+        projected_roi_text: "24% – 35% ROI",
+        description: "Cotti Coffee deploys compact app-driven espresso kiosks powered by automated workflows and an asset-light gross-profit-sharing partner model across Singapore and APAC.",
+        verified_source: "https://sbr.com.sg / Cotti Coffee International Expansion Disclosures",
+        verification_notes: "Co-founded by former Luckin Coffee executives; international partner rules depend on territory master allocation.",
+        availability_status: "open_sg"
+    },
+    'bober-tea': {
+        slug: "bober-tea",
+        brand_name: "Bober Tea",
+        category: "Food & Beverage (QSR & Full-Service)",
+        brand_origin: "Singapore (Founded 2018)",
+        established_year: 2018,
+        current_outlets_sg: "10+",
+        current_outlets_global: "15+ (SG, US, Regional)",
+        franchise_model: "Local & International Artisanal Tea Franchise",
+        min_capital_sgd: 130000,
+        franchise_fee_sgd: 30000,
+        royalty_fee_text: "5% of Monthly Gross Sales",
+        investment_tier: "Mid-Tier",
+        projected_breakeven_text: "2 – 4 Months",
+        projected_payback_text: "14 – 22 Months",
+        projected_roi_text: "26% – 36% ROI",
+        description: "Bober Tea is a homegrown Singaporean artisanal bubble tea brand offering Hokkaido milk teas, chizu toppings, and fruit teas with active local and overseas franchise operations.",
+        verified_source: "https://topfranchiseasia.com / CNA Lifestyle",
+        verification_notes: "Successfully exported Singapore bubble tea IP to North America and ASEAN via franchise partnerships.",
+        availability_status: "open_sg"
+    },
+    'fun-toast': {
+        slug: "fun-toast",
+        brand_name: "Fun Toast",
+        category: "Food & Beverage (QSR & Full-Service)",
+        brand_origin: "Singapore (Est. 2004; Heritage Since 1941)",
+        established_year: 2004,
+        current_outlets_sg: "25+",
+        current_outlets_global: "25+ Outlets",
+        franchise_model: "Local & Regional Nanyang Kopi Cafe Franchise",
+        min_capital_sgd: 160000,
+        franchise_fee_sgd: 35000,
+        royalty_fee_text: "5% of Gross Monthly Revenue",
+        investment_tier: "Mid-Tier",
+        projected_breakeven_text: "2 – 4 Months",
+        projected_payback_text: "15 – 22 Months",
+        projected_roi_text: "26% – 36% ROI",
+        description: "Fun Toast is one of Singapore's leading Nanyang coffee, kaya butter toast, and yuan yang egg-set chains, operating an established local and regional franchise system.",
+        verified_source: "https://funtoast.com.sg (Official Franchise Portal)",
+        verification_notes: "Actively recruits Singapore franchisees for office hubs, hospitals, and suburban retail mall units.",
+        availability_status: "open_sg"
+    },
+    'joe-and-dough': {
+        slug: "joe-and-dough",
+        brand_name: "Joe & Dough",
+        category: "Food & Beverage (QSR & Full-Service)",
+        brand_origin: "Singapore (Founded 2009)",
+        established_year: 2009,
+        current_outlets_sg: "8+",
+        current_outlets_global: "15+ (SG & Indonesia)",
+        franchise_model: "Single-Unit & Area Cafe Bakery Franchise",
+        min_capital_sgd: 250000,
+        franchise_fee_sgd: 50000,
+        royalty_fee_text: "5% of Gross Sales",
+        investment_tier: "Mid-Tier",
+        projected_breakeven_text: "3 – 6 Months",
+        projected_payback_text: "18 – 26 Months",
+        projected_roi_text: "22% – 32% ROI",
+        description: "Joe & Dough is a Singapore homegrown specialty coffee and artisan sandwich/bakery cafe brand expanding both domestically and regionally into Indonesia via structured franchising.",
+        verified_source: "https://astreem.com / FranzBiz",
+        verification_notes: "Offers single-unit and area franchise packages facilitated via Astreem Consulting (~S$50K franchise fee, ~5% royalty).",
+        availability_status: "open_sg"
+    },
+    'munchi-pancakes': {
+        slug: "munchi-pancakes",
+        brand_name: "Munchi Pancakes",
+        category: "Food & Beverage (QSR & Full-Service)",
+        brand_origin: "Singapore (Founded 2019)",
+        established_year: 2019,
+        current_outlets_sg: "15+",
+        current_outlets_global: "15+ Outlets",
+        franchise_model: "Halal Hawker & Coffeeshop Turnkey Kiosk Franchise",
+        min_capital_sgd: 65000,
+        franchise_fee_sgd: 22000,
+        royalty_fee_text: "On Application (Central Batter Supply)",
+        investment_tier: "Entry-Tier",
+        projected_breakeven_text: "1 – 3 Months",
+        projected_payback_text: "10 – 16 Months",
+        projected_roi_text: "30% – 44% ROI",
+        description: "Munchi Pancakes modernized Singapore's traditional Min Jiang Kueh into a MUIS Halal-certified, visually vibrant snack brand with Belgian chocolate, Biscoff, and charcoal flavors.",
+        verified_source: "https://munchipancakes.com / https://flasingapore.org",
+        verification_notes: "Showcased via FLA Singapore as a scalable hawker-to-mall turnkey system with central batter logistics.",
+        availability_status: "open_sg"
+    },
+    'omote-singapore': {
+        slug: "omote-singapore",
+        brand_name: "Omoté",
+        category: "Food & Beverage (QSR & Full-Service)",
+        brand_origin: "Singapore (Omote Asia Group)",
+        established_year: 2015,
+        current_outlets_sg: "4+ Corporate Outlets",
+        current_outlets_global: "Regional (SG & Philippines)",
+        franchise_model: "Area Franchise & Multi-Unit Regional Expansion",
+        min_capital_sgd: 320000,
+        franchise_fee_sgd: "On Application (Area / Multi-Unit)",
+        royalty_fee_text: "On Application",
+        investment_tier: "Enterprise-Tier",
+        projected_breakeven_text: "3 – 6 Months",
+        projected_payback_text: "18 – 26 Months",
+        projected_roi_text: "24% – 34% ROI",
+        description: "Omoté evolved from a cult Thomson Plaza sushi counter into a modern Japanese chirashi donburi restaurant group scaling regionally via formal Area and Multi-Unit franchises.",
+        verified_source: "https://astreem.com / TopFranchiseAsia / Business Times",
+        verification_notes: "Developed formal regional Area Franchise programs with MRA support, entering markets like the Philippines.",
+        availability_status: "overseas_master",
+        status_notice: "Omoté manages Singapore restaurants directly while actively recruiting regional Area & Multi-Unit franchisees overseas."
+    },
+    'pepper-lunch-singapore': {
+        slug: "pepper-lunch-singapore",
+        brand_name: "Pepper Lunch Singapore",
+        category: "Food & Beverage (QSR & Full-Service)",
+        brand_origin: "Japan (Founded 1994; APAC: Hot Palette Asia Pacific)",
+        established_year: 1994,
+        current_outlets_sg: "20+ (Express & Restaurant)",
+        current_outlets_global: "500+ Outlets Globally",
+        franchise_model: "DIY Sizzling Steak Express & Restaurant Franchise",
+        min_capital_sgd: 250000,
+        franchise_fee_sgd: 45000,
+        royalty_fee_text: "5% of Monthly Gross Revenue",
+        investment_tier: "Mid-Tier",
+        projected_breakeven_text: "3 – 5 Months",
+        projected_payback_text: "16 – 24 Months",
+        projected_roi_text: "25% – 35% ROI",
+        description: "Pepper Lunch is Japan's patented sizzling hot-plate fast-casual steak and pepper rice concept managed across Singapore and APAC by Hot Palette Asia Pacific.",
+        verified_source: "https://hotpalette-apac.com / https://pepperlunch.com.sg",
+        verification_notes: "Uses patented electromagnetic induction cookers and chef-free kitchen prep suitable for Express food courts and inline units.",
+        availability_status: "open_sg"
+    },
+    'dominos-pizza-singapore': {
+        slug: "dominos-pizza-singapore",
+        brand_name: "Domino's Pizza Singapore",
+        category: "Food & Beverage (QSR & Full-Service)",
+        brand_origin: "United States (SG Master: Domino's Pizza Enterprises)",
+        established_year: 1960,
+        current_outlets_sg: "40+",
+        current_outlets_global: "20,000+ Stores Globally",
+        franchise_model: "Local Sub-Franchise Store Program (DPE)",
+        min_capital_sgd: 280000,
+        franchise_fee_sgd: "On Application (DPE Sub-Franchise)",
+        royalty_fee_text: "5.5% Royalty + Ad Fund",
+        investment_tier: "Enterprise-Tier",
+        projected_breakeven_text: "3 – 6 Months",
+        projected_payback_text: "20 – 30 Months",
+        projected_roi_text: "22% – 32% ROI",
+        description: "Domino's Pizza Singapore—operated by ASX-listed master franchisee Domino's Pizza Enterprises (DPE)—launched local store franchising to accelerate islandwide delivery coverage.",
+        verified_source: "https://www.dominos.com.sg / Marketing-Interactive",
+        verification_notes: "DPE actively recruits dedicated Singapore store franchisees with centralized commissary dough and GPS dispatch tech.",
+        availability_status: "open_sg"
+    },
+    'canadian-2-for-1-pizza': {
+        slug: "canadian-2-for-1-pizza",
+        brand_name: "Canadian 2 For 1 Pizza",
+        category: "Food & Beverage (QSR & Full-Service)",
+        brand_origin: "Canada (SG Master: Hobbs Holdings Pte Ltd)",
+        established_year: 1995,
+        current_outlets_sg: "20+",
+        current_outlets_global: "Regional ASEAN Network",
+        franchise_model: "Neighborhood Delivery & Takeout Store Franchise",
+        min_capital_sgd: 130000,
+        franchise_fee_sgd: 30000,
+        royalty_fee_text: "6% Royalty + Marketing Contribution",
+        investment_tier: "Mid-Tier",
+        projected_breakeven_text: "2 – 4 Months",
+        projected_payback_text: "14 – 22 Months",
+        projected_roi_text: "24% – 34% ROI",
+        description: "Canadian 2 For 1 Pizza is Singapore's long-standing Halal-certified neighborhood pizza delivery chain, backed by Hobbs Holdings Pte Ltd with low-overhead shophouse delivery footprints.",
+        verified_source: "https://canadian2for1pizza.com / https://hobbsholdings.com",
+        verification_notes: "Operates via independent heartland franchisees supported by central dough & topping supply.",
+        availability_status: "open_sg"
+    },
+    'epikebabs': {
+        slug: "epikebabs",
+        brand_name: "EPIKebabs",
+        category: "Food & Beverage (QSR & Full-Service)",
+        brand_origin: "Singapore (Founded 2012)",
+        established_year: 2012,
+        current_outlets_sg: "6+ Outlets & Events Network",
+        current_outlets_global: "6+ Outlets",
+        franchise_model: "Halal Kebab Kiosk Franchise & Live-Station Licensing",
+        min_capital_sgd: 80000,
+        franchise_fee_sgd: 20000,
+        royalty_fee_text: "Turnkey Spit-Roast Meat & Supply Model",
+        investment_tier: "Entry-Tier",
+        projected_breakeven_text: "2 – 4 Months",
+        projected_payback_text: "12 – 18 Months",
+        projected_roi_text: "28% – 40% ROI",
+        description: "EPIKebabs is a Singapore Halal-certified Turkish doner kebab specialist offering retail kiosk franchises, B2B vertical rotisserie equipment leasing, and event catering supply.",
+        verified_source: "https://epikebabs.com (Official Franchise & B2B Portal)",
+        verification_notes: "Official portal covers both fixed retail kiosk setups and asset-light pop-up/event franchise models.",
+        availability_status: "open_sg"
+    },
+    'udders-ice-cream': {
+        slug: "udders-ice-cream",
+        brand_name: "Udders Ice Cream",
+        category: "Food & Beverage (QSR & Full-Service)",
+        brand_origin: "Singapore (Founded 2007)",
+        established_year: 2007,
+        current_outlets_sg: "10+",
+        current_outlets_global: "30+ (SG, MY, ID, PH)",
+        franchise_model: "Cafe, Kiosk & Shop-in-Shop Ice Cream Franchise",
+        min_capital_sgd: 120000,
+        franchise_fee_sgd: 30000,
+        royalty_fee_text: "On Application (Central Churning Plant Supply)",
+        investment_tier: "Mid-Tier",
+        projected_breakeven_text: "2 – 4 Months",
+        projected_payback_text: "14 – 22 Months",
+        projected_roi_text: "26% – 36% ROI",
+        description: "Udders is Singapore's beloved artisanal ice cream and waffle brand famous for local Asian and liqueur flavors, offering flexible kiosk, cafe, and regional franchise formats.",
+        verified_source: "https://www.udders.com.sg (Official Franchise Portal)",
+        verification_notes: "All tubs are churned centrally in Singapore, allowing outlets to run lean scooping operations with minimal kitchen equipment.",
+        availability_status: "open_sg"
+    },
+    'oblong-ice-cream': {
+        slug: "oblong-ice-cream",
+        brand_name: "Oblong Ice Cream",
+        category: "Food & Beverage (QSR & Full-Service)",
+        brand_origin: "Singapore",
+        established_year: 2016,
+        current_outlets_sg: "4+",
+        current_outlets_global: "4+ Outlets",
+        franchise_model: "Ice Cream & Loaded Waffle Cafe Franchise",
+        min_capital_sgd: 110000,
+        franchise_fee_sgd: 25000,
+        royalty_fee_text: "On Application",
+        investment_tier: "Mid-Tier",
+        projected_breakeven_text: "2 – 4 Months",
+        projected_payback_text: "14 – 22 Months",
+        projected_roi_text: "25% – 35% ROI",
+        description: "Oblong Ice Cream is a homegrown Singapore dessert cafe known for crisp buttermilk red-velvet waffles and handcrafted gelato served across late-night neighborhood hubs.",
+        verified_source: "https://topfranchiseasia.com (Oblong Franchise Listing)",
+        verification_notes: "Actively recruits local Singapore dessert-cafe franchisees with turnkey waffle batter and gelato supply.",
+        availability_status: "open_sg"
+    },
+    'yole-singapore': {
+        slug: "yole-singapore",
+        brand_name: "Yolé Singapore",
+        category: "Food & Beverage (QSR & Full-Service)",
+        brand_origin: "Spain / Singapore (D+1 Holding)",
+        established_year: 2017,
+        current_outlets_sg: "15+",
+        current_outlets_global: "60+ Outlets Across 10+ Countries",
+        franchise_model: "Zero-Sugar-Added Frozen Yogurt Kiosk & Truck Franchise",
+        min_capital_sgd: 140000,
+        franchise_fee_sgd: 35000,
+        royalty_fee_text: "5% of Gross Sales + Y-Cloud Supply",
+        investment_tier: "Mid-Tier",
+        projected_breakeven_text: "2 – 4 Months",
+        projected_payback_text: "15 – 22 Months",
+        projected_roi_text: "26% – 36% ROI",
+        description: "Headquartered in Singapore under D+1 Holding, Yolé is a zero-sugar-added frozen yogurt and dairy-free soft-serve brand offering turnkey mall kiosks, inline stores, and food trucks.",
+        verified_source: "https://yole.com / https://dplus1.com",
+        verification_notes: "Uses proprietary Y-Cloud telemetry and centralized base supply to enable fast-turnaround kiosk setups.",
+        availability_status: "open_sg"
+    },
+    'i-love-taimei': {
+        slug: "i-love-taimei",
+        brand_name: "I Love Taimei",
+        category: "Food & Beverage (QSR & Full-Service)",
+        brand_origin: "Singapore (Founded 2009)",
+        established_year: 2009,
+        current_outlets_sg: "10+",
+        current_outlets_global: "15+ (SG, ID, Regional)",
+        franchise_model: "Dual-Counter Taiwanese Snack & Bubble Tea Kiosk Franchise",
+        min_capital_sgd: 110000,
+        franchise_fee_sgd: 28000,
+        royalty_fee_text: "5% of Monthly Gross Revenue",
+        investment_tier: "Mid-Tier",
+        projected_breakeven_text: "2 – 4 Months",
+        projected_payback_text: "14 – 20 Months",
+        projected_roi_text: "28% – 38% ROI",
+        description: "I Love Taimei is a homegrown Singapore Taiwanese street-food and bubble tea brand combining crispy popcorn chicken and sweet-potato fries with high-margin tea drinks from one counter.",
+        verified_source: "https://ilovetaimei.com (Official Franchise Portal)",
+        verification_notes: "Dual food-and-beverage ticket boosts average order value within compact 150–300 sq ft mall kiosks.",
+        availability_status: "open_sg"
+    }
 };
 
 export function getVerifiedListing(slug: string): VerifiedListing | undefined {

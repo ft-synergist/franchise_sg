@@ -580,12 +580,12 @@ export default async function FranchiseDirectoryHome() {
                   </tr>
                   <tr className="hover:bg-slate-50 transition-colors">
                     <td className="py-3 px-4 font-bold text-slate-950">
-                      <Link href="/franchise/saku-saku-chicken" className="text-teal-700 hover:underline">Saku Saku Chicken</Link>
+                      <Link href="/franchise/epikebabs" className="text-teal-700 hover:underline">EPIKebabs</Link>
                     </td>
-                    <td className="py-3 px-4">F&amp;B Takeaway Kiosk</td>
-                    <td className="py-3 px-4 font-mono font-bold text-teal-700">S$75,000</td>
-                    <td className="py-3 px-4 font-mono">S$18,000</td>
-                    <td className="py-3 px-4 font-semibold">10 – 15 Months</td>
+                    <td className="py-3 px-4">Halal Kebab Kiosk</td>
+                    <td className="py-3 px-4 font-mono font-bold text-teal-700">S$80,000</td>
+                    <td className="py-3 px-4 font-mono">S$20,000</td>
+                    <td className="py-3 px-4 font-semibold">12 – 18 Months</td>
                   </tr>
                   <tr className="hover:bg-slate-50 transition-colors">
                     <td className="py-3 px-4 font-bold text-slate-950">

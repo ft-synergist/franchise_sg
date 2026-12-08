@@ -69,6 +69,16 @@ const nextConfig: NextConfig = {
         destination: '/',
         permanent: true,
       },
+      {
+        source: '/franchise/saku-saku-chicken',
+        destination: '/categories/food-beverage',
+        permanent: true,
+      },
+      {
+        source: '/franchise/tiki-taka-seafood',
+        destination: '/categories/food-beverage',
+        permanent: true,
+      },
     ];
   },
 };
