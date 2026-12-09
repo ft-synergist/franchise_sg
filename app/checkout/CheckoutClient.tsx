@@ -4,6 +4,7 @@ import { useState, useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { trackEvent } from '@/lib/analytics';
+import TurnstileWidget from '@/app/components/TurnstileWidget';
 
 const BILLING_UEN = process.env.NEXT_PUBLIC_BILLING_UEN || '201538542M';
 const BILLING_ENTITY_NAME =
@@ -56,6 +57,7 @@ function CheckoutForm() {
     const [success, setSuccess] = useState(false);
     const [transactionId, setTransactionId] = useState('');
     const [errorText, setErrorText] = useState('');
+    const [turnstileToken, setTurnstileToken] = useState('');
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         setForm({ ...form, [e.target.name]: e.target.value });
@@ -111,6 +113,7 @@ function CheckoutForm() {
                         plan_name: 'Featured Brand Partner Placement (12 Months)',
                         consent_accepted: true,
                         policy_version: '2026-12-v1',
+                        turnstile_token: turnstileToken,
                         _hp: form._hp,
                         timestamp: new Date().toISOString(),
                     },
@@ -511,6 +514,8 @@ function CheckoutForm() {
                                 .
                             </span>
                         </label>
+
+                        <TurnstileWidget onToken={setTurnstileToken} />
 
                         <button
                             type="submit"

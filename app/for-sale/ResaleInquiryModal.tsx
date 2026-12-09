@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { trackEvent } from '@/lib/analytics';
+import TurnstileWidget from '@/app/components/TurnstileWidget';
 
 interface ResaleInquiryModalProps {
     listingId: string | number;
@@ -24,6 +25,7 @@ export default function ResaleInquiryModal({
     const [success, setSuccess] = useState(false);
     const [errorText, setErrorText] = useState('');
     const [consentAccepted, setConsentAccepted] = useState(false);
+    const [turnstileToken, setTurnstileToken] = useState('');
 
     const [formData, setFormData] = useState({
         name: '',
@@ -85,6 +87,7 @@ export default function ResaleInquiryModal({
                         asking_price_sgd: askingPriceSgd,
                         consent_accepted: true,
                         policy_version: '2026-12-v1',
+                        turnstile_token: turnstileToken,
                     },
                 }),
             });
@@ -318,6 +321,8 @@ export default function ResaleInquiryModal({
                                             .
                                         </span>
                                     </label>
+
+                                    <TurnstileWidget onToken={setTurnstileToken} />
 
                                     <button
                                         type="submit"

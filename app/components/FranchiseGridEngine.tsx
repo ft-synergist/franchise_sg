@@ -183,7 +183,7 @@ export default function FranchiseGridEngine() {
             const matchCat = selectedCategory === 'All' || item.category === selectedCategory;
             const capital = item.min_capital_sgd || 0;
             const matchBudget = capital <= maxBudget;
-            const matchOpen = !openSgOnly || item.availability_status === 'open_sg' || !item.availability_status;
+            const matchOpen = !openSgOnly || item.availability_status === 'open_sg';
             return matchCat && matchBudget && matchOpen;
         });
     }, [franchises, selectedCategory, maxBudget, openSgOnly]);
@@ -546,11 +546,13 @@ export default function FranchiseGridEngine() {
 
                         // Standard Verified / Benchmark Directory Card
                         const statusPill =
-                            item.availability_status === 'overseas_master'
-                                ? { label: 'Overseas Master Franchise Only', cls: 'text-sky-800 bg-sky-50 border-sky-200', dot: 'bg-sky-500', cta: 'Inquire Regional Master Rights →' }
-                                : item.availability_status === 'corporate_benchmark'
-                                    ? { label: 'Corporate / Master Locked in SG', cls: 'text-slate-700 bg-slate-100 border-slate-200', dot: 'bg-slate-400', cta: 'View Market Benchmark Profile →' }
-                                    : { label: 'Open for SG Franchising', cls: 'text-emerald-800 bg-emerald-50 border-emerald-200', dot: 'bg-emerald-500', cta: 'Request Franchise Disclosure Document (FDD)' };
+                            item.availability_status === 'open_sg'
+                                ? { label: 'Open for SG Franchising', cls: 'text-emerald-800 bg-emerald-50 border-emerald-200', dot: 'bg-emerald-500', cta: 'Request Franchise Disclosure Document (FDD)' }
+                                : item.availability_status === 'overseas_master'
+                                    ? { label: 'Overseas Master Franchise Only', cls: 'text-sky-800 bg-sky-50 border-sky-200', dot: 'bg-sky-500', cta: 'Inquire Regional Master Rights →' }
+                                    : item.availability_status === 'corporate_benchmark'
+                                        ? { label: 'Corporate / Master Locked in SG', cls: 'text-slate-700 bg-slate-100 border-slate-200', dot: 'bg-slate-400', cta: 'View Market Benchmark Profile →' }
+                                        : { label: 'Verification Pending', cls: 'text-amber-800 bg-amber-50 border-amber-200', dot: 'bg-amber-400', cta: 'View Directory Profile →' };
 
                         return (
                             <Link

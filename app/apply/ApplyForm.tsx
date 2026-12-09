@@ -3,12 +3,14 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { trackEvent } from '@/lib/analytics';
+import TurnstileWidget from '@/app/components/TurnstileWidget';
 
 export default function ApplyForm() {
     const [loading, setLoading] = useState(false);
     const [success, setSuccess] = useState(false);
     const [errorText, setErrorText] = useState('');
     const [consentAccepted, setConsentAccepted] = useState(false);
+    const [turnstileToken, setTurnstileToken] = useState('');
 
     const [formData, setFormData] = useState({
         brand_name: '',
@@ -56,6 +58,7 @@ export default function ApplyForm() {
                         ...formData,
                         consent_accepted: true,
                         policy_version: '2026-12-v1',
+                        turnstile_token: turnstileToken,
                     },
                 }),
             });
@@ -406,6 +409,8 @@ export default function ApplyForm() {
                         .
                     </span>
                 </label>
+
+                <TurnstileWidget onToken={setTurnstileToken} />
 
                 <div className="flex justify-end pt-2">
                     <button

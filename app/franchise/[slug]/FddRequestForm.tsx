@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { trackEvent } from '@/lib/analytics';
+import TurnstileWidget from '@/app/components/TurnstileWidget';
 
 interface FddRequestFormProps {
     brandName: string;
@@ -13,6 +14,7 @@ export default function FddRequestForm({ brandName }: FddRequestFormProps) {
     const [success, setSuccess] = useState(false);
     const [errorText, setErrorText] = useState('');
     const [consentAccepted, setConsentAccepted] = useState(false);
+    const [turnstileToken, setTurnstileToken] = useState('');
 
     const [formData, setFormData] = useState({
         name: '',
@@ -52,6 +54,7 @@ export default function FddRequestForm({ brandName }: FddRequestFormProps) {
                         brand_name: brandName,
                         consent_accepted: true,
                         policy_version: '2026-12-v1',
+                        turnstile_token: turnstileToken,
                     },
                 }),
             });
@@ -247,6 +250,8 @@ export default function FddRequestForm({ brandName }: FddRequestFormProps) {
                         .
                     </span>
                 </label>
+
+                <TurnstileWidget onToken={setTurnstileToken} />
 
                 <div className="flex justify-end">
                     <button

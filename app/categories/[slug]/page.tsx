@@ -118,7 +118,7 @@ export default async function CategoryDirectoryPage({ params }: CategoryPageProp
         .filter((item) => !REDIRECTED_FRANCHISE_SLUGS.has(item.slug) && !VERIFIED_LISTINGS[item.slug]?.hide_from_grid)
         .map((item) => {
             const v = VERIFIED_LISTINGS[item.slug];
-            if (!v) return { ...item, availability_status: undefined };
+            if (!v) return { ...item, availability_status: undefined, is_featured_partner: false };
             return {
                 ...item,
                 brand_name: v.brand_name || item.brand_name,
@@ -130,6 +130,7 @@ export default async function CategoryDirectoryPage({ params }: CategoryPageProp
                 royalty_fee_text: v.royalty_fee_text || item.royalty_fee_text,
                 description: v.description || item.description,
                 availability_status: v.availability_status,
+                is_featured_partner: Boolean(v.is_verified_partner),
             };
         });
 
@@ -147,6 +148,7 @@ export default async function CategoryDirectoryPage({ params }: CategoryPageProp
             royalty_fee_text: v.royalty_fee_text,
             description: v.description,
             is_featured: false,
+            is_featured_partner: Boolean(v.is_verified_partner),
             availability_status: v.availability_status,
         }));
 
@@ -282,24 +284,22 @@ export default async function CategoryDirectoryPage({ params }: CategoryPageProp
                                         ? { text: 'Benchmark Only', cls: 'bg-slate-100 text-slate-700 border-slate-200' }
                                         : item.availability_status === 'open_sg'
                                             ? { text: 'Open SG', cls: 'bg-emerald-50 text-emerald-800 border-emerald-200' }
-                                            : null;
+                                            : { text: 'Verification Pending', cls: 'bg-amber-50 text-amber-800 border-amber-200' };
 
                             return (
-                                <div key={item.id} className={`bg-white border rounded-2xl p-6 flex flex-col transition-all shadow-sm hover:shadow-md ${item.is_featured ? 'border-teal-500/40 bg-gradient-to-b from-teal-50/10 to-white' : 'border-slate-200/80'}`}>
+                                <div key={item.id} className={`bg-white border rounded-2xl p-6 flex flex-col transition-all shadow-sm hover:shadow-md ${item.is_featured_partner ? 'border-emerald-500/50 bg-gradient-to-b from-emerald-50/15 to-white' : 'border-slate-200/80'}`}>
 
                                     <div className="flex justify-between items-start gap-2 mb-2">
                                         <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
                                             {item.category}
                                         </span>
                                         <div className="flex items-center gap-1.5 shrink-0">
-                                            {statusLabel && (
-                                                <span className={`text-[10px] font-bold px-2 py-0.5 rounded border ${statusLabel.cls}`}>
-                                                    {statusLabel.text}
-                                                </span>
-                                            )}
-                                            {item.is_featured && (
-                                                <span className="text-[10px] font-extrabold bg-teal-600 text-white px-2 py-0.5 rounded uppercase tracking-wide shadow-sm">
-                                                    Premium Partner
+                                            <span className={`text-[10px] font-bold px-2 py-0.5 rounded border ${statusLabel.cls}`}>
+                                                {statusLabel.text}
+                                            </span>
+                                            {item.is_featured_partner && (
+                                                <span className="text-[10px] font-extrabold bg-emerald-600 text-white px-2 py-0.5 rounded uppercase tracking-wide shadow-sm">
+                                                    Featured Partner
                                                 </span>
                                             )}
                                         </div>

@@ -119,6 +119,9 @@ export default function PrivacyPolicyPage() {
                     <p>
                         Under the PDPA, you have the right to request access to, correction of, or withdrawal of consent for your personal data held by us at any time.
                     </p>
+                    <p>
+                        <strong>Infrastructure &amp; Sub-Processors:</strong> Platform operations rely on cloud infrastructure and technical processors including Vercel (edge hosting), Supabase (PostgreSQL database storage), Resend (transactional notification delivery), Cloudflare Turnstile (anti-bot protection when enabled), and an optional CRM lead-management webhook where explicitly configured for internal operations coordination.
+                    </p>
                 </section>
 
                 <section className="bg-teal-950 text-white rounded-2xl p-6 sm:p-8 space-y-2">

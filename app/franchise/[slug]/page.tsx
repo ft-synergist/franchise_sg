@@ -131,6 +131,31 @@ export default async function FranchiseProfilePage({ params }: PageProps) {
     const verificationNotes = verified?.verification_notes || 'Audited against official Singapore corporate filings and disclosure frameworks.';
     const availabilityStatus = verified?.availability_status;
     const statusNotice = verified?.status_notice;
+    const isFeaturedPartner = Boolean(verified?.is_verified_partner);
+
+    const getCategoryBrowseInfo = (cat: string): { href: string; label: string } => {
+        const lower = cat.toLowerCase();
+        if (lower.includes('food')) return { href: '/categories/food-beverage', label: 'Explore Open F&B Franchises →' };
+        if (lower.includes('education') || lower.includes('children')) return { href: '/categories/education-enrichment', label: 'Explore Education Franchises →' };
+        if (lower.includes('retail')) return { href: '/categories/retail-services', label: 'Explore Retail Franchises →' };
+        if (lower.includes('personal') || lower.includes('wellness') || lower.includes('eldercare') || lower.includes('health')) return { href: '/categories/health-wellness', label: 'Explore Wellness & Care Franchises →' };
+        if (lower.includes('service') || lower.includes('software') || lower.includes('automotive') || lower.includes('business')) return { href: '/categories/services', label: 'Explore Commercial & B2B Franchises →' };
+        return { href: '/', label: 'Browse All Open Franchises →' };
+    };
+    const categoryBrowse = getCategoryBrowseInfo(category);
+
+    const verificationPill =
+        availabilityStatus === 'open_sg'
+            ? { label: 'Verified Open SG Franchise', cls: 'bg-emerald-50 text-emerald-700 border-emerald-100', showCheck: true }
+            : availabilityStatus === 'overseas_master'
+                ? { label: 'Verified · Overseas Master Only', cls: 'bg-sky-50 text-sky-800 border-sky-200', showCheck: true }
+                : availabilityStatus === 'corporate_benchmark'
+                    ? { label: 'Market Benchmark (Corporate / Master Locked)', cls: 'bg-slate-100 text-slate-700 border-slate-200', showCheck: false }
+                    : availabilityStatus === 'exited_sg'
+                        ? { label: 'Status: Exited / Suspended in SG', cls: 'bg-rose-50 text-rose-800 border-rose-200', showCheck: false }
+                        : availabilityStatus === 'unverified_hidden'
+                            ? { label: 'Unverified Public Franchise Status', cls: 'bg-amber-50 text-amber-800 border-amber-200', showCheck: false }
+                            : { label: 'Verification Pending', cls: 'bg-amber-50 text-amber-800 border-amber-200', showCheck: false };
 
     const q1Answer = `The minimum capital required for the ${brandName} franchise in Singapore is estimated at S$${formattedCapital}, with an initial upfront franchise fee set at ${formattedFee}. This capital structure covers baseline store fit-out, operational equipment, licenses, and initial inventory allocations required before opening standard operations.`;
     const q2Answer = `The ongoing royalty model for ${brandName} requires ${royaltyText}. Under standard operating performance parameters, the projected operational baseline breakeven timeframe is targeted at approximately ${projectedBreakeven}, contingent on location footfall and labor efficiencies.`;
@@ -204,12 +229,19 @@ export default async function FranchiseProfilePage({ params }: PageProps) {
                                 <span className="text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded bg-teal-50 text-teal-700 border border-teal-100 inline-block">
                                     {category}
                                 </span>
-                                <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-emerald-50 text-emerald-700 border border-emerald-100 inline-flex items-center gap-1">
-                                    <svg className="w-3 h-3 text-emerald-600" fill="currentColor" viewBox="0 0 20 20">
-                                        <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                                    </svg>
-                                    Primary-Source Verified
+                                <span className={`text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded border inline-flex items-center gap-1 ${verificationPill.cls}`}>
+                                    {verificationPill.showCheck && (
+                                        <svg className="w-3 h-3 shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                                        </svg>
+                                    )}
+                                    {verificationPill.label}
                                 </span>
+                                {isFeaturedPartner && (
+                                    <span className="text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded bg-slate-900 text-emerald-300 border border-emerald-500/40 inline-block">
+                                        Featured Partner
+                                    </span>
+                                )}
                             </div>
                             <h1 className="text-3xl font-black text-slate-950 tracking-tight">
                                 {brandName}
@@ -253,10 +285,10 @@ export default async function FranchiseProfilePage({ params }: PageProps) {
                             </div>
                             {availabilityStatus !== 'overseas_master' && (
                                 <Link
-                                    href="/categories/food-beverage"
+                                    href={categoryBrowse.href}
                                     className="shrink-0 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs px-4 py-2 rounded-xl transition-colors"
                                 >
-                                    Browse Open Franchises →
+                                    {categoryBrowse.label}
                                 </Link>
                             )}
                         </div>
@@ -353,14 +385,14 @@ export default async function FranchiseProfilePage({ params }: PageProps) {
                                         Not Open for Single-Unit Franchising in Singapore
                                     </h3>
                                     <p className="text-xs text-slate-300 leading-relaxed m-0">
-                                        {statusNotice || `${brandName} does not currently offer open single-unit franchising in Singapore. Compare verified F&B concepts actively recruiting Singapore franchisees below.`}
+                                        {statusNotice || `${brandName} does not currently offer open single-unit franchising in Singapore. Compare verified concepts actively recruiting Singapore franchisees below.`}
                                     </p>
                                 </div>
                                 <Link
-                                    href="/categories/food-beverage"
+                                    href={categoryBrowse.href}
                                     className="shrink-0 inline-flex items-center justify-center rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-black text-xs px-5 py-3.5 transition-colors shadow-sm"
                                 >
-                                    Explore Open Verified F&amp;B Franchises →
+                                    {categoryBrowse.label}
                                 </Link>
                             </div>
                         ) : (
