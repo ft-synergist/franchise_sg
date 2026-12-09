@@ -1,142 +1,503 @@
 import { NextResponse } from 'next/server';
+import { createClient } from '@supabase/supabase-js';
 import { Resend } from 'resend';
+
+const ALLOWED_TYPES = new Set([
+    'investor_lead',
+    'resale_inquiry',
+    'franchisor_application',
+    'brand_payment_onboarding',
+] as const);
+
+type NotifyType =
+    | 'investor_lead'
+    | 'resale_inquiry'
+    | 'franchisor_application'
+    | 'brand_payment_onboarding';
+
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+// In-memory sliding-window IP rate limiter (8 requests / 10 minutes)
+const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
+const RATE_LIMIT_MAX_REQUESTS = 8;
+const MAX_TRACKED_IPS = 5000;
+const ipRequestsMap = new Map<string, number[]>();
+
+function isRateLimited(ip: string, now: number): boolean {
+    if (ipRequestsMap.size > MAX_TRACKED_IPS) {
+        const cutoff = now - RATE_LIMIT_WINDOW_MS;
+        for (const [key, timestamps] of ipRequestsMap.entries()) {
+            const recent = timestamps.filter((t) => t > cutoff);
+            if (recent.length === 0) {
+                ipRequestsMap.delete(key);
+            } else {
+                ipRequestsMap.set(key, recent);
+            }
+        }
+    }
+
+    const cutoff = now - RATE_LIMIT_WINDOW_MS;
+    const recent = (ipRequestsMap.get(ip) || []).filter((t) => t > cutoff);
+    if (recent.length >= RATE_LIMIT_MAX_REQUESTS) {
+        ipRequestsMap.set(ip, recent);
+        return true;
+    }
+    recent.push(now);
+    ipRequestsMap.set(ip, recent);
+    return false;
+}
+
+function getClientIp(request: Request): string {
+    const forwarded = request.headers.get('x-forwarded-for');
+    if (forwarded) {
+        const first = forwarded.split(',')[0]?.trim();
+        if (first) return first;
+    }
+    return request.headers.get('x-real-ip')?.trim() || 'unknown';
+}
+
+function cleanStr(value: unknown, maxLen: number): string {
+    if (typeof value !== 'string') return '';
+    return value.trim().slice(0, maxLen);
+}
+
+function cleanNum(value: unknown): number | null {
+    if (typeof value === 'number' && Number.isFinite(value)) return value;
+    if (typeof value === 'string' && value.trim() !== '') {
+        const parsed = Number(value);
+        if (Number.isFinite(parsed)) return parsed;
+    }
+    return null;
+}
+
+function escapeHtml(input: string): string {
+    return input
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
+function getServerSupabase() {
+    const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
+    const key = (
+        process.env.SUPABASE_SERVICE_ROLE_KEY ||
+        process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+    )?.trim();
+
+    if (!url || !key) return null;
+    return createClient(url, key, {
+        auth: { persistSession: false, autoRefreshToken: false },
+    });
+}
 
 export async function POST(request: Request) {
     try {
-        const body = await request.json();
-        const { type, data } = body;
+        const now = Date.now();
+        const clientIp = getClientIp(request);
+        if (isRateLimited(clientIp, now)) {
+            return NextResponse.json(
+                { success: false, error: 'Too many requests. Please try again shortly.' },
+                { status: 429 }
+            );
+        }
 
-        // ==================================================
-        // 🔄 CRM WEBHOOK INGESTION LAYER
-        // ==================================================
+        let body: unknown;
         try {
-            const crmUrl = process.env.CRM_WEBHOOK_URL || 'https://growingbeyondborders.com/api/v1/leads/capture';
+            body = await request.json();
+        } catch {
+            return NextResponse.json(
+                { success: false, error: 'Invalid JSON request payload.' },
+                { status: 400 }
+            );
+        }
 
-            // Map inbound enquiry data into a structured CRM lead payload
-            const crmPayload = {
-                tenant_id: '47e5215d-458c-4f7a-928d-15fbebc2058a', // Franchise SG Workspace
-                name: type === 'brand_payment_onboarding' ? data.contact_name : (type === 'franchisor_application' ? data.contact_name : data.name),
-                email: type === 'brand_payment_onboarding' ? data.contact_email : (type === 'franchisor_application' ? data.contact_email : data.email),
-                phone: type === 'brand_payment_onboarding' ? (data.contact_phone || 'Not Provided') : (type === 'franchisor_application' ? (data.phone || 'Not Provided') : data.phone),
-                brand_name: data.brand_name || undefined,
-                web_source: 'franchise.sg',
-                pipeline_stage: type === 'brand_payment_onboarding' ? 'won_customer' : 'lead_prospect',
-                status: type === 'brand_payment_onboarding' ? 'verified_partner' : 'new',
-                notes: type === 'brand_payment_onboarding'
-                    ? `[S$600 Verified Partner Listing Activated] TxID: ${data.transaction_id} | Payment Method: ${data.payment_method}`
-                    : (data.notes || (type === 'franchisor_application' ? data.brand_summary : '') || ''),
-            };
+        if (!body || typeof body !== 'object') {
+            return NextResponse.json(
+                { success: false, error: 'Malformed request payload.' },
+                { status: 400 }
+            );
+        }
 
-            const crmResponse = await fetch(crmUrl, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'x-tenant-key': '47e5215d-458c-4f7a-928d-15fbebc2058a',
-                    'User-Agent': 'FranchiseSG-Webhook-Dispatcher/1.0'
-                },
-                body: JSON.stringify(crmPayload),
-                signal: AbortSignal.timeout(8000)
-            });
+        const { type, data } = body as { type?: unknown; data?: Record<string, unknown> };
 
-            if (!crmResponse.ok) {
-                console.warn(`CRM Webhook responded with status: ${crmResponse.status} ${crmResponse.statusText}`);
-            } else {
-                console.log(`CRM Webhook dispatch successful (${type}) to ${crmUrl}`);
-            }
-        } catch (crmError) {
-            console.error('CRM Webhook Dispatch Error:', crmError);
+        if (typeof type !== 'string' || !ALLOWED_TYPES.has(type as NotifyType)) {
+            return NextResponse.json(
+                { success: false, error: 'Unsupported submission type.' },
+                { status: 400 }
+            );
+        }
+
+        if (!data || typeof data !== 'object') {
+            return NextResponse.json(
+                { success: false, error: 'Missing submission data.' },
+                { status: 400 }
+            );
+        }
+
+        const notifyType = type as NotifyType;
+
+        // Honeypot trap: silently accept bot submissions without writing to DB, CRM, or email
+        if (typeof data._hp === 'string' && data._hp.trim().length > 0) {
+            return NextResponse.json({ success: true });
+        }
+
+        // Enforce explicit PDPA & Terms consent on all 4 submission flows
+        if (data.consent_accepted !== true) {
+            return NextResponse.json(
+                { success: false, error: 'Explicit PDPA & Terms consent is required before submission.' },
+                { status: 400 }
+            );
+        }
+
+        const policyVersion = cleanStr(data.policy_version, 40) || '2026-12-v1';
+        const consentedAt = new Date(now).toISOString();
+        const consentAuditTag = `[PDPA Consent ${policyVersion} | ${consentedAt}]`;
+
+        // Extract and validate normalized fields per type
+        const brandName = cleanStr(data.brand_name, 200);
+        const contactName =
+            notifyType === 'investor_lead' || notifyType === 'resale_inquiry'
+                ? cleanStr(data.name, 200)
+                : cleanStr(data.contact_name, 200);
+        const contactEmail =
+            notifyType === 'investor_lead' || notifyType === 'resale_inquiry'
+                ? cleanStr(data.email, 200)
+                : cleanStr(data.contact_email, 200);
+        const contactPhone =
+            notifyType === 'investor_lead' || notifyType === 'resale_inquiry'
+                ? cleanStr(data.phone, 50)
+                : cleanStr(data.contact_phone || data.phone, 50);
+
+        if (!contactName) {
+            return NextResponse.json(
+                { success: false, error: 'Full name is required.' },
+                { status: 400 }
+            );
+        }
+
+        if (!contactEmail || !EMAIL_REGEX.test(contactEmail)) {
+            return NextResponse.json(
+                { success: false, error: 'A valid email address is required.' },
+                { status: 400 }
+            );
+        }
+
+        if (notifyType !== 'resale_inquiry' && !brandName) {
+            return NextResponse.json(
+                { success: false, error: 'Brand name is required.' },
+                { status: 400 }
+            );
+        }
+
+        if ((notifyType === 'investor_lead' || notifyType === 'resale_inquiry') && !contactPhone) {
+            return NextResponse.json(
+                { success: false, error: 'Contact number is required.' },
+                { status: 400 }
+            );
+        }
+
+        // Sanitized contextual fields
+        const uen = cleanStr(data.uen, 50);
+        const capital = cleanStr(data.capital, 100);
+        const timeline = cleanStr(data.timeline, 100);
+        const notes = cleanStr(data.notes, 2000);
+        const listingTitle = cleanStr(data.listing_title, 200);
+        const listingId = cleanStr(data.listing_id, 100);
+        const locationRegion = cleanStr(data.location_region, 150);
+        const askingPriceSgd = cleanNum(data.asking_price_sgd);
+
+        const category = cleanStr(data.category, 120);
+        const brandOrigin = cleanStr(data.brand_origin, 120);
+        const establishedYear = cleanNum(data.established_year);
+        const currentOutlets = cleanNum(data.current_outlets);
+        const minCapital = cleanNum(data.min_capital);
+        const franchiseFee = cleanNum(data.franchise_fee);
+        const royaltyStructure = cleanStr(data.royalty_structure, 200);
+        const projectedBreakeven = cleanStr(data.projected_breakeven, 120);
+        const projectedPayback = cleanStr(data.projected_payback, 120);
+        const projectedRoi = cleanStr(data.projected_roi, 120);
+        const brandSummary = cleanStr(data.brand_summary, 2000);
+
+        const paymentMethod = cleanStr(data.payment_method, 40) || 'invoice';
+        const transactionId = cleanStr(data.transaction_id, 80);
+
+        if (notifyType === 'resale_inquiry' && !listingTitle) {
+            return NextResponse.json(
+                { success: false, error: 'Resale listing title is required.' },
+                { status: 400 }
+            );
         }
 
         // ==================================================
-        // 📧 ORIGINAL EMAIL BACKUP DISPATCH LOGIC
+        // 1. SERVER-SIDE SUPABASE PERSISTENCE
         // ==================================================
-        const apiKey = process.env.RESEND_API_KEY;
+        const supabase = getServerSupabase();
+        if (supabase) {
+            try {
+                if (notifyType === 'investor_lead') {
+                    const combinedNotes = [notes, consentAuditTag].filter(Boolean).join('\n\n');
+                    const { error: dbError } = await supabase.from('crm_lead_payloads').insert([
+                        {
+                            brand_name: brandName,
+                            investor_name: contactName,
+                            investor_email: contactEmail,
+                            investor_phone: contactPhone,
+                            available_capital: capital || 'Not Specified',
+                            target_timeline: timeline || 'Not Specified',
+                            custom_notes: combinedNotes,
+                        },
+                    ]);
+                    if (dbError) {
+                        console.warn('Supabase investor_lead insert notice:', dbError.message);
+                    }
+                } else if (notifyType === 'resale_inquiry') {
+                    const resaleHeader = `[RESALE INQUIRY] Listing: ${listingTitle}${listingId ? ` (ID: ${listingId})` : ''}${locationRegion ? ` | Region: ${locationRegion}` : ''}${askingPriceSgd ? ` | Asking: S$${askingPriceSgd.toLocaleString()}` : ''}`;
+                    const combinedNotes = [resaleHeader, notes, consentAuditTag].filter(Boolean).join('\n\n');
+                    const { error: dbError } = await supabase.from('crm_lead_payloads').insert([
+                        {
+                            brand_name: brandName || listingTitle,
+                            investor_name: contactName,
+                            investor_email: contactEmail,
+                            investor_phone: contactPhone,
+                            available_capital: capital || 'Not Specified',
+                            target_timeline: timeline || 'Not Specified',
+                            custom_notes: combinedNotes,
+                        },
+                    ]);
+                    if (dbError) {
+                        console.warn('Supabase resale_inquiry insert notice:', dbError.message);
+                    }
+                } else if (notifyType === 'franchisor_application') {
+                    const summaryWithConsent = [brandSummary, consentAuditTag].filter(Boolean).join('\n\n');
+                    const { error: dbError } = await supabase.from('crm_franchise_applications').insert([
+                        {
+                            brand_name: brandName,
+                            uen: uen || 'Pending',
+                            category: category || 'Other',
+                            brand_origin: brandOrigin || 'Singapore',
+                            established_year: establishedYear ? Math.trunc(establishedYear) : null,
+                            current_outlets: currentOutlets ? Math.trunc(currentOutlets) : 1,
+                            min_capital_sgd: minCapital,
+                            franchise_fee_sgd: franchiseFee,
+                            royalty_fee_text: royaltyStructure || 'On Application',
+                            projected_breakeven_text: projectedBreakeven,
+                            projected_payback_text: projectedPayback,
+                            projected_roi_text: projectedRoi,
+                            description: summaryWithConsent,
+                            contact_name: contactName,
+                            contact_email: contactEmail,
+                        },
+                    ]);
+                    if (dbError) {
+                        console.warn('Supabase franchisor_application insert notice:', dbError.message);
+                    }
+                }
+            } catch (dbErr) {
+                console.warn('Supabase server persistence exception:', dbErr);
+            }
+        }
 
-        if (!apiKey || apiKey.includes('YOUR_SECRET_API_KEY_HERE') || apiKey === '') {
-            console.log(`\n==================================================`);
-            console.log(`⚠️ FALLBACK LOGGING MODE ACTIVATED (Phase 3 Pending)`);
-            console.log(`==================================================\n`);
+        // ==================================================
+        // 2. OPTIONAL EXTERNAL CRM WEBHOOK (ENV-CONFIGURED ONLY)
+        // ==================================================
+        const crmUrl = process.env.CRM_WEBHOOK_URL?.trim();
+        if (crmUrl) {
+            try {
+                const crmTenantId = process.env.CRM_TENANT_ID?.trim();
+                const crmTenantKey = process.env.CRM_TENANT_KEY?.trim();
 
+                const crmPayload: Record<string, unknown> = {
+                    ...(crmTenantId ? { tenant_id: crmTenantId } : {}),
+                    name: contactName,
+                    email: contactEmail,
+                    phone: contactPhone || 'Not Provided',
+                    brand_name: brandName || listingTitle || undefined,
+                    web_source: 'www.franchise.sg',
+                    pipeline_stage:
+                        notifyType === 'brand_payment_onboarding'
+                            ? 'pending_payment_verification'
+                            : 'lead_prospect',
+                    status:
+                        notifyType === 'brand_payment_onboarding'
+                            ? 'pending_verification'
+                            : 'new',
+                    notes:
+                        notifyType === 'brand_payment_onboarding'
+                            ? `[Partner Onboarding Pending Payment Verification] Ref: ${transactionId} | Method: ${paymentMethod} | ${consentAuditTag}`
+                            : notifyType === 'resale_inquiry'
+                              ? `[Resale Inquiry: ${listingTitle}] ${notes} ${consentAuditTag}`.trim()
+                              : [notes || brandSummary, consentAuditTag].filter(Boolean).join(' '),
+                };
+
+                const headers: Record<string, string> = {
+                    'Content-Type': 'application/json',
+                    'User-Agent': 'FranchiseSG-Webhook-Dispatcher/2.0',
+                };
+                if (crmTenantKey) {
+                    headers['x-tenant-key'] = crmTenantKey;
+                }
+
+                const crmResponse = await fetch(crmUrl, {
+                    method: 'POST',
+                    headers,
+                    body: JSON.stringify(crmPayload),
+                    signal: AbortSignal.timeout(8000),
+                });
+
+                if (!crmResponse.ok) {
+                    console.warn(
+                        `CRM Webhook responded with status: ${crmResponse.status} ${crmResponse.statusText}`
+                    );
+                }
+            } catch (crmError) {
+                console.error('CRM Webhook Dispatch Error:', crmError);
+            }
+        }
+
+        // ==================================================
+        // 3. RESEND EMAIL NOTIFICATION DISPATCH
+        // ==================================================
+        const apiKey = process.env.RESEND_API_KEY?.trim();
+        if (!apiKey || apiKey.includes('YOUR_SECRET_API_KEY_HERE')) {
             return NextResponse.json({
                 success: true,
-                message: 'Lead saved to Supabase & CRM routed. Email skipped.'
+                message: 'Submission logged successfully.',
             });
         }
 
-        const resend = new Resend(apiKey);
+        const fromEmail =
+            process.env.RESEND_FROM_EMAIL?.trim() || 'Franchise.sg <onboarding@resend.dev>';
+        const toEmail =
+            process.env.NOTIFY_RECIPIENT_EMAIL?.trim() || 'fredtan@ftsynergist.com';
+
+        const safeBrand = escapeHtml(brandName);
+        const safeName = escapeHtml(contactName);
+        const safeEmail = escapeHtml(contactEmail);
+        const safePhone = escapeHtml(contactPhone || 'Not Provided');
+        const safeNotes = escapeHtml(notes || 'None provided.');
+        const safeConsent = escapeHtml(consentAuditTag);
+
         let emailSubject = '';
         let emailHtml = '';
 
-        if (type === 'brand_payment_onboarding') {
-            emailSubject = `🎉 Paid Listing Onboarding: ${data.brand_name} (S$600.00)`;
+        if (notifyType === 'brand_payment_onboarding') {
+            const safeUen = escapeHtml(uen || 'N/A');
+            const safeMethod = escapeHtml(paymentMethod.toUpperCase());
+            const safeTx = escapeHtml(transactionId || 'N/A');
+            const safeBillingStatus =
+                paymentMethod === 'paynow'
+                    ? 'Pending PayNow Transfer Verification'
+                    : 'Pending Corporate Invoice Issuance & Settlement (Net 14)';
+
+            emailSubject = `Partner Onboarding Logged (Pending Payment Verification): ${brandName}`;
             emailHtml = `
                 <div style="font-family: sans-serif; padding: 20px; color: #0f172a;">
-                    <h2 style="color: #059669; margin-bottom: 4px;">Verified Brand Partner Onboarding Activated!</h2>
-                    <p style="color: #475569; font-size: 14px;"><strong>${data.brand_name}</strong> has activated their S$600/year Verified Listing Agreement.</p>
+                    <h2 style="color: #0d9488; margin-bottom: 4px;">Featured Partner Onboarding Request Logged</h2>
+                    <p style="color: #475569; font-size: 14px;"><strong>${safeBrand}</strong> submitted an onboarding request for the S$600/year Featured Brand Partner placement. <strong>Status: Pending Payment Verification.</strong></p>
                     <hr style="border: 0; border-top: 1px solid #e2e8f0; margin: 20px 0;" />
-                    <p><strong>Brand Name:</strong> ${data.brand_name}</p>
-                    <p><strong>Authorized Officer:</strong> ${data.contact_name}</p>
-                    <p><strong>Corporate Email:</strong> <a href="mailto:${data.contact_email}">${data.contact_email}</a></p>
-                    <p><strong>Singapore UEN:</strong> ${data.uen || 'N/A'}</p>
+                    <p><strong>Brand Name:</strong> ${safeBrand}</p>
+                    <p><strong>Authorized Officer:</strong> ${safeName}</p>
+                    <p><strong>Corporate Email:</strong> <a href="mailto:${safeEmail}">${safeEmail}</a></p>
+                    <p><strong>Contact Phone:</strong> ${safePhone}</p>
+                    <p><strong>Singapore UEN:</strong> ${safeUen}</p>
                     <hr style="border: 0; border-top: 1px solid #e2e8f0; margin: 20px 0;" />
-                    <p><strong>Payment Method:</strong> ${data.payment_method.toUpperCase()}</p>
-                    <p><strong>Amount Paid / Invoiced:</strong> S$600.00 Net</p>
-                    <p><strong>Transaction Reference:</strong> <code>${data.transaction_id}</code></p>
+                    <p><strong>Payment Method Selected:</strong> ${safeMethod}</p>
+                    <p><strong>Verification Status:</strong> ${escapeHtml(safeBillingStatus)}</p>
+                    <p><strong>Amount:</strong> S$600.00 Net (Annual Placement)</p>
+                    <p><strong>Reference Code:</strong> <code>${safeTx}</code></p>
+                    <p style="font-size: 12px; color: #64748b;">${safeConsent}</p>
                     <hr style="border: 0; border-top: 1px solid #e2e8f0; margin: 20px 0;" />
-                    <p style="background: #ecfdf5; padding: 12px; border-radius: 8px; color: #065f46;">
-                        <strong>Action Required:</strong> Lead routing rules updated. Unlock and release active buyer lead details to ${data.contact_email}.
+                    <p style="background: #fef3c7; padding: 12px; border-radius: 8px; color: #92400e;">
+                        <strong>Action Required:</strong> Verify funds receipt or issue corporate tax invoice to ${safeEmail} before enabling Featured Brand Partner placement.
                     </p>
                 </div>
             `;
-        } else if (type === 'franchisor_application') {
-            emailSubject = `🚨 New Franchisor Registration: ${data.brand_name}`;
+        } else if (notifyType === 'resale_inquiry') {
+            const safeListingTitle = escapeHtml(listingTitle);
+            const safeRegion = escapeHtml(locationRegion || 'Singapore');
+            const safeCapital = escapeHtml(capital || 'Not Specified');
+            const safeTimeline = escapeHtml(timeline || 'Not Specified');
+            const safeAsking =
+                askingPriceSgd !== null ? `S$${askingPriceSgd.toLocaleString()}` : 'On Application';
+
+            emailSubject = `New Franchise Resale Enquiry: ${listingTitle}`;
             emailHtml = `
                 <div style="font-family: sans-serif; padding: 20px; color: #0f172a;">
-                    <h2 style="color: #0d9488; margin-bottom: 4px;">New Franchisor Profile Registered</h2>
+                    <h2 style="color: #0d9488; margin-bottom: 4px;">New Franchise Resale Financial Pack Request</h2>
                     <hr style="border: 0; border-top: 1px solid #e2e8f0; margin: 20px 0;" />
-                    <p><strong>Brand / Corporate Name:</strong> ${data.brand_name}</p>
-                    <p><strong>Singapore UEN:</strong> ${data.uen}</p>
-                    <p><strong>Business Category:</strong> ${data.category}</p>
-                    <p><strong>Brand Origin Matrix:</strong> ${data.brand_origin}</p>
-                    <p><strong>Year Established:</strong> ${data.established_year}</p>
-                    <p><strong>Active Outlets:</strong> ${data.current_outlets}</p>
-                    <p><strong>Minimum Investment Capital Required:</strong> S$${Number(data.min_capital || 0).toLocaleString()}</p>
-                    <p><strong>Initial Upfront Franchise Fee:</strong> S$${Number(data.franchise_fee || 0).toLocaleString()}</p>
-                    <p><strong>Ongoing Monthly Royalty Structure:</strong> ${data.royalty_structure}</p>
-                    <p style="background: #f8fafc; padding: 12px; border-radius: 8px;"><strong>Brand Summary:</strong><br/>${data.brand_summary}</p>
+                    <p><strong>Resale Listing:</strong> ${safeListingTitle}</p>
+                    <p><strong>Brand:</strong> ${safeBrand || safeListingTitle}</p>
+                    <p><strong>Region:</strong> ${safeRegion}</p>
+                    <p><strong>Asking Price:</strong> ${escapeHtml(safeAsking)}</p>
                     <hr style="border: 0; border-top: 1px solid #e2e8f0; margin: 20px 0;" />
-                    <p><strong>Authorized Contact Officer:</strong> ${data.contact_name}</p>
-                    <p><strong>Official Corporate Email:</strong> <a href="mailto:${data.contact_email}">${data.contact_email}</a></p>
+                    <p><strong>Prospective Buyer Name:</strong> ${safeName}</p>
+                    <p><strong>Buyer Phone:</strong> ${safePhone}</p>
+                    <p><strong>Buyer Email:</strong> <a href="mailto:${safeEmail}">${safeEmail}</a></p>
+                    <p><strong>Liquid Capital Allocation:</strong> ${safeCapital}</p>
+                    <p><strong>Target Acquisition Timeline:</strong> ${safeTimeline}</p>
+                    <p style="background: #f8fafc; padding: 12px; border-radius: 8px;"><strong>Notes:</strong><br/>${safeNotes}</p>
+                    <p style="font-size: 12px; color: #64748b;">${safeConsent}</p>
                 </div>
             `;
-        } else if (type === 'investor_lead') {
-            emailSubject = `💰 New FDD Document Request: ${data.brand_name}`;
+        } else if (notifyType === 'franchisor_application') {
+            emailSubject = `New Franchisor Registration: ${brandName}`;
             emailHtml = `
                 <div style="font-family: sans-serif; padding: 20px; color: #0f172a;">
-                    <h2 style="color: #2563eb; margin-bottom: 4px;">New Franchisee Lead Captured</h2>
+                    <h2 style="color: #0d9488; margin-bottom: 4px;">New Franchisor Profile Submitted for Review</h2>
                     <hr style="border: 0; border-top: 1px solid #e2e8f0; margin: 20px 0;" />
-                    <p><strong>Target Franchise Asset:</strong> ${data.brand_name}</p>
-                    <p><strong>Prospective Investor Name:</strong> ${data.name}</p>
-                    <p><strong>Investor Direct Line:</strong> ${data.phone}</p>
-                    <p><strong>Investor Direct Email:</strong> <a href="mailto:${data.email}">${data.email}</a></p>
+                    <p><strong>Brand / Corporate Name:</strong> ${safeBrand}</p>
+                    <p><strong>Singapore UEN:</strong> ${escapeHtml(uen || 'N/A')}</p>
+                    <p><strong>Business Category:</strong> ${escapeHtml(category || 'N/A')}</p>
+                    <p><strong>Brand Origin:</strong> ${escapeHtml(brandOrigin || 'Singapore')}</p>
+                    <p><strong>Year Established:</strong> ${establishedYear ?? 'N/A'}</p>
+                    <p><strong>Active Outlets:</strong> ${currentOutlets ?? 'N/A'}</p>
+                    <p><strong>Minimum Investment Capital Required:</strong> S$${Number(minCapital || 0).toLocaleString()}</p>
+                    <p><strong>Initial Upfront Franchise Fee:</strong> S$${Number(franchiseFee || 0).toLocaleString()}</p>
+                    <p><strong>Ongoing Monthly Royalty Structure:</strong> ${escapeHtml(royaltyStructure || 'N/A')}</p>
+                    <p style="background: #f8fafc; padding: 12px; border-radius: 8px;"><strong>Brand Summary:</strong><br/>${escapeHtml(brandSummary || 'None provided.')}</p>
                     <hr style="border: 0; border-top: 1px solid #e2e8f0; margin: 20px 0;" />
-                    <p><strong>Liquid Capital Allocation:</strong> ${data.capital}</p>
-                    <p><strong>Target Deployment Timeline:</strong> ${data.timeline}</p>
-                    <p style="background: #f8fafc; padding: 12px; border-radius: 8px;"><strong>Custom Queries / Intent Notes:</strong><br/>${data.notes || 'None provided.'}</p>
+                    <p><strong>Authorized Contact Officer:</strong> ${safeName}</p>
+                    <p><strong>Official Corporate Email:</strong> <a href="mailto:${safeEmail}">${safeEmail}</a></p>
+                    <p style="font-size: 12px; color: #64748b;">${safeConsent}</p>
+                </div>
+            `;
+        } else {
+            const safeCapital = escapeHtml(capital || 'Not Specified');
+            const safeTimeline = escapeHtml(timeline || 'Not Specified');
+            emailSubject = `New FDD Information Request: ${brandName}`;
+            emailHtml = `
+                <div style="font-family: sans-serif; padding: 20px; color: #0f172a;">
+                    <h2 style="color: #0d9488; margin-bottom: 4px;">New Franchisee Enquiry Captured</h2>
+                    <hr style="border: 0; border-top: 1px solid #e2e8f0; margin: 20px 0;" />
+                    <p><strong>Target Franchise Brand:</strong> ${safeBrand}</p>
+                    <p><strong>Prospective Investor Name:</strong> ${safeName}</p>
+                    <p><strong>Investor Direct Line:</strong> ${safePhone}</p>
+                    <p><strong>Investor Direct Email:</strong> <a href="mailto:${safeEmail}">${safeEmail}</a></p>
+                    <hr style="border: 0; border-top: 1px solid #e2e8f0; margin: 20px 0;" />
+                    <p><strong>Liquid Capital Allocation:</strong> ${safeCapital}</p>
+                    <p><strong>Target Deployment Timeline:</strong> ${safeTimeline}</p>
+                    <p style="background: #f8fafc; padding: 12px; border-radius: 8px;"><strong>Custom Queries / Intent Notes:</strong><br/>${safeNotes}</p>
+                    <p style="font-size: 12px; color: #64748b;">${safeConsent}</p>
                 </div>
             `;
         }
 
+        const resend = new Resend(apiKey);
         await resend.emails.send({
-            from: 'onboarding@resend.dev',
-            to: 'fredtan@ftsynergist.com',
+            from: fromEmail,
+            to: toEmail,
             subject: emailSubject,
             html: emailHtml,
         });
 
         return NextResponse.json({ success: true });
-    } catch (error: any) {
-        console.error('API Router Email Failure:', error);
-        return NextResponse.json({ success: false, error: error.message }, { status: 500 });
+    } catch (error: unknown) {
+        console.error('API Router Notify Failure:', error);
+        return NextResponse.json(
+            { success: false, error: 'Unable to process submission right now. Please try again.' },
+            { status: 500 }
+        );
     }
 }

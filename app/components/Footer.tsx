@@ -25,6 +25,10 @@ export default function Footer() {
               <Link href="/editors" className="hover:text-teal-400 transition-colors">Editorial Board</Link>
               <span>·</span>
               <Link href="/apply" className="hover:text-teal-400 transition-colors">List Your Brand</Link>
+              <span>·</span>
+              <Link href="/privacy" className="hover:text-teal-400 transition-colors">Privacy &amp; PDPA Policy</Link>
+              <span>·</span>
+              <Link href="/terms" className="hover:text-teal-400 transition-colors">Terms &amp; Verification Policy</Link>
             </div>
           </div>
 

@@ -60,16 +60,6 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
-        source: '/privacy',
-        destination: '/',
-        permanent: true,
-      },
-      {
-        source: '/privacy/:path*',
-        destination: '/',
-        permanent: true,
-      },
-      {
         source: '/franchise/saku-saku-chicken',
         destination: '/categories/food-beverage',
         permanent: true,

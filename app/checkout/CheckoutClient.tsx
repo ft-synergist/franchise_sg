@@ -3,6 +3,12 @@
 import { useState, useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
+import { trackEvent } from '@/lib/analytics';
+
+const BILLING_UEN = process.env.NEXT_PUBLIC_BILLING_UEN || '201538542M';
+const BILLING_ENTITY_NAME =
+    process.env.NEXT_PUBLIC_BILLING_ENTITY_NAME ||
+    'FT SYNERGIST PTE. LTD. (Interim Billing Operator for Franchise.sg)';
 
 interface CheckoutState {
     brand_name: string;
@@ -10,14 +16,14 @@ interface CheckoutState {
     contact_email: string;
     contact_phone: string;
     uen: string;
-    payment_method: 'paynow' | 'card' | 'invoice';
+    payment_method: 'invoice' | 'paynow';
     agree_terms: boolean;
+    _hp: string;
 }
 
 function CheckoutForm() {
     const searchParams = useSearchParams();
 
-    // Query parameters pre-filling support (e.g. /checkout?brand=iJooz&contact=Bruce%20Zhang&email=contact@ijooz.com)
     const initialBrand = searchParams.get('brand') || searchParams.get('brand_name') || '';
     const initialContact = searchParams.get('contact') || searchParams.get('name') || '';
     const initialEmail = searchParams.get('email') || '';
@@ -30,30 +36,28 @@ function CheckoutForm() {
         contact_email: initialEmail,
         contact_phone: initialPhone,
         uen: initialUen,
-        payment_method: 'paynow',
-        agree_terms: true
+        payment_method: 'invoice',
+        agree_terms: false,
+        _hp: '',
     });
 
     useEffect(() => {
-        if (initialBrand && !form.brand_name) setForm(prev => ({ ...prev, brand_name: initialBrand }));
-        if (initialContact && !form.contact_name) setForm(prev => ({ ...prev, contact_name: initialContact }));
-        if (initialEmail && !form.contact_email) setForm(prev => ({ ...prev, contact_email: initialEmail }));
-    }, [initialBrand, initialContact, initialEmail]);
+        setForm((prev) => ({
+            ...prev,
+            brand_name: prev.brand_name || initialBrand,
+            contact_name: prev.contact_name || initialContact,
+            contact_email: prev.contact_email || initialEmail,
+            contact_phone: prev.contact_phone || initialPhone,
+            uen: prev.uen || initialUen,
+        }));
+    }, [initialBrand, initialContact, initialEmail, initialPhone, initialUen]);
 
     const [loading, setLoading] = useState(false);
     const [success, setSuccess] = useState(false);
     const [transactionId, setTransactionId] = useState('');
     const [errorText, setErrorText] = useState('');
 
-    // Credit Card Form State
-    const [cardDetails, setCardDetails] = useState({
-        cardNumber: '4242 •••• •••• 4242',
-        expiry: '12/28',
-        cvc: '888',
-        nameOnCard: form.contact_name || 'Corporate Cardholder'
-    });
-
-    const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
+    const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         setForm({ ...form, [e.target.name]: e.target.value });
     };
 
@@ -68,16 +72,28 @@ function CheckoutForm() {
             return;
         }
 
+        if (!form.contact_name.trim()) {
+            setErrorText('Please enter the authorized representative name.');
+            setLoading(false);
+            return;
+        }
+
         if (!form.contact_email.trim()) {
             setErrorText('Please enter a valid official corporate email address.');
             setLoading(false);
             return;
         }
 
-        const generatedTxId = 'FSG-' + Math.random().toString(36).substring(2, 9).toUpperCase();
+        if (!form.agree_terms) {
+            setErrorText('Please confirm agreement to the Terms, Verification Policy, and PDPA Privacy Policy.');
+            setLoading(false);
+            return;
+        }
+
+        const prefix = form.payment_method === 'invoice' ? 'FSG-INV-' : 'FSG-PN-';
+        const generatedTxId = prefix + Math.random().toString(36).substring(2, 8).toUpperCase();
 
         try {
-            // Dispatch notification and update CRM / Email router
             const res = await fetch('/api/notify', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
@@ -92,21 +108,34 @@ function CheckoutForm() {
                         payment_method: form.payment_method,
                         amount_sgd: 600,
                         transaction_id: generatedTxId,
-                        plan_name: 'Verified Brand Partner Listing (12 Months)',
-                        timestamp: new Date().toISOString()
-                    }
-                })
+                        plan_name: 'Featured Brand Partner Placement (12 Months)',
+                        consent_accepted: true,
+                        policy_version: '2026-12-v1',
+                        _hp: form._hp,
+                        timestamp: new Date().toISOString(),
+                    },
+                }),
             });
 
             if (!res.ok) {
-                console.warn('Backend payment notification returned non-200 status');
+                const errJson = await res.json().catch(() => ({}));
+                throw new Error(errJson.error || 'Unable to log onboarding request. Please try again.');
             }
+
+            trackEvent('partner_onboarding_submitted', {
+                brand_name: form.brand_name,
+                payment_method: form.payment_method,
+            });
 
             setTransactionId(generatedTxId);
             setSuccess(true);
-        } catch (err: any) {
-            console.error('Checkout processing exception:', err);
-            setErrorText(err.message || 'Payment processing error encountered. Please try again.');
+        } catch (err: unknown) {
+            const message =
+                err instanceof Error
+                    ? err.message
+                    : 'Onboarding request error encountered. Please try again.';
+            console.error('Checkout submission exception:', err);
+            setErrorText(message);
         } finally {
             setLoading(false);
         }
@@ -120,48 +149,73 @@ function CheckoutForm() {
                 </div>
 
                 <div className="text-center space-y-2">
-                    <span className="bg-teal-500/20 text-teal-300 text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full border border-teal-500/30">
-                        Activation Confirmed
+                    <span className="bg-amber-500/20 text-amber-300 text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full border border-amber-500/30">
+                        Pending Payment Verification
                     </span>
                     <h2 className="text-3xl font-black text-white tracking-tight pt-2">
-                        Welcome to Franchise.sg, {form.brand_name}!
+                        Onboarding Request Logged
                     </h2>
                     <p className="text-sm text-slate-300 max-w-lg mx-auto">
-                        Your **Verified Brand Partner Listing** ($600/year) is now active. All inbound prospective franchisee leads are now unlocked and routed directly to your team.
+                        Your <strong>Featured Brand Partner Placement</strong> request for{' '}
+                        <strong>{form.brand_name}</strong> (S$600/year Net) has been recorded and queued for verification.
                     </p>
                 </div>
 
                 <div className="bg-slate-950/80 border border-slate-800 rounded-2xl p-6 space-y-3 text-xs">
-                    <div className="flex justify-between border-b border-slate-800 pb-2">
-                        <span className="text-slate-400">Transaction Reference:</span>
+                    <div className="flex justify-between border-b border-slate-800 pb-2 gap-4">
+                        <span className="text-slate-400">Reference ID:</span>
                         <span className="font-mono font-bold text-teal-400">{transactionId}</span>
                     </div>
-                    <div className="flex justify-between border-b border-slate-800 pb-2">
+                    <div className="flex justify-between border-b border-slate-800 pb-2 gap-4">
                         <span className="text-slate-400">Brand Partner:</span>
                         <span className="font-semibold text-slate-200">{form.brand_name}</span>
                     </div>
-                    <div className="flex justify-between border-b border-slate-800 pb-2">
+                    <div className="flex justify-between border-b border-slate-800 pb-2 gap-4">
                         <span className="text-slate-400">Authorized Contact:</span>
-                        <span className="font-semibold text-slate-200">{form.contact_name} ({form.contact_email})</span>
-                    </div>
-                    <div className="flex justify-between border-b border-slate-800 pb-2">
-                        <span className="text-slate-400">Payment Status:</span>
-                        <span className="font-bold text-emerald-400 uppercase">
-                            {form.payment_method === 'invoice' ? 'Invoice Issued (Net 14)' : 'Paid S$600.00 Net'}
+                        <span className="font-semibold text-slate-200 text-right">
+                            {form.contact_name} ({form.contact_email})
                         </span>
                     </div>
-                    <div className="flex justify-between pt-1">
-                        <span className="text-slate-400">CRM Lead Routing:</span>
-                        <span className="font-bold text-teal-300">Synced to Growing Beyond Borders CRM</span>
+                    <div className="flex justify-between border-b border-slate-800 pb-2 gap-4">
+                        <span className="text-slate-400">Billing Status:</span>
+                        <span className="font-bold text-amber-300 uppercase text-right">
+                            {form.payment_method === 'invoice'
+                                ? 'Pending Corporate Invoice Issuance (Net 14)'
+                                : 'Pending PayNow Verification'}
+                        </span>
+                    </div>
+                    <div className="flex justify-between pt-1 gap-4">
+                        <span className="text-slate-400">Placement Activation:</span>
+                        <span className="font-bold text-slate-200 text-right">
+                            Within 1 business day of payment verification
+                        </span>
                     </div>
                 </div>
 
                 <div className="bg-teal-950/40 border border-teal-500/30 rounded-2xl p-5 text-xs text-teal-200 space-y-2">
-                    <h4 className="font-bold text-teal-300 uppercase tracking-wider">🚀 What Happens Next?</h4>
+                    <h4 className="font-bold text-teal-300 uppercase tracking-wider">What Happens Next?</h4>
                     <ul className="list-disc pl-4 space-y-1 text-slate-300 leading-relaxed">
-                        <li>Our onboarding team has released your active buyer inquiry details to <strong>{form.contact_email}</strong>.</li>
-                        <li>Your brand page on Franchise.sg now features the <strong>Verified Brand Partner Badge</strong>.</li>
-                        <li>You have been granted access to your dedicated <strong>Growing Beyond Borders CRM Lead Management Dashboard</strong>.</li>
+                        <li>
+                            {form.payment_method === 'invoice' ? (
+                                <>
+                                    Our team will issue an official Singapore Corporate Invoice (S$600.00 Net, 14-day terms) to{' '}
+                                    <strong>{form.contact_email}</strong>.
+                                </>
+                            ) : (
+                                <>
+                                    Please complete your PayNow transfer to UEN <code>{BILLING_UEN}</code> using reference{' '}
+                                    <strong>{transactionId}</strong>. Our desk verifies transfers within 1 business day.
+                                </>
+                            )}
+                        </li>
+                        <li>
+                            Once payment is verified, your brand profile receives{' '}
+                            <strong>Featured Brand Partner Placement</strong> and{' '}
+                            <strong>Priority Franchisor Introduction</strong> workflow routing.
+                        </li>
+                        <li>
+                            Independent verification status remains assessed separately from commercial placement.
+                        </li>
                     </ul>
                 </div>
 
@@ -170,16 +224,14 @@ function CheckoutForm() {
                         href="/"
                         className="inline-flex items-center justify-center bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold px-6 py-3 rounded-xl text-xs uppercase tracking-wider transition-all"
                     >
-                        Return to Directory →
+                        Return to Directory &rarr;
                     </Link>
-                    <a
-                        href="https://growingbeyondborders.com/dashboard"
-                        target="_blank"
-                        rel="noreferrer"
+                    <Link
+                        href="/terms"
                         className="inline-flex items-center justify-center bg-slate-800 hover:bg-slate-700 text-white font-bold px-6 py-3 rounded-xl text-xs uppercase tracking-wider transition-all border border-slate-700"
                     >
-                        Access BB CRM Workspace ↗
-                    </a>
+                        View Governance Policy
+                    </Link>
                 </div>
             </div>
         );
@@ -187,16 +239,18 @@ function CheckoutForm() {
 
     return (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start text-left">
-            {/* Left Column: Plan Benefits & Agreement Summary */}
+            {/* Left Column: Commercial Plan Summary & Verification Firewall */}
             <div className="lg:col-span-5 space-y-6">
                 <div className="bg-gradient-to-br from-slate-900 to-slate-950 border border-teal-500/30 rounded-3xl p-6 sm:p-8 text-white space-y-6 shadow-xl">
                     <div className="inline-flex items-center gap-2 bg-teal-500/20 border border-teal-500/30 text-teal-300 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest">
-                        Official Listing Agreement
+                        Commercial Listing Package
                     </div>
 
                     <div>
-                        <h2 className="text-2xl font-black text-white tracking-tight">Verified Brand Partner</h2>
-                        <p className="text-xs text-slate-300 mt-1">12-Month Franchise.sg Listing &amp; Lead Routing</p>
+                        <h2 className="text-2xl font-black text-white tracking-tight">Featured Brand Partner</h2>
+                        <p className="text-xs text-slate-300 mt-1">
+                            12-Month Franchise.sg Featured Placement &amp; Priority Enquiry Intro
+                        </p>
                     </div>
 
                     <div className="border-t border-b border-slate-800 py-4 my-4 flex items-baseline justify-between">
@@ -211,41 +265,54 @@ function CheckoutForm() {
                     </div>
 
                     <div className="space-y-3 text-xs">
-                        <h4 className="font-bold text-slate-200 uppercase tracking-wider text-[11px]">Included Partner Deliverables:</h4>
-                        
+                        <h4 className="font-bold text-slate-200 uppercase tracking-wider text-[11px]">
+                            Included Partner Deliverables:
+                        </h4>
+
                         <div className="flex items-start gap-2.5 text-slate-300">
                             <span className="text-teal-400 font-bold">✓</span>
-                            <span><strong>Immediate Buyer Lead Handoff:</strong> Unlock contact details (Phone/Email) for active inbound franchisee requests.</span>
+                            <span>
+                                <strong>Featured Brand Partner Placement:</strong> Spotlight banner &amp; priority directory positioning labeled clearly as Featured Partner.
+                            </span>
                         </div>
                         <div className="flex items-start gap-2.5 text-slate-300">
                             <span className="text-teal-400 font-bold">✓</span>
-                            <span><strong>Real-Time Automated Routing:</strong> Direct email &amp; WhatsApp notifications sent instantly when prospective buyers submit FDD requests.</span>
+                            <span>
+                                <strong>Priority Franchisor Introduction:</strong> Qualified prospective franchisee FDD enquiries are prioritized and released to your designated BD contact.
+                            </span>
                         </div>
                         <div className="flex items-start gap-2.5 text-slate-300">
                             <span className="text-teal-400 font-bold">✓</span>
-                            <span><strong>Verified Brand Partner Badge:</strong> Official verification badge on the Franchise.sg directory.</span>
+                            <span>
+                                <strong>Annual Profile Refresh &amp; SEO Exposure:</strong> Structured brand data hygiene and indexing across Singapore &amp; regional discovery searches.
+                            </span>
                         </div>
                         <div className="flex items-start gap-2.5 text-slate-300">
                             <span className="text-teal-400 font-bold">✓</span>
-                            <span><strong>BB AI CRM Integration:</strong> Dedicated pipeline dashboard access on Growing Beyond Borders.</span>
-                        </div>
-                        <div className="flex items-start gap-2.5 text-slate-300">
-                            <span className="text-teal-400 font-bold">✓</span>
-                            <span><strong>SEO Indexing &amp; APAC Exposure:</strong> Optimized franchise profiling for search engines across Singapore &amp; Southeast Asia.</span>
+                            <span>
+                                <strong>Transparent Governance:</strong> Independent directory verification status is assessed separately and cannot be purchased.
+                            </span>
                         </div>
                     </div>
 
-                    <div className="pt-2 text-[11px] text-slate-400 border-t border-slate-800/80 leading-relaxed">
-                        🔒 Guaranteed Service SLA: Leads are dispatched automatically via Franchise.sg router. Subscription recurs annually at locked-in founding partner rate.
+                    <div className="pt-3 text-[11px] text-slate-400 border-t border-slate-800/80 leading-relaxed">
+                        Online card &amp; recurring Stripe billing launching in Phase 1 &mdash; Corporate Invoice &amp; PayNow are verified manually within 1 business day.
                     </div>
                 </div>
             </div>
 
-            {/* Right Column: Checkout Form & Payment Gateways */}
+            {/* Right Column: Onboarding & Billing Selection */}
             <div className="lg:col-span-7 bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-md">
                 <div className="border-b border-slate-100 pb-4 mb-6">
-                    <h2 className="text-xl font-black text-slate-900 uppercase tracking-tight">Complete Brand Onboarding</h2>
-                    <p className="text-xs text-slate-500 mt-1">Enter authorized corporate details and select your preferred payment method.</p>
+                    <div className="inline-flex items-center gap-1.5 bg-teal-50 border border-teal-200 text-teal-800 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md mb-2">
+                        Manual Billing Verification &middot; 1 Business Day SLA
+                    </div>
+                    <h2 className="text-xl font-black text-slate-900 uppercase tracking-tight">
+                        Complete Brand Onboarding
+                    </h2>
+                    <p className="text-xs text-slate-500 mt-1">
+                        Enter authorized corporate details and select Corporate Invoice or PayNow settlement.
+                    </p>
                 </div>
 
                 {errorText && (
@@ -255,25 +322,43 @@ function CheckoutForm() {
                 )}
 
                 <form onSubmit={handleCheckoutSubmit} className="space-y-6">
-                    {/* Section 1: Brand & Contact Info */}
+                    {/* Honeypot field */}
+                    <input
+                        type="text"
+                        name="_hp"
+                        value={form._hp}
+                        onChange={handleChange}
+                        tabIndex={-1}
+                        autoComplete="off"
+                        aria-hidden="true"
+                        className="sr-only"
+                    />
+
+                    {/* Section 1: Franchisor Details */}
                     <div className="space-y-4">
-                        <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-400">1. Franchisor Details</h3>
-                        
+                        <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-400">
+                            1. Franchisor Details
+                        </h3>
+
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
-                                <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-600 mb-1">Franchise Brand Name *</label>
+                                <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-600 mb-1">
+                                    Franchise Brand Name *
+                                </label>
                                 <input
                                     type="text"
                                     name="brand_name"
                                     required
                                     value={form.brand_name}
                                     onChange={handleChange}
-                                    placeholder="e.g. iJooz / Old Chang Kee / Mr. Coconut"
+                                    placeholder="e.g. Jie Bakery / Pawa Bakery"
                                     className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-500"
                                 />
                             </div>
                             <div>
-                                <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-600 mb-1">Singapore UEN (Optional)</label>
+                                <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-600 mb-1">
+                                    Singapore UEN (Optional)
+                                </label>
                                 <input
                                     type="text"
                                     name="uen"
@@ -285,28 +370,45 @@ function CheckoutForm() {
                             </div>
                         </div>
 
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                             <div>
-                                <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-600 mb-1">Authorized Contact Name *</label>
+                                <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-600 mb-1">
+                                    Authorized Contact Name *
+                                </label>
                                 <input
                                     type="text"
                                     name="contact_name"
                                     required
                                     value={form.contact_name}
                                     onChange={handleChange}
-                                    placeholder="e.g. Bruce Zhang / Lucas Lin"
+                                    placeholder="Full Name"
                                     className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-500"
                                 />
                             </div>
                             <div>
-                                <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-600 mb-1">Corporate Email Address *</label>
+                                <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-600 mb-1">
+                                    Corporate Email Address *
+                                </label>
                                 <input
                                     type="email"
                                     name="contact_email"
                                     required
                                     value={form.contact_email}
                                     onChange={handleChange}
-                                    placeholder="contact@brand.com"
+                                    placeholder="bd@brand.com.sg"
+                                    className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-500"
+                                />
+                            </div>
+                            <div>
+                                <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-600 mb-1">
+                                    Contact Phone (Optional)
+                                </label>
+                                <input
+                                    type="text"
+                                    name="contact_phone"
+                                    value={form.contact_phone}
+                                    onChange={handleChange}
+                                    placeholder="+65 9XXX XXXX"
                                     className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-500"
                                 />
                             </div>
@@ -315,125 +417,98 @@ function CheckoutForm() {
 
                     {/* Section 2: Payment Method Selection */}
                     <div className="space-y-4 pt-2">
-                        <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-400">2. Select Payment Option</h3>
+                        <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-400">
+                            2. Select Billing Method
+                        </h3>
 
-                        <div className="grid grid-cols-3 gap-3">
+                        <div className="grid grid-cols-2 gap-3">
                             <button
                                 type="button"
-                                onClick={() => setForm(prev => ({ ...prev, payment_method: 'paynow' }))}
-                                className={`p-3 rounded-2xl border text-center transition-all ${
-                                    form.payment_method === 'paynow'
-                                        ? 'border-teal-600 bg-teal-50/70 text-teal-900 ring-2 ring-teal-500/30 font-bold'
-                                        : 'border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 font-medium'
-                                }`}
-                            >
-                                <div className="text-xs font-bold uppercase">PayNow UEN</div>
-                                <div className="text-[10px] text-slate-500 mt-0.5">Instant SG QR</div>
-                            </button>
-
-                            <button
-                                type="button"
-                                onClick={() => setForm(prev => ({ ...prev, payment_method: 'card' }))}
-                                className={`p-3 rounded-2xl border text-center transition-all ${
-                                    form.payment_method === 'card'
-                                        ? 'border-teal-600 bg-teal-50/70 text-teal-900 ring-2 ring-teal-500/30 font-bold'
-                                        : 'border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 font-medium'
-                                }`}
-                            >
-                                <div className="text-xs font-bold uppercase">Credit Card</div>
-                                <div className="text-[10px] text-slate-500 mt-0.5">Visa / Mastercard</div>
-                            </button>
-
-                            <button
-                                type="button"
-                                onClick={() => setForm(prev => ({ ...prev, payment_method: 'invoice' }))}
-                                className={`p-3 rounded-2xl border text-center transition-all ${
+                                onClick={() => setForm((prev) => ({ ...prev, payment_method: 'invoice' }))}
+                                className={`p-3.5 rounded-2xl border text-center transition-all ${
                                     form.payment_method === 'invoice'
                                         ? 'border-teal-600 bg-teal-50/70 text-teal-900 ring-2 ring-teal-500/30 font-bold'
                                         : 'border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 font-medium'
                                 }`}
                             >
-                                <div className="text-xs font-bold uppercase">Corporate Invoice</div>
-                                <div className="text-[10px] text-slate-500 mt-0.5">Bank Transfer</div>
+                                <div className="text-xs font-bold uppercase">Corporate Tax Invoice</div>
+                                <div className="text-[10px] text-slate-500 mt-0.5">Net 14 Days &middot; Bank Transfer</div>
+                            </button>
+
+                            <button
+                                type="button"
+                                onClick={() => setForm((prev) => ({ ...prev, payment_method: 'paynow' }))}
+                                className={`p-3.5 rounded-2xl border text-center transition-all ${
+                                    form.payment_method === 'paynow'
+                                        ? 'border-teal-600 bg-teal-50/70 text-teal-900 ring-2 ring-teal-500/30 font-bold'
+                                        : 'border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 font-medium'
+                                }`}
+                            >
+                                <div className="text-xs font-bold uppercase">PayNow Corporate</div>
+                                <div className="text-[10px] text-slate-500 mt-0.5">Singapore UEN Transfer</div>
                             </button>
                         </div>
 
-                        {/* PayNow QR Details */}
-                        {form.payment_method === 'paynow' && (
-                            <div className="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-3">
-                                <div className="flex items-center justify-between">
-                                    <div>
-                                        <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">PayNow Entity UEN</span>
-                                        <span className="text-sm font-mono font-black text-slate-900">201538542M</span>
-                                        <span className="text-xs text-slate-500 block">FT SYNERGIST PTE. LTD. (Franchise.sg Operator)</span>
-                                    </div>
-                                    <div className="bg-teal-600 text-white font-black text-xs px-3 py-1.5 rounded-lg uppercase tracking-wider">
-                                        S$600.00 Net
-                                    </div>
-                                </div>
-                                <p className="text-[11px] text-slate-600 leading-relaxed bg-white border border-slate-200 p-3 rounded-xl">
-                                    💡 <strong>Instructions:</strong> Scan PayNow QR or enter UEN <code>201538542M</code> in your banking app (DBS, OCBC, UOB, HSBC, Standard Chartered). Use reference: <strong>{form.brand_name ? form.brand_name.substring(0, 10).toUpperCase() : 'BRAND'}-LISTING</strong>.
+                        {form.payment_method === 'invoice' && (
+                            <div className="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-2">
+                                <h4 className="text-xs font-bold text-slate-800 uppercase tracking-wide">
+                                    Corporate Billing (Net 14 Days)
+                                </h4>
+                                <p className="text-[11px] text-slate-600 leading-relaxed">
+                                    An official Singapore invoice for <strong>S$600.00 Net</strong> will be issued to{' '}
+                                    <strong>{form.contact_email || 'your corporate email'}</strong> with bank transfer instructions. Featured Brand Partner placement activates upon payment verification.
                                 </p>
                             </div>
                         )}
 
-                        {/* Credit Card Input Details */}
-                        {form.payment_method === 'card' && (
+                        {form.payment_method === 'paynow' && (
                             <div className="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-3">
-                                <div>
-                                    <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Card Number</label>
-                                    <input
-                                        type="text"
-                                        value={cardDetails.cardNumber}
-                                        onChange={(e) => setCardDetails({ ...cardDetails, cardNumber: e.target.value })}
-                                        className="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs font-mono font-bold text-slate-800"
-                                    />
-                                </div>
-                                <div className="grid grid-cols-2 gap-3">
+                                <div className="flex items-center justify-between gap-4">
                                     <div>
-                                        <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Expiry Date</label>
-                                        <input
-                                            type="text"
-                                            value={cardDetails.expiry}
-                                            onChange={(e) => setCardDetails({ ...cardDetails, expiry: e.target.value })}
-                                            className="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs font-mono font-bold text-slate-800"
-                                        />
+                                        <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">
+                                            PayNow Entity UEN
+                                        </span>
+                                        <span className="text-sm font-mono font-black text-slate-900">{BILLING_UEN}</span>
+                                        <span className="text-xs text-slate-500 block">{BILLING_ENTITY_NAME}</span>
                                     </div>
-                                    <div>
-                                        <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">CVC Code</label>
-                                        <input
-                                            type="text"
-                                            value={cardDetails.cvc}
-                                            onChange={(e) => setCardDetails({ ...cardDetails, cvc: e.target.value })}
-                                            className="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs font-mono font-bold text-slate-800"
-                                        />
+                                    <div className="bg-teal-600 text-white font-black text-xs px-3 py-1.5 rounded-lg uppercase tracking-wider shrink-0">
+                                        S$600.00 Net
                                     </div>
                                 </div>
-                            </div>
-                        )}
-
-                        {/* Corporate Invoice Option */}
-                        {form.payment_method === 'invoice' && (
-                            <div className="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-2">
-                                <h4 className="text-xs font-bold text-slate-800 uppercase tracking-wide">Corporate Billing (Net 14 Days)</h4>
-                                <p className="text-[11px] text-slate-600 leading-relaxed">
-                                    An official Singapore Tax Invoice for <strong>S$600.00</strong> will be generated and emailed directly to <strong>{form.contact_email || 'your email'}</strong> with bank telegraphic transfer details. Your active leads will be released immediately upon submission.
+                                <p className="text-[11px] text-slate-600 leading-relaxed bg-white border border-slate-200 p-3 rounded-xl">
+                                    <strong>Instructions:</strong> Enter UEN <code>{BILLING_UEN}</code> in your Singapore corporate banking app (DBS, OCBC, UOB, HSBC, Standard Chartered) with reference{' '}
+                                    <strong>
+                                        {form.brand_name
+                                            ? form.brand_name.replace(/[^a-zA-Z0-9]/g, '').substring(0, 10).toUpperCase() || 'BRAND'
+                                            : 'BRAND'}
+                                        -FSG
+                                    </strong>
+                                    . Transfers are verified within 1 business day before activation.
                                 </p>
                             </div>
                         )}
                     </div>
 
-                    {/* Section 3: Terms Agreement & Submission */}
+                    {/* Section 3: Explicit PDPA & Governance Consent */}
                     <div className="pt-2 space-y-4">
                         <label className="flex items-start gap-2.5 cursor-pointer">
                             <input
                                 type="checkbox"
                                 checked={form.agree_terms}
-                                onChange={(e) => setForm(prev => ({ ...prev, agree_terms: e.target.checked }))}
+                                onChange={(e) => setForm((prev) => ({ ...prev, agree_terms: e.target.checked }))}
+                                required
                                 className="mt-0.5 rounded border-slate-300 text-teal-600 focus:ring-teal-500"
                             />
-                            <span className="text-[11px] text-slate-600 leading-tight">
-                                I confirm authorization to represent <strong>{form.brand_name || 'this brand'}</strong> under the S$600/year Verified Brand Partner Listing Agreement on Franchise.sg.
+                            <span className="text-[11px] text-slate-600 leading-relaxed">
+                                I confirm authorization to represent <strong>{form.brand_name || 'this brand'}</strong> for a S$600/year Featured Brand Partner commercial placement, and I agree to the{' '}
+                                <Link href="/terms" className="text-teal-700 font-semibold underline hover:text-teal-900">
+                                    Terms &amp; Verification Policy
+                                </Link>{' '}
+                                and{' '}
+                                <Link href="/privacy" className="text-teal-700 font-semibold underline hover:text-teal-900">
+                                    Privacy &amp; PDPA Policy
+                                </Link>
+                                .
                             </span>
                         </label>
 
@@ -443,10 +518,10 @@ function CheckoutForm() {
                             className="w-full bg-teal-600 hover:bg-teal-700 text-white font-extrabold py-3.5 px-6 rounded-2xl text-xs uppercase tracking-wider shadow-lg transition-all disabled:opacity-50"
                         >
                             {loading
-                                ? 'Processing Onboarding Activation...'
+                                ? 'Submitting Onboarding Request...'
                                 : form.payment_method === 'invoice'
-                                ? 'Issue Corporate Invoice & Unlock Leads (S$600)'
-                                : 'Complete S$600 Checkout & Unlock Leads'}
+                                  ? 'Request Corporate Invoice (S$600/yr)'
+                                  : 'Submit PayNow Onboarding Request (S$600/yr)'}
                         </button>
                     </div>
                 </form>
@@ -457,7 +532,13 @@ function CheckoutForm() {
 
 export default function CheckoutClient() {
     return (
-        <Suspense fallback={<div className="py-20 text-center text-slate-500 text-xs uppercase tracking-wider font-bold">Loading Checkout Portal...</div>}>
+        <Suspense
+            fallback={
+                <div className="py-20 text-center text-slate-500 text-xs uppercase tracking-wider font-bold">
+                    Loading Onboarding Portal...
+                </div>
+            }
+        >
             <CheckoutForm />
         </Suspense>
     );

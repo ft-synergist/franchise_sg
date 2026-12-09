@@ -4,6 +4,7 @@ import React, { useState, useMemo, useEffect } from 'react';
 import Link from 'next/link';
 import { createClient } from '@supabase/supabase-js';
 import { VERIFIED_LISTINGS, REDIRECTED_FRANCHISE_SLUGS, type VerifiedListing } from '@/lib/verifiedListings';
+import { trackEvent } from '@/lib/analytics';
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
 const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
@@ -187,10 +188,16 @@ export default function FranchiseGridEngine() {
         });
     }, [franchises, selectedCategory, maxBudget, openSgOnly]);
 
-    // Separate verified brand partners for Spotlight Section
+    // Separate featured brand partners for Spotlight Section vs standard grid
     const featuredVerifiedPartners = useMemo(() => {
         return filteredFranchises.filter(f => f.is_verified_partner);
     }, [filteredFranchises]);
+
+    const standardFranchises = useMemo(() => {
+        return filteredFranchises.filter(f => !f.is_verified_partner);
+    }, [filteredFranchises]);
+
+    const gridFranchises = featuredVerifiedPartners.length > 0 ? standardFranchises : filteredFranchises;
 
     if (isLoading) {
         return <div className="w-full text-center py-20 text-slate-700 font-semibold">Loading verified franchise opportunities...</div>;
@@ -218,7 +225,13 @@ export default function FranchiseGridEngine() {
                                 return (
                                     <button
                                         key={cat}
-                                        onClick={() => setSelectedCategory(cat)}
+                                        onClick={() => {
+                                            setSelectedCategory(cat);
+                                            trackEvent('directory_filter_changed', {
+                                                filter_type: 'category',
+                                                value: cat,
+                                            });
+                                        }}
                                         className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
                                             active
                                                 ? 'bg-teal-700 text-white shadow-sm'
@@ -312,20 +325,22 @@ export default function FranchiseGridEngine() {
                     </div>
                 </div>
 
-                {/* Layer 3: Featured Verified Brand Partners Spotlight Section */}
+                {/* Featured Brand Partners Spotlight Section */}
                 {featuredVerifiedPartners.length > 0 && (
                     <div className="bg-gradient-to-br from-emerald-950 via-slate-950 to-slate-900 border-2 border-emerald-500/40 rounded-3xl p-6 sm:p-8 text-white shadow-2xl space-y-6">
                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-emerald-500/30 pb-4">
                             <div>
                                 <div className="inline-flex items-center gap-2 bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-[10px] font-extrabold uppercase tracking-widest px-3 py-1 rounded-full mb-2">
                                     <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                                    Official Partner Spotlight
+                                    Featured Brand Partners
                                 </div>
-                                <h2 className="text-2xl font-black text-white tracking-tight">Verified Brand Partners</h2>
-                                <p className="text-xs text-slate-300 mt-1">These franchisors have active direct lead routing enabled. Inquiries go straight to their BD team.</p>
+                                <h2 className="text-2xl font-black text-white tracking-tight">Featured Brand Partners</h2>
+                                <p className="text-xs text-slate-300 mt-1">
+                                    Official directory partners actively recruiting franchisees in Singapore. Qualified enquiries are prioritized for direct introduction. Independent verification status is assessed separately.
+                                </p>
                             </div>
-                            <span className="text-xs text-emerald-400 font-bold bg-emerald-950/80 border border-emerald-500/30 px-3 py-1.5 rounded-xl self-start sm:self-center">
-                                ⚡ Direct Lead Handoff Guaranteed
+                            <span className="text-xs text-emerald-400 font-bold bg-emerald-950/80 border border-emerald-500/30 px-3 py-1.5 rounded-xl self-start sm:self-center shrink-0">
+                                ✓ Onboarded Brand Partner
                             </span>
                         </div>
 
@@ -334,10 +349,17 @@ export default function FranchiseGridEngine() {
                                 <Link
                                     key={`featured-${item.id}`}
                                     href={`/franchise/${item.slug}`}
+                                    onClick={() =>
+                                        trackEvent('brand_card_clicked', {
+                                            slug: item.slug,
+                                            category: item.category,
+                                            is_featured_partner: true,
+                                        })
+                                    }
                                     className="group block bg-slate-900/90 border-2 border-emerald-500/60 rounded-2xl p-6 shadow-xl hover:border-emerald-400 transition-all text-left flex flex-col h-full relative overflow-hidden"
                                 >
                                     <div className="absolute top-0 right-0 bg-emerald-600 text-white font-black text-[9px] uppercase tracking-widest px-3 py-1 rounded-bl-xl shadow-md">
-                                        VERIFIED PARTNER ✓
+                                        FEATURED PARTNER
                                     </div>
 
                                     <div className="flex justify-between items-start mb-3 pt-2 gap-4">
@@ -353,6 +375,12 @@ export default function FranchiseGridEngine() {
                                     <h3 className="text-xl font-black text-white mb-2 group-hover:text-emerald-300 transition-colors duration-150 leading-snug">
                                         {item.brand_name}
                                     </h3>
+
+                                    <div className="mb-3">
+                                        <span className="text-[10px] font-bold text-emerald-300 bg-emerald-950/80 border border-emerald-500/40 px-2 py-0.5 rounded-md inline-flex items-center gap-1">
+                                            ✓ Priority Franchisor Intro
+                                        </span>
+                                    </div>
 
                                     <div className="flex gap-4 text-[10px] text-slate-300 font-black uppercase tracking-wider mb-3 bg-slate-950/80 p-2 rounded-lg border border-slate-800">
                                         <div>Origin: <span className="text-slate-200 normal-case">{item.brand_origin || 'Singapore'}</span></div>
@@ -377,7 +405,7 @@ export default function FranchiseGridEngine() {
                                     </div>
 
                                     <div className="mt-4 pt-3 border-t border-slate-800 w-full text-center bg-emerald-600 hover:bg-emerald-500 text-white transition-all py-2.5 text-[10px] font-extrabold uppercase tracking-wider rounded-xl shadow-md flex items-center justify-center gap-2">
-                                        <span>Request FDD &amp; Direct Lead Info</span>
+                                        <span>Request Official FDD &amp; Info</span>
                                         <span>→</span>
                                     </div>
                                 </Link>
@@ -389,11 +417,22 @@ export default function FranchiseGridEngine() {
                 {/* --- Results Section Indicator --- */}
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div className="text-xs text-slate-600 font-bold tracking-wide">
-                        Showing <span className="text-slate-950 font-black">{filteredFranchises.length}</span> verified franchise &amp; market benchmark profiles matching your metrics
+                        Showing <span className="text-slate-950 font-black">{filteredFranchises.length}</span> verified franchise &amp; market benchmark profiles
+                        {featuredVerifiedPartners.length > 0 && (
+                            <span className="text-slate-500 font-semibold">
+                                {' '}({featuredVerifiedPartners.length} Featured Partners above + {standardFranchises.length} Directory Listings)
+                            </span>
+                        )}
                     </div>
                     <div className="inline-flex items-center gap-1.5 bg-white border border-slate-200 p-1 rounded-xl self-start sm:self-auto shadow-xs">
                         <button
-                            onClick={() => setOpenSgOnly(false)}
+                            onClick={() => {
+                                setOpenSgOnly(false);
+                                trackEvent('directory_filter_changed', {
+                                    filter_type: 'availability',
+                                    value: 'all_verified',
+                                });
+                            }}
                             className={`px-3 py-1 rounded-lg text-[11px] font-bold transition-colors ${
                                 !openSgOnly ? 'bg-slate-900 text-white' : 'text-slate-600 hover:text-slate-900'
                             }`}
@@ -401,7 +440,13 @@ export default function FranchiseGridEngine() {
                             All Verified
                         </button>
                         <button
-                            onClick={() => setOpenSgOnly(true)}
+                            onClick={() => {
+                                setOpenSgOnly(true);
+                                trackEvent('directory_filter_changed', {
+                                    filter_type: 'availability',
+                                    value: 'open_sg_only',
+                                });
+                            }}
                             className={`px-3 py-1 rounded-lg text-[11px] font-bold transition-colors ${
                                 openSgOnly ? 'bg-emerald-700 text-white' : 'text-slate-600 hover:text-slate-900'
                             }`}
@@ -413,7 +458,7 @@ export default function FranchiseGridEngine() {
 
                 {/* High Contrast Structural Grid Layout */}
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    {filteredFranchises.map((item) => {
+                    {gridFranchises.map((item) => {
                         const isFood = item.category.includes('Food');
                         const isEducation = item.category.includes('Children') || item.category.includes('Education');
                         const isPersonal = item.category.includes('Personal');
@@ -429,17 +474,24 @@ export default function FranchiseGridEngine() {
                                         ? 'text-amber-800 bg-amber-50 border-amber-100'
                                         : 'text-slate-800 bg-slate-50 border-slate-200';
 
-                        // Layer 2: Visual Badging & Elevated Card Styling for Verified Partners
+                        // Layer 2: Visual Badging & Elevated Card Styling for Featured Partners
                         if (item.is_verified_partner) {
                             return (
                                 <Link
                                     key={item.id}
                                     href={`/franchise/${item.slug}`}
+                                    onClick={() =>
+                                        trackEvent('brand_card_clicked', {
+                                            slug: item.slug,
+                                            category: item.category,
+                                            is_featured_partner: true,
+                                        })
+                                    }
                                     className="group block bg-gradient-to-b from-emerald-950/10 via-white to-white border-2 border-emerald-500 shadow-xl shadow-emerald-500/10 rounded-2xl p-6 transition-all text-left flex flex-col h-full relative overflow-hidden focus:outline-none focus:ring-2 focus:ring-emerald-500/30"
                                 >
                                     <div className="absolute top-0 right-0 bg-emerald-600 text-white font-black text-[9px] uppercase tracking-widest px-3 py-1 rounded-bl-xl shadow-md flex items-center gap-1">
                                         <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>
-                                        VERIFIED PARTNER ✓
+                                        FEATURED PARTNER
                                     </div>
 
                                     <div className="flex justify-between items-start mb-3 pt-2 gap-4">
@@ -458,7 +510,7 @@ export default function FranchiseGridEngine() {
 
                                     <div className="mb-3">
                                         <span className="text-[10px] font-bold text-emerald-800 bg-emerald-100/70 border border-emerald-200 px-2 py-0.5 rounded-md inline-flex items-center gap-1">
-                                            ⚡ Direct Lead Handoff Active
+                                            ✓ Priority Franchisor Intro
                                         </span>
                                     </div>
 
@@ -485,7 +537,7 @@ export default function FranchiseGridEngine() {
                                     </div>
 
                                     <div className="mt-4 pt-3 border-t border-slate-100 w-full text-center bg-emerald-600 group-hover:bg-emerald-700 text-white transition-colors py-2.5 text-[10px] font-black uppercase tracking-wider rounded-xl shadow-sm flex items-center justify-center gap-1">
-                                        <span>Request FDD &amp; Direct Lead Info</span>
+                                        <span>Request Official FDD &amp; Info</span>
                                         <span>→</span>
                                     </div>
                                 </Link>
@@ -504,6 +556,13 @@ export default function FranchiseGridEngine() {
                             <Link
                                 key={item.id}
                                 href={`/franchise/${item.slug}`}
+                                onClick={() =>
+                                    trackEvent('brand_card_clicked', {
+                                        slug: item.slug,
+                                        category: item.category,
+                                        is_featured_partner: false,
+                                    })
+                                }
                                 className="group block bg-white border border-slate-200 rounded-2xl p-6 shadow-sm hover:shadow-md hover:border-slate-300 transition-all text-left flex flex-col h-full focus:outline-none focus:ring-2 focus:ring-teal-500/20"
                             >
                                 <div className="flex justify-between items-start mb-3 gap-4">

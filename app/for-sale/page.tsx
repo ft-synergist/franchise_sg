@@ -1,5 +1,6 @@
 import { supabase } from '@/lib/supabase';
 import Link from 'next/link';
+import ResaleInquiryModal from './ResaleInquiryModal';
 
 import { Metadata } from 'next';
 
@@ -130,13 +131,37 @@ export default async function ForSaleDirectory() {
                                     "{item.reason_for_selling}"
                                 </p>
 
-                                <button className="w-full mt-6 bg-teal-600 hover:bg-teal-500 text-white font-bold py-2.5 px-4 rounded-xl text-xs shadow-sm transition-colors duration-150">
-                                    Request Financial Statements
-                                </button>
+                                <ResaleInquiryModal
+                                    listingId={item.id}
+                                    title={item.title}
+                                    brandName={item.franchises?.brand_name || item.title}
+                                    locationRegion={item.location_region || 'Singapore'}
+                                    askingPriceSgd={Number(item.asking_price_sgd || 0)}
+                                />
                             </div>
                         ))}
                     </div>
                 )}
+
+                <section className="mt-14 bg-slate-900 border border-slate-800 rounded-3xl p-8 sm:p-10 text-white flex flex-col md:flex-row md:items-center justify-between gap-6">
+                    <div className="space-y-2 max-w-2xl">
+                        <span className="text-[11px] font-bold uppercase tracking-wider text-teal-400">
+                            Resale &amp; Broker Intake
+                        </span>
+                        <h3 className="text-2xl font-black tracking-tight">
+                            Selling an Established Franchise Outlet in Singapore?
+                        </h3>
+                        <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                            Submit your active outlet takeover or broker resale mandate to reach capital-qualified Singapore franchise buyers with structured P&amp;L and lease transparency.
+                        </p>
+                    </div>
+                    <Link
+                        href="/apply"
+                        className="inline-flex items-center justify-center bg-teal-500 hover:bg-teal-400 text-slate-950 font-extrabold px-6 py-3.5 rounded-xl text-xs uppercase tracking-wider shrink-0 transition-colors"
+                    >
+                        Submit Resale / Brand Listing &rarr;
+                    </Link>
+                </section>
             </main>
         </div>
     );
