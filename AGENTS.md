@@ -25,4 +25,14 @@ This version has breaking changes — APIs, conventions, and file structure may 
   2. **Enhancements** (`Review snippets`, `Breadcrumbs`, `Profile page`)
   3. **Indexing** (`Pages` — Indexed vs. Not Indexed breakdown)
 
+# Mandatory First-Party Proof Rule (Directory Integrity Gate — NEVER OVERRULE)
+- **Universal Scope:** Applies across **ALL** listings and verticals in `lib/verifiedListings.ts` (F&B and non-F&B alike). No brand may carry `availability_status: 'open_sg'` unless backed by one of three explicit proof structures:
+  1. `proof_type: 'first_party_url'` + live `https://` `proof_url` on the brand's own official domain (or official corporate parent / SG master franchisor domain).
+  2. `proof_type: 'fla_official'` + live `https://` `proof_url` on `flasingapore.org` (official FLA Singapore directory).
+  3. `proof_type: 'founder_confirmed'` + non-empty `founder_confirmation_note` citing Frederick Tan's explicit direct confirmation (e.g. FT Synergist / Franchise.sg direct clients).
+- **Banned Standalone Sources:** Never qualify a brand as `open_sg` using consultancy case studies (`astreem.com`, `franzbiz.com`), third-party directories or aggregators (`ifranchisesingapore.com`, `topfranchiseasia.com`, `franchise-association.org`, `global-franchise.com`, `smergers.com`, `menusmixue.com`), brokerage boards (`businessforsale.sg`, `sellbuybusiness.com`, `secretsauce.sg`), press articles (`sbr.com.sg`), or circular `franchise.sg` citations.
+- **Immutability Rule:** Never overrule, bypass, or add exceptions to this rule unless Frederick explicitly instructs otherwise.
+- **Mechanical Enforcement:** `scripts/validate-seo-schema.mjs` (`npm run verify:seo`) enforces this rule before every deploy.
+
+
 

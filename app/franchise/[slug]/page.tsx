@@ -376,6 +376,29 @@ export default async function FranchiseProfilePage({ params }: PageProps) {
                         <p className="text-slate-700 leading-relaxed">
                             <strong className="text-slate-900">Primary Authority:</strong> {verifiedSource}
                         </p>
+                        {verified?.proof_url && (
+                            <p className="text-slate-700 leading-relaxed">
+                                <strong className="text-slate-900">Verified Proof Source:</strong>{' '}
+                                <a
+                                    href={verified.proof_url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="font-bold text-teal-700 hover:text-teal-800 underline underline-offset-2"
+                                >
+                                    {verified.proof_type === 'fla_official'
+                                        ? 'FLA Official Directory ↗'
+                                        : 'Verify First-Party Source ↗'}
+                                </a>
+                            </p>
+                        )}
+                        {verified?.proof_type === 'founder_confirmed' && verified.founder_confirmation_note && (
+                            <p className="text-slate-700 leading-relaxed">
+                                <span className="inline-flex items-center px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 font-bold text-[10px] uppercase tracking-wider mr-2">
+                                    Direct Franchisor Confirmation
+                                </span>
+                                {verified.founder_confirmation_note}
+                            </p>
+                        )}
                         <p className="text-slate-600 text-[11px] leading-relaxed">
                             <strong className="text-slate-900">Auditor Context:</strong> {verificationNotes}
                         </p>

@@ -1,7 +1,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import ts from 'typescript';
 
 const APP_DIR = path.resolve(process.cwd(), 'app');
+const LISTINGS_FILE = path.resolve(process.cwd(), 'lib/verifiedListings.ts');
 
 // Strict Schema.org types permitted in Franchise.sg JSON-LD blocks
 const ALLOWED_SCHEMA_TYPES = new Set([
@@ -29,6 +31,39 @@ const ALLOWED_SCHEMA_TYPES = new Set([
   'SearchAction',
   'EntryPoint',
 ]);
+
+// Third-party directories, consultancy case studies, brokerage boards, press & circular domains
+// that MUST NEVER stand alone as proof for availability_status === 'open_sg'
+const BANNED_STANDALONE_PROOF_DOMAINS = [
+  'astreem.com',
+  'ifranchisesingapore.com',
+  'topfranchiseasia.com',
+  'businessforsale.sg',
+  'sellbuybusiness.com',
+  'franchise-association.org',
+  'global-franchise.com',
+  'smergers.com',
+  'secretsauce.sg',
+  'sbr.com.sg',
+  'menusmixue.com',
+  'franchise.sg',
+  'franzbiz.com',
+];
+
+function isBannedProofHost(urlString, domains) {
+  let parsed;
+  try {
+    parsed = new URL(urlString);
+  } catch {
+    return { validUrl: false, bannedHost: false };
+  }
+  if (parsed.protocol !== 'https:') {
+    return { validUrl: false, bannedHost: false };
+  }
+  const host = parsed.hostname.toLowerCase();
+  const bannedHost = domains.some((d) => host === d || host.endsWith(`.${d}`));
+  return { validUrl: true, bannedHost };
+}
 
 function walk(dir, files = []) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -87,10 +122,61 @@ if (fs.existsSync(slugFile) && fs.existsSync(indexFile)) {
   }
 }
 
+// 5. Enforce Mandatory First-Party Proof Rule across ALL listings in lib/verifiedListings.ts
+let totalListingsCount = 0;
+let openSgCount = 0;
+if (!fs.existsSync(LISTINGS_FILE)) {
+  errors.push('[First-Party Proof Gate] Missing lib/verifiedListings.ts');
+} else {
+  const listingsSrc = fs.readFileSync(LISTINGS_FILE, 'utf8');
+  const compiled = ts.transpileModule(listingsSrc, {
+    compilerOptions: { module: ts.ModuleKind.CommonJS },
+  }).outputText;
+  const mod = { exports: {} };
+  new Function('exports', 'module', compiled)(mod.exports, mod);
+  const listings = mod.exports.VERIFIED_LISTINGS || {};
+
+  for (const [slug, item] of Object.entries(listings)) {
+    totalListingsCount++;
+
+    if (item.proof_url) {
+      const checkCircular = isBannedProofHost(item.proof_url, ['franchise.sg']);
+      if (!checkCircular.validUrl) {
+        errors.push(`[First-Party Proof Gate] "${slug}" has invalid or non-HTTPS proof_url: "${item.proof_url}".`);
+      } else if (checkCircular.bannedHost) {
+        errors.push(`[First-Party Proof Gate] "${slug}" has circular franchise.sg proof_url: "${item.proof_url}".`);
+      }
+    }
+
+    if (item.availability_status === 'open_sg') {
+      openSgCount++;
+      const pt = item.proof_type;
+      if (pt === 'first_party_url' || pt === 'fla_official') {
+        if (!item.proof_url || typeof item.proof_url !== 'string') {
+          errors.push(`[First-Party Proof Gate] open_sg listing "${slug}" (${pt}) is missing proof_url.`);
+        } else {
+          const res = isBannedProofHost(item.proof_url, BANNED_STANDALONE_PROOF_DOMAINS);
+          if (!res.validUrl) {
+            errors.push(`[First-Party Proof Gate] open_sg listing "${slug}" has invalid/non-HTTPS proof_url "${item.proof_url}".`);
+          } else if (res.bannedHost) {
+            errors.push(`[First-Party Proof Gate] open_sg listing "${slug}" uses banned third-party/circular domain in proof_url: "${item.proof_url}".`);
+          }
+        }
+      } else if (pt === 'founder_confirmed') {
+        if (!item.founder_confirmation_note || !String(item.founder_confirmation_note).trim()) {
+          errors.push(`[First-Party Proof Gate] open_sg listing "${slug}" (founder_confirmed) is missing founder_confirmation_note.`);
+        }
+      } else {
+        errors.push(`[First-Party Proof Gate] open_sg listing "${slug}" must declare proof_type ('first_party_url' | 'fla_official' | 'founder_confirmed').`);
+      }
+    }
+  }
+}
+
 if (errors.length > 0) {
-  console.error('❌ SEO & Schema Validation FAILED:\n');
+  console.error('❌ SEO, Schema & First-Party Proof Validation FAILED:\n');
   for (const err of errors) console.error(`  • ${err}`);
   process.exit(1);
 }
 
-console.log(`✅ SEO & Schema Validation PASSED (${files.length} files scanned, 0 schema/canonical/sync errors).`);
+console.log(`✅ SEO, Schema & First-Party Proof Validation PASSED (${files.length} app files, ${totalListingsCount} directory listings, ${openSgCount} open_sg listings verified, 0 errors).`);
