@@ -368,7 +368,11 @@ export default function FranchiseGridEngine() {
                                         </span>
                                         <div className="text-right shrink-0">
                                             <span className="text-[9px] font-black text-slate-400 uppercase tracking-wider block">Min Capital</span>
-                                            <span className="text-sm font-black text-emerald-400">S${(item.min_capital_sgd || 0).toLocaleString()}</span>
+                                            <span className="text-sm font-black text-emerald-400">
+                                                {(item.min_capital_sgd || 0) > 0
+                                                    ? `S$${item.min_capital_sgd.toLocaleString()}`
+                                                    : 'On Application'}
+                                            </span>
                                         </div>
                                     </div>
 
@@ -500,7 +504,11 @@ export default function FranchiseGridEngine() {
                                         </span>
                                         <div className="text-right shrink-0">
                                             <span className="text-[9px] font-black text-slate-600 uppercase tracking-wider block">Min Capital</span>
-                                            <span className="text-sm font-black text-emerald-700">S${(item.min_capital_sgd || 0).toLocaleString()}</span>
+                                            <span className="text-sm font-black text-emerald-700">
+                                                {(item.min_capital_sgd || 0) > 0
+                                                    ? `S$${item.min_capital_sgd.toLocaleString()}`
+                                                    : 'On Application'}
+                                            </span>
                                         </div>
                                     </div>
 
@@ -573,7 +581,11 @@ export default function FranchiseGridEngine() {
                                     </span>
                                     <div className="text-right shrink-0">
                                         <span className="text-[9px] font-black text-slate-600 uppercase tracking-wider block">Min Capital</span>
-                                        <span className="text-sm font-black text-slate-950">S${(item.min_capital_sgd || 0).toLocaleString()}</span>
+                                        <span className="text-sm font-black text-slate-950">
+                                            {(item.min_capital_sgd || 0) > 0
+                                                ? `S$${item.min_capital_sgd.toLocaleString()}`
+                                                : 'On Application'}
+                                        </span>
                                     </div>
                                 </div>
 

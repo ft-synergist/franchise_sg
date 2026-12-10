@@ -112,13 +112,17 @@ export default async function FranchiseDirectoryHome() {
               "description": item.description,
               "category": item.category,
               "url": `https://www.franchise.sg/franchise/${item.slug}`,
-              "offers": {
-                "@type": "Offer",
-                "priceCurrency": "SGD",
-                "price": typeof item.min_capital_sgd === 'number' ? item.min_capital_sgd : 50000,
-                "priceValidUntil": "2027-12-31",
-                "availability": "https://schema.org/InStock"
-              }
+              ...(typeof item.min_capital_sgd === 'number' && item.min_capital_sgd > 0
+                ? {
+                    "offers": {
+                      "@type": "Offer",
+                      "priceCurrency": "SGD",
+                      "price": item.min_capital_sgd,
+                      "priceValidUntil": "2027-12-31",
+                      "availability": "https://schema.org/InStock"
+                    }
+                  }
+                : {})
             }
           }))
         }

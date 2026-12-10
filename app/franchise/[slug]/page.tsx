@@ -157,7 +157,10 @@ export default async function FranchiseProfilePage({ params }: PageProps) {
                             ? { label: 'Unverified Public Franchise Status', cls: 'bg-amber-50 text-amber-800 border-amber-200', showCheck: false }
                             : { label: 'Verification Pending', cls: 'bg-amber-50 text-amber-800 border-amber-200', showCheck: false };
 
-    const q1Answer = `The minimum capital required for the ${brandName} franchise in Singapore is estimated at S$${formattedCapital}, with an initial upfront franchise fee set at ${formattedFee}. This capital structure covers baseline store fit-out, operational equipment, licenses, and initial inventory allocations required before opening standard operations.`;
+    const q1Answer =
+        minCapitalNum > 0
+            ? `The minimum capital required for the ${brandName} franchise in Singapore is estimated at S$${formattedCapital}, with an initial upfront franchise fee set at ${formattedFee}. This capital structure covers baseline store fit-out, operational equipment, licenses, and initial inventory allocations required before opening standard operations.`
+            : `The minimum capital and initial franchise fee (${formattedFee}) for ${brandName} in Singapore are disclosed directly by the franchisor upon formal FDD application, as total setup costs vary by outlet size, equipment package, and commercial fitout requirements.`;
     const q2Answer = `The ongoing royalty model for ${brandName} requires ${royaltyText}. Under standard operating performance parameters, the projected operational baseline breakeven timeframe is targeted at approximately ${projectedBreakeven}, contingent on location footfall and labor efficiencies.`;
     const q3Answer = `The estimated capital investment payback period for this franchise asset is projected within ${projectedPayback}, delivering an anticipated operational return matrix range of ${projectedRoi}. Prospective franchisees should evaluate unit economics and lease terms during formal due diligence.`;
 
@@ -254,7 +257,11 @@ export default async function FranchiseProfilePage({ params }: PageProps) {
                         <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 min-w-[220px] text-left sm:text-right">
                             <span className="text-[9px] font-bold text-slate-400 uppercase tracking-wider block mb-1">Min Capital Required</span>
                             <span className="text-2xl font-black text-teal-600 block">
-                                S${formattedCapital}
+                                {minCapitalNum > 0
+                                    ? verified?.max_capital_sgd
+                                        ? `S$${formattedCapital} – S$${verified.max_capital_sgd.toLocaleString()}`
+                                        : `S$${formattedCapital}`
+                                    : 'On Application'}
                             </span>
                         </div>
                     </div>
@@ -372,6 +379,29 @@ export default async function FranchiseProfilePage({ params }: PageProps) {
                         <p className="text-slate-600 text-[11px] leading-relaxed">
                             <strong className="text-slate-900">Auditor Context:</strong> {verificationNotes}
                         </p>
+                        {(verified?.verified_at ||
+                            verified?.owner_operator_required !== undefined ||
+                            (verified?.key_sg_licenses && verified.key_sg_licenses.length > 0)) && (
+                            <div className="pt-2 border-t border-emerald-200/50 grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px] text-slate-700">
+                                {verified?.verified_at && (
+                                    <div>
+                                        <strong className="text-slate-900">Last Audited:</strong> {verified.verified_at}
+                                    </div>
+                                )}
+                                {verified?.owner_operator_required !== undefined && (
+                                    <div>
+                                        <strong className="text-slate-900">Owner-Operator:</strong>{' '}
+                                        {verified.owner_operator_required ? 'Yes (Hands-On)' : 'Optional / Semi-Passive'}
+                                    </div>
+                                )}
+                                {verified?.key_sg_licenses && verified.key_sg_licenses.length > 0 && (
+                                    <div className="sm:col-span-3">
+                                        <strong className="text-slate-900">Key Singapore Regulatory Requirements:</strong>{' '}
+                                        {verified.key_sg_licenses.join(' · ')}
+                                    </div>
+                                )}
+                            </div>
+                        )}
                     </div>
 
                     <div className="pt-4 border-t border-slate-100">

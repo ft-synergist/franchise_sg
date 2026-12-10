@@ -313,7 +313,11 @@ export default async function CategoryDirectoryPage({ params }: CategoryPageProp
                                 <div className="mt-6 border-t border-slate-100 pt-4 grid grid-cols-2 gap-4 bg-slate-50/80 p-3 rounded-xl">
                                     <div>
                                         <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Min Capital</span>
-                                        <span className="font-extrabold text-slate-900 text-sm">S${item.min_capital_sgd ? item.min_capital_sgd.toLocaleString() : '0'}</span>
+                                        <span className="font-extrabold text-slate-900 text-sm">
+                                            {item.min_capital_sgd && item.min_capital_sgd > 0
+                                                ? `S$${item.min_capital_sgd.toLocaleString()}`
+                                                : 'On Application'}
+                                        </span>
                                     </div>
                                     <div>
                                         <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Franchise Fee</span>
