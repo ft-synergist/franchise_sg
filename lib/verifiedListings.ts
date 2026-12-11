@@ -58,7 +58,9 @@ export const VERIFIED_LISTINGS: Record<string, VerifiedListing> = {
         projected_roi_text: '22% – 30% ROI',
         description: '7-Eleven is the world’s leading 24-hour convenience store network. In Singapore, it is operated under master franchise by DFI Retail Group (Dairy Farm), offering a proven turnkey franchise model where franchisees take over established, cash-flowing stores with inventory, POS, and supply chain infrastructure pre-installed.',
         verified_source: 'https://www.7-eleven.com.sg / DFI Retail Group / FLA Singapore',
-        verification_notes: 'Standard 5-year franchise agreement requires S$30K franchise fee, S$40K refundable security deposit, S$5K training deposit.'
+        verification_notes: 'Standard 5-year franchise agreement requires S$30K franchise fee, S$40K refundable security deposit, S$5K training deposit.',
+        seo_title: '7-Eleven Franchise Singapore Cost (2026): S$75K Breakdown & Profit Split',
+        seo_description: 'How much is a 7-Eleven franchise in Singapore? Audit the S$30K fee, S$40K refundable deposit, S$5K training deposit, gross profit split & 5-year DFI terms.'
     },
     'anytime-fitness-singapore': {
         slug: 'anytime-fitness-singapore',
@@ -167,7 +169,9 @@ export const VERIFIED_LISTINGS: Record<string, VerifiedListing> = {
         verified_source: 'https://chagee.com / Straits Times & CNA Corporate Disclosures',
         verification_notes: 'Singapore network is directly operated under company management; single-unit sub-franchising is not currently available to individual retail operators.',
         availability_status: "corporate_benchmark",
-        status_notice: "Chagee re-entered Singapore in 2024 on a 100% company-owned model; single-unit franchising is closed in Singapore."
+        status_notice: "Chagee re-entered Singapore in 2024 on a 100% company-owned model; single-unit franchising is closed in Singapore.",
+        seo_title: 'Chagee Franchise Singapore (2026): Can You Buy One? Cost & Fee Audit',
+        seo_description: 'Can you franchise Chagee in Singapore? Audit Chagee’s 2024 company-owned SG store model, estimated S$250K+ regional setup benchmark, and open tea alternatives.'
     },
     'cheers-convenience-store': {
         slug: 'cheers-convenience-store',
@@ -469,7 +473,9 @@ export const VERIFIED_LISTINGS: Record<string, VerifiedListing> = {
         projected_roi_text: '35% – 50% ROI',
         description: 'iJooz is Singapore’s leading IoT-powered fresh orange juice vending machine operator. Each automated station squeezes whole fresh oranges into cup-sealed juice within 45 seconds, supported by central cold-chain logistics.',
         verified_source: 'https://ijooz.com / FLA Singapore Member',
-        verification_notes: 'Micro-franchise asset model allowing operators to manage multiple machines across office parks, condos, and MRT stations.'
+        verification_notes: 'Micro-franchise asset model allowing operators to manage multiple machines across office parks, condos, and MRT stations.',
+        seo_title: 'iJooz Franchise Singapore Cost (2026): Machine Price, Fees & ROI Audit',
+        seo_description: 'Evaluate iJooz smart orange juice vending franchise costs in Singapore: S$25K entry capital, S$8K fee, supply margin, payback & vending lease risks.'
     },
     'jie-bakery': {
         slug: 'jie-bakery',
